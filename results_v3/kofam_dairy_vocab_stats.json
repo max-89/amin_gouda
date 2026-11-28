@@ -1,0 +1,7 @@
+{
+  "n_pretrain_dairy": 1523,
+  "n_pretrain_studies": 37,
+  "n_kept_dairy_sgbs": 971,
+  "kofam_matched_sgbs": 278,
+  "kofam_source": "Transferred from verified v1 results/kofam_sgb_emb.npy"
+}

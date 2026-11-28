@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "streamed_rows": 3708629,
+  "matched_gene_ko_rows": 1409228,
+  "n_mapped_genomes": 910,
+  "n_unique_kos": 8531,
+  "matched_sgbs": 521,
+  "total_sgbs": 4369,
+  "n_matched_unique_species": 471,
+  "sample_matched_species": [
+    "acetilactobacillus jinshanensis",
+    "acetobacter aceti",
+    "acetobacter ascendens",
+    "acetobacter cerevisiae",
+    "acetobacter fabarum",
+    "acetobacter ghanensis",
+    "acetobacter indonesiensis",
+    "acetobacter lambici",
+    "acetobacter lovaniensis",
+    "acetobacter malorum",
+    "acetobacter musti",
+    "acetobacter orientalis",
+    "acetobacter papayae",
+    "acetobacter pasteurianus",
+    "acetobacter peroxydans"
+  ]
+}

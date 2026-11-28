@@ -1,0 +1,1353 @@
+[Phase1 v3] Strict N=738 (Raw=494, Past=244), products=479, studies=20, labs=16, SGBs=2767
+[Phase1 v3] Unmatched strict (3): [('CM_UNINA_FFOOD', 'FFOOD_301', 'Parmigiano_Reggiano'), ('CM_UNINA_FFOOD', 'FFOOD_303', 'Parmigiano_Reggiano'), ('CM_UNINA_FFOOD', 'FFOOD_305', 'Parmigiano_Reggiano')]
+[Phase1 v3] Facoltative matched N=200 | Unmatched fac (1): [('CM_UNINA_FFOOD', 'FFOOD_293', 'Taleggio')]
+[Phase1 v3] Exclusions: {'n_strict_raw_pasteurization_yes_no': 790, 'n_excluded_pfefer_spiked_enriched': 36, 'n_excluded_thermisation_yes': 13, 'n_strict_clean': 738} | Exported 20-study audit sheet. Starter masked SGBs: 5
+[Phase1 v3] Running Tier 1A...
+[Phase1 v3] Running Tier 1B...
+[Phase1 v3] Running Tier 2A...
+[Phase1 v3] Running Tier 2B LGO & LOSO-21...
+[Phase1 v3] Running Tier 3...
+[Phase1 v3] Running Random-Effects Meta-Analysis...
+[Phase1 v3] Starting 200-permutation within-study null across CPU cores...
+[Phase1 v3] Permutation null done in 171.51s: Bio_CLR within-study obs=0.7082 vs null=0.5063 (p_perm=0.0050) | pooled null=0.7564
+[Phase1 v3] Running fixed-model conformal + Facoltative probe...
+[Phase1 v3] Computing within-mixed-study biomarkers, guilds, and co-occurrence...
+/usr/local/lib/python3.13/dist-packages/shap/explainers/_tree.py:578: UserWarning: LightGBM binary classifier with TreeExplainer shap values output has changed to a list of ndarray
+  warnings.warn(
+
+=== PRIMARY CONFIRMATORY HOLM FAMILY (m=6, Combined_Stack_CLR_Meta vs Gauge_Metadata) ===
+                                     tier delta_metric  auroc_b  auroc_a  delta_auroc    ci_low   ci_high   p_boot  p_holm_primary
+               Tier1A_Mixed_UNINA_SM_2025       pooled 0.895405 0.952432     0.057027  0.006589  0.127745 0.023398        0.093591
+            Tier1A_Mixed_DeFilippisF_xxxx       pooled 0.943772 0.903114    -0.040657 -0.143026  0.037367 0.306369        0.829200
+                Tier1A_Mixed_WolfeBE_2014       pooled 0.822917 0.875000     0.052083 -0.141176  0.237708 0.564477        0.829200
+     Tier1B_UNINA_to_NonUNINA_WithinStudy within_study 0.919872 0.944872     0.025000 -0.025644  0.214286 0.276400        0.829200
+     Tier1B_NonUNINA_to_UNINA_WithinStudy within_study 0.793335 0.286457    -0.506879 -0.671252 -0.310682 0.000200        0.001200
+Tier2B_LeaveLabGroupOut_WithinStudy6Mixed within_study 0.813997 0.396198    -0.417798 -0.605735 -0.237049 0.000200        0.001200
+
+=== RANDOM-EFFECTS META-ANALYSIS (LGO 6 Mixed Studies) ===
+{
+  "k_studies": 6,
+  "studies": [
+    "Tier2B_LeaveLabOut_in_UNINA_SM_2025",
+    "Tier2B_LeaveLabOut_in_WalshAM_2020",
+    "Tier2B_LeaveLabOut_in_DeFilippisF_xxxx",
+    "Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1",
+    "Tier2B_LeaveLabOut_in_WolfeBE_2014",
+    "Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD"
+  ],
+  "study_deltas": [
+    -0.484054054054054,
+    -0.08698830409356717,
+    -0.3719723183391003,
+    -0.5212121212121212,
+    0.26041666666666663,
+    -0.8318965517241379
+  ],
+  "study_ses": [
+    0.10978191715641321,
+    0.09756002793607883,
+    0.23059770811077326,
+    0.27924405584740003,
+    0.09783969120981709,
+    0.1282867346981682
+  ],
+  "re_weights_pct": [
+    17.999216800413283,
+    18.252074563785246,
+    14.695454294063786,
+    13.230786098943382,
+    18.24654695581766,
+    17.57592128697665
+  ],
+  "fe_est": -0.2242848437759608,
+  "re_est": -0.3253230254087412,
+  "re_se": 0.18145023323694623,
+  "ci_wald_low": -0.6809654825531558,
+  "ci_wald_high": 0.03031943173567342,
+  "p_wald": 0.07298812014479017,
+  "hksj_se": 0.1600028775982872,
+  "ci_hksj_low": -0.7366235162124388,
+  "ci_hksj_high": 0.08597746539495643,
+  "p_hksj": 0.0977077733477314,
+  "Q": 56.09594923673859,
+  "p_Q": 7.765110776603024e-11,
+  "tau2": 0.1708680405059429,
+  "I2_pct": 91.08670043375365,
+  "bio_only_auroc_by_study": {
+    "Tier2B_LeaveLabOut_in_UNINA_SM_2025": 0.6459459459459459,
+    "Tier2B_LeaveLabOut_in_WalshAM_2020": 0.564327485380117,
+    "Tier2B_LeaveLabOut_in_DeFilippisF_xxxx": 0.8529411764705882,
+    "Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1": 0.9050505050505051,
+    "Tier2B_LeaveLabOut_in_WolfeBE_2014": 0.9270833333333334,
+    "Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD": 0.7413793103448276
+  },
+  "meta_only_auroc_by_study": {
+    "Tier2B_LeaveLabOut_in_UNINA_SM_2025": 0.7651351351351351,
+    "Tier2B_LeaveLabOut_in_WalshAM_2020": 0.9320175438596491,
+    "Tier2B_LeaveLabOut_in_DeFilippisF_xxxx": 0.759515570934256,
+    "Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1": 0.8444444444444444,
+    "Tier2B_LeaveLabOut_in_WolfeBE_2014": 0.6770833333333334,
+    "Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD": 0.9267241379310345
+  }
+}
+
+[Phase1 v3] Completed in 1983.69s -> /content/v3_work/results_v3
+[Phase2 v3] Running on device=cuda | out_dir=/content/v3_work/results_v3
+[Phase2 v3] Dairy pretrain=(1523, 971) (37 studies) | Dairy vocab=971 SGBs | Kofam non-zero matches=278/971
+[Phase2 v3] Self-supervised masked-token-ID + abundance dairy-only pretraining...
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  [Pretrain Masked-ID] Ep 1/60 | CE=6.8504 | MSE=1.2792
+  [Pretrain Masked-ID] Ep 20/60 | CE=5.3960 | MSE=0.8514
+  [Pretrain Masked-ID] Ep 40/60 | CE=5.1580 | MSE=0.8380
+  [Pretrain Masked-ID] Ep 60/60 | CE=5.1149 | MSE=0.8218
+[Phase2 v3] Running Tier 2B Leave-Lab-Group-Out (17 groups x 3 seeds)...
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [1/16] finished BertuzziAS_2018 (n_te=42)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [2/16] finished EscobarZepedaA_2016 (n_te=1)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [3/16] finished FalardeauJ_2023 (n_te=56)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [4/16] finished FontanaF_2023 (n_te=128)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [5/16] finished LeechJ_2020 (n_te=2)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [6/16] finished MASTER_WP4_TEAGASC_1 (n_te=8)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [7/16] finished MilaniC_2019 (n_te=2)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [8/16] finished PorcellatoD_2016 (n_te=12)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [9/16] finished QuigleyL_2016 (n_te=10)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [10/16] finished QuijadaN_2022 (n_te=2)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [11/16] finished SaakC_2023 (n_te=18)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [12/16] finished UNINA (n_te=373)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [13/16] finished WalshAM_2020 (n_te=55)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [14/16] finished WolfeBE_2014 (n_te=22)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [15/16] finished YangC_2021 (n_te=6)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  LGO [16/16] finished YasirM_2023 (n_te=1)
+[Phase2 v3] Running Tier 1A powered mixed studies (ERM vs Scratch)...
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+[Phase2 v3] Running Tier 1B cross-lab transfer...
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+[Phase2 v3] Running Tier 2A Selected Non-Cooked...
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/usr/local/lib/python3.13/dist-packages/sklearn/model_selection/_split.py:1023: UserWarning: The least populated class in y has only 1 members, which is less than n_splits=5.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[Phase2 v3] Running fixed-model split-conformal lab-shift checks...
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+/content/v3_work/run_phase2_v3.py:308: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+
+=== PHASE 2 v3 PAIRED WIN-OR-CONCEDE & ABLATIONS ===
+                                     tier                                             comparison delta_metric  auroc_b  auroc_a  delta_auroc    ci_low   ci_high   p_boot
+Tier2B_LeaveLabGroupOut_WithinStudy6Mixed       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta within_study 0.822883 0.508763    -0.314120 -0.486077 -0.156699 0.000200
+Tier2B_LeaveLabGroupOut_WithinStudy6Mixed                  SetTrans_DairyPre_GroupDRO_vs_Scratch within_study 0.699827 0.695137    -0.004690 -0.095069  0.085932 0.859314
+Tier2B_LeaveLabGroupOut_WithinStudy6Mixed                                 DairyPreERM_vs_Scratch within_study 0.699827 0.704271     0.004443 -0.056726  0.066581 0.958104
+           Tier2B_LeaveLabGroupOut_Pooled       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.779713 0.774167    -0.005546 -0.080075  0.073746 0.915908
+           Tier2B_LeaveLabGroupOut_Pooled                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.820357 0.778232    -0.042124 -0.079047 -0.004686 0.028797
+           Tier2B_LeaveLabGroupOut_Pooled                                 DairyPreERM_vs_Scratch       pooled 0.820357 0.795397    -0.024959 -0.051143  0.001568 0.065793
+      Tier2B_LeaveLabOut_in_UNINA_SM_2025       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.816486 0.454054    -0.362432 -0.558433 -0.154999 0.001600
+      Tier2B_LeaveLabOut_in_UNINA_SM_2025                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.638378 0.661622     0.023243 -0.103680  0.138287 0.774523
+      Tier2B_LeaveLabOut_in_UNINA_SM_2025                                 DairyPreERM_vs_Scratch       pooled 0.638378 0.641622     0.003243 -0.081171  0.083165 1.000000
+       Tier2B_LeaveLabOut_in_WalshAM_2020       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.932018 0.807018    -0.125000 -0.335370  0.156113 0.380126
+       Tier2B_LeaveLabOut_in_WalshAM_2020                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.624269 0.673977     0.049708 -0.019808  0.185897 0.166967
+       Tier2B_LeaveLabOut_in_WalshAM_2020                                 DairyPreERM_vs_Scratch       pooled 0.624269 0.665205     0.040936 -0.040486  0.177654 0.166291
+   Tier2B_LeaveLabOut_in_DeFilippisF_xxxx       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.790657 0.508651    -0.282007 -0.725455  0.133895 0.179382
+   Tier2B_LeaveLabOut_in_DeFilippisF_xxxx                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.903114 0.719723    -0.183391 -0.348770 -0.075754 0.001400
+   Tier2B_LeaveLabOut_in_DeFilippisF_xxxx                                 DairyPreERM_vs_Scratch       pooled 0.903114 0.847751    -0.055363 -0.139456  0.006735 0.090991
+ Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.733333 0.498990    -0.234343 -0.752795  0.368056 0.394008
+ Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.955556 0.797980    -0.157576 -0.401235 -0.047491 0.000901
+ Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1                                 DairyPreERM_vs_Scratch       pooled 0.955556 0.939394    -0.016162 -0.076923  0.043193 0.549448
+       Tier2B_LeaveLabOut_in_WolfeBE_2014       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.635417 0.875000     0.239583  0.017611  0.492647 0.039247
+       Tier2B_LeaveLabOut_in_WolfeBE_2014                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.937500 0.760417    -0.177083 -0.410853  0.035294 0.115138
+       Tier2B_LeaveLabOut_in_WolfeBE_2014                                 DairyPreERM_vs_Scratch       pooled 0.937500 0.750000    -0.187500 -0.441176  0.062500 0.154185
+     Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.875000 0.126437    -0.748563 -0.944444 -0.350438 0.000838
+     Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.408046 0.709770     0.301724 -0.248925  0.752770 0.268300
+     Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD                                 DairyPreERM_vs_Scratch       pooled 0.408046 0.528736     0.120690 -0.286908  0.627273 0.667923
+          Tier3_LeaveLabOut_Tech_Uncooked       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.658170 0.597712    -0.060458 -0.189260  0.094751 0.462154
+          Tier3_LeaveLabOut_Tech_Uncooked                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.702778 0.614379    -0.088399 -0.164196 -0.018815 0.011599
+          Tier3_LeaveLabOut_Tech_Uncooked                                 DairyPreERM_vs_Scratch       pooled 0.702778 0.660948    -0.041830 -0.093384  0.006452 0.091991
+        Tier3_LeaveLabOut_Tech_Semicooked       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.648929 0.710714     0.061786 -0.145310  0.316923 0.580742
+        Tier3_LeaveLabOut_Tech_Semicooked                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.702857 0.719286     0.016429 -0.132445  0.131548 0.904510
+        Tier3_LeaveLabOut_Tech_Semicooked                                 DairyPreERM_vs_Scratch       pooled 0.702857 0.695714    -0.007143 -0.111468  0.069254 0.793521
+       Tier3_LeaveLabOut_Tech_Cooked_curd       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.888158 0.562201    -0.325957 -0.415524 -0.156702 0.000400
+       Tier3_LeaveLabOut_Tech_Cooked_curd                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.809211 0.596890    -0.212321 -0.342522 -0.082773 0.001600
+       Tier3_LeaveLabOut_Tech_Cooked_curd                                 DairyPreERM_vs_Scratch       pooled 0.809211 0.771232    -0.037978 -0.126693  0.011020 0.642536
+      Tier3_LeaveLabOut_Tech_Pasta_filata       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta       pooled 0.081737 0.026820    -0.054917 -0.173617  0.000000 0.641736
+      Tier3_LeaveLabOut_Tech_Pasta_filata                  SetTrans_DairyPre_GroupDRO_vs_Scratch       pooled 0.863346 0.886335     0.022989 -0.028916  0.077781 0.430957
+      Tier3_LeaveLabOut_Tech_Pasta_filata                                 DairyPreERM_vs_Scratch       pooled 0.863346 0.842912    -0.020434 -0.075269  0.042188 0.541946
+               Tier1A_Mixed_UNINA_SM_2025            Combined_SetTrans_DairyPre_ERM_Meta_vs_Meta       pooled 0.894324 0.919459     0.025135 -0.015134  0.074015 0.226377
+               Tier1A_Mixed_UNINA_SM_2025                       SetTrans_DairyPre_ERM_vs_Scratch       pooled 0.799459 0.776757    -0.022703 -0.111587  0.078005 0.621938
+               Tier1A_Mixed_UNINA_SM_2025                                 DairyPreERM_vs_Scratch       pooled 0.799459 0.776757    -0.022703 -0.111587  0.078005 0.621938
+            Tier1A_Mixed_DeFilippisF_xxxx            Combined_SetTrans_DairyPre_ERM_Meta_vs_Meta       pooled 0.943772 0.915225    -0.028547 -0.088207  0.017393 0.421158
+            Tier1A_Mixed_DeFilippisF_xxxx                       SetTrans_DairyPre_ERM_vs_Scratch       pooled 0.799308 0.769896    -0.029412 -0.143001  0.141026 0.738726
+            Tier1A_Mixed_DeFilippisF_xxxx                                 DairyPreERM_vs_Scratch       pooled 0.799308 0.769896    -0.029412 -0.143001  0.141026 0.738726
+                Tier1A_Mixed_WolfeBE_2014            Combined_SetTrans_DairyPre_ERM_Meta_vs_Meta       pooled 0.895833 0.916667     0.020833 -0.098958  0.147738 0.808570
+                Tier1A_Mixed_WolfeBE_2014                       SetTrans_DairyPre_ERM_vs_Scratch       pooled 0.583333 0.708333     0.125000 -0.029412  0.362500 0.191830
+                Tier1A_Mixed_WolfeBE_2014                                 DairyPreERM_vs_Scratch       pooled 0.583333 0.708333     0.125000 -0.029412  0.362500 0.191830
+     Tier1B_UNINA_to_NonUNINA_WithinStudy       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta within_study 0.919872 0.930769     0.010897 -0.097222  0.110750 0.893600
+     Tier1B_UNINA_to_NonUNINA_WithinStudy                  SetTrans_DairyPre_GroupDRO_vs_Scratch within_study 0.735897 0.617949    -0.117949 -0.350000  0.056931 0.168800
+     Tier1B_UNINA_to_NonUNINA_WithinStudy                                 DairyPreERM_vs_Scratch within_study 0.735897 0.671795    -0.064103 -0.323529  0.043484 0.191400
+     Tier1B_NonUNINA_to_UNINA_WithinStudy       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta within_study 0.805564 0.435647    -0.369917 -0.547560 -0.176532 0.000800
+     Tier1B_NonUNINA_to_UNINA_WithinStudy                  SetTrans_DairyPre_GroupDRO_vs_Scratch within_study 0.708652 0.697646    -0.011006 -0.112999  0.101291 0.793321
+     Tier1B_NonUNINA_to_UNINA_WithinStudy                                 DairyPreERM_vs_Scratch within_study 0.708652 0.711098     0.002446 -0.066852  0.077089 1.000000
+           Tier2A_SelectedNonCooked_5Fold       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta within_study 0.698999 0.675135    -0.023865 -0.276514  0.156286 0.794321
+           Tier2A_SelectedNonCooked_5Fold                  SetTrans_DairyPre_GroupDRO_vs_Scratch within_study 0.726713 0.712856    -0.013857 -0.092070  0.059963 0.705129
+           Tier2A_SelectedNonCooked_5Fold                                 DairyPreERM_vs_Scratch within_study 0.726713 0.712856    -0.013857 -0.089710  0.071183 0.757124
+     Tier2A_SelectedNonCooked_LeaveLabOut       Combined_SetTrans_DairyPre_GroupDRO_Meta_vs_Meta within_study 0.518861 0.448037    -0.070824 -0.471190  0.272463 0.733927
+     Tier2A_SelectedNonCooked_LeaveLabOut                  SetTrans_DairyPre_GroupDRO_vs_Scratch within_study 0.361047 0.476520     0.115473 -0.014196  0.249772 0.080592
+     Tier2A_SelectedNonCooked_LeaveLabOut                                 DairyPreERM_vs_Scratch within_study 0.361047 0.506543     0.145497  0.010753  0.290403 0.034997
+Tier2B_LeaveLabGroupOut_WithinStudy6Mixed         WinOrConcede_Bio_DairyPreGroupDRO_vs_Phase1CLR within_study 0.708220 0.695137    -0.013083 -0.110562  0.065820 0.734727
+Tier2B_LeaveLabGroupOut_WithinStudy6Mixed              WinOrConcede_Bio_DairyPreERM_vs_Phase1CLR within_study 0.708220 0.704271    -0.003950 -0.102631  0.072711 0.909509
+Tier2B_LeaveLabGroupOut_WithinStudy6Mixed   WinOrConcede_Comb_DairyPreGroupDRO_vs_Phase1StackCLR within_study 0.396198 0.508763     0.112565  0.024535  0.213649 0.008399
+Tier2B_LeaveLabGroupOut_WithinStudy6Mixed WinOrConcede_Comb_DairyPreGroupDRO_vs_Phase1EqualLogit within_study 0.788200 0.508763    -0.279437 -0.423947 -0.147448 0.000200
+           Tier2B_LeaveLabGroupOut_Pooled         WinOrConcede_Bio_DairyPreGroupDRO_vs_Phase1CLR       pooled 0.807792 0.778232    -0.029560 -0.069062  0.013397 0.177982
+           Tier2B_LeaveLabGroupOut_Pooled              WinOrConcede_Bio_DairyPreERM_vs_Phase1CLR       pooled 0.807792 0.795397    -0.012395 -0.045425  0.023485 0.483552
+           Tier2B_LeaveLabGroupOut_Pooled   WinOrConcede_Comb_DairyPreGroupDRO_vs_Phase1StackCLR       pooled 0.751232 0.774167     0.022935 -0.010549  0.057583 0.187581
+           Tier2B_LeaveLabGroupOut_Pooled WinOrConcede_Comb_DairyPreGroupDRO_vs_Phase1EqualLogit       pooled 0.842806 0.774167    -0.068639 -0.108318 -0.030556 0.000200
+
+[Phase2 v3] Completed in 2467.39s -> /content/v3_work/results_v3
+Traceback (most recent call last):
+  File "/content/v3_work/generate_paper_figures_v3.py", line 550, in <module>
+    main()
+    ~~~~^^
+  File "/content/v3_work/generate_paper_figures_v3.py", line 541, in main
+    make_f2_within_study_and_re_forest(res_dir, fig_dir)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/content/v3_work/generate_paper_figures_v3.py", line 153, in make_f2_within_study_and_re_forest
+    perms = pd.read_csv(results_dir / "phase1_perm_null_200.csv")
+  File "/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+        handle,
+    ...<3 lines>...
+        newline="",
+    )
+FileNotFoundError: [Errno 2] No such file or directory: '/content/v3_work/results_v3/phase1_perm_null_200.csv'
