@@ -1,0 +1,239 @@
+action,dataset_name,sample_id,pasteurization,commercial_name,technology_of_production,starter_culture,milk_source,part_of_cheese,thermisation,french_family,label_source
+relabel,FalardeauJ_2023,SRR20811130,Yes,Cheese_8B,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811131,Yes,Cheese_8B,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811132,Yes,Cheese_8B,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811133,Yes,Cheese_8A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811134,Yes,Cheese_8A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811136,Yes,Cheese_8A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811137,Yes,Cheese_8A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811138,Yes,Cheese_7E,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811139,Yes,Cheese_7E,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811140,Yes,Cheese_7D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811141,Yes,Cheese_7D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811142,Yes,Cheese_7D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811143,Yes,Cheese_6A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811144,Yes,Cheese_6A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811145,Yes,Cheese_6A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811147,Yes,Cheese_5D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811148,Yes,Cheese_5D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811149,Yes,Cheese_5D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811150,Yes,Cheese_5D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811151,Yes,Cheese_5C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811152,Yes,Cheese_5C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811153,Yes,Cheese_5C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811174,Yes,Cheese_5C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811175,Yes,Cheese_5A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811176,Yes,Cheese_5A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811178,Yes,Cheese_5A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811179,Yes,Cheese_5A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811221,No,Cheese_9E,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811222,No,Cheese_9E,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811223,No,Cheese_9E,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811224,No,Cheese_9E,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811227,Yes,Cheese_9C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811228,Yes,Cheese_9C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811229,Yes,Cheese_9C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811270,Yes,Cheese_9C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811271,No,Cheese_9B,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811272,No,Cheese_9B,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811273,No,Cheese_9B,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811274,No,Cheese_9B,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811275,No,Cheese_9A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811276,No,Cheese_9A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811278,No,Cheese_9A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811279,No,Cheese_9A,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811280,Yes,Cheese_8E,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811281,Yes,Cheese_8E,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811282,Yes,Cheese_8E,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811283,Yes,Cheese_8E,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811284,No,Cheese_8D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811285,No,Cheese_8D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811286,No,Cheese_8D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811287,No,Cheese_8D,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Raw
+relabel,FalardeauJ_2023,SRR20811289,Yes,Cheese_8C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811290,Yes,Cheese_8C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811291,Yes,Cheese_8C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811292,Yes,Cheese_8C,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,FalardeauJ_2023,SRR20811293,Yes,Cheese_8B,Uncooked,Selected,Cow,Core,No,,PRJNA863305 BioSample milk_treatment=Pasteurized
+relabel,SaakC_2023,SRR17227786,Yes,Cheese_B,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=B
+relabel,SaakC_2023,SRR17227787,Yes,Cheese_B,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=B
+relabel,SaakC_2023,SRR17227788,Yes,Cheese_B,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=B
+relabel,SaakC_2023,SRR17227789,Yes,Cheese_B,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=B
+relabel,SaakC_2023,SRR17227790,Yes,Cheese_A,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=A
+relabel,SaakC_2023,SRR17227791,Yes,Cheese_A,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=A
+relabel,SaakC_2023,SRR17227792,Yes,Cheese_A,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=A
+relabel,SaakC_2023,SRR17227793,Yes,Cheese_A,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=A
+relabel,SaakC_2023,SRR17227794,No,Cheese_C,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=C
+relabel,SaakC_2023,SRR17227795,No,Cheese_C,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=C
+relabel,SaakC_2023,SRR17227796,No,Cheese_C,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=C
+relabel,SaakC_2023,SRR17227797,No,Cheese_C,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=C
+relabel,SaakC_2023,SRR17227798,No,Cheese_C,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=C
+relabel,SaakC_2023,SRR17227799,No,Cheese_C,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=C
+relabel,SaakC_2023,SRR17227800,Yes,Cheese_B,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=B
+relabel,SaakC_2023,SRR17227801,Yes,Cheese_B,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=B
+relabel,SaakC_2023,SRR17227802,Yes,Cheese_A,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=A
+relabel,SaakC_2023,SRR17227803,Yes,Cheese_A,,,Cow,Rind,No,,Saak et al. 2023 + PRJNA778418 Cheese=A
+add,SantAnnaMF_2025,SRR30729946,No,Alpine_C,,,Cow,Core,No,,cFMD subtype=raw_milk_C_core_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729947,No,Alpine_C,,,Cow,Core,No,,cFMD subtype=raw_milk_C_core_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729948,Yes,Pasteurized_P,,,Cow,Rind,No,,cFMD subtype=pasteurized_rind_lytic_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729949,Yes,Pasteurized_P,,,Cow,Rind,No,,cFMD subtype=pasteurized_rind_lytic_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729950,Yes,Pasteurized_P,,,Cow,Rind,No,,cFMD subtype=pasteurized_rind_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729951,Yes,Pasteurized_P,,,Cow,Rind,No,,cFMD subtype=pasteurized_rind_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729952,No,Alpine_W,,,Cow,Rind,No,,cFMD subtype=raw_milk_W_lytic_rind_day_3 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729953,No,Alpine_W,,,Cow,Rind,No,,cFMD subtype=raw_milk_W_lytic_rind_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729954,Yes,Pasteurized_P,,,Cow,Core,No,,cFMD subtype=pasteurized_core_lytic_day2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729955,No,Alpine_W,,,Cow,Rind,No,,cFMD subtype=raw_milk_W_lytic_rind_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729956,No,Alpine_W,,,Cow,Rind,No,,cFMD subtype=raw_milk_W_rind_day_3 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729957,No,Alpine_W,,,Cow,Rind,No,,cFMD subtype=raw_milk_W_rind_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729958,No,Alpine_W,,,Cow,Rind,No,,cFMD subtype=raw_milk_W_rind_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729959,No,Alpine_W,,,Cow,Core,No,,cFMD subtype=raw_milk_W_lytic_core_day_3 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729960,No,Alpine_W,,,Cow,Core,No,,cFMD subtype=raw_milk_W_lytic_core_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729961,No,Alpine_W,,,Cow,Core,No,,cFMD subtype=raw_milk_W_lytic_core_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729962,No,Alpine_W,,,Cow,Core,No,,cFMD subtype=raw_milk_W_core_day_3 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729963,No,Alpine_C,,,Cow,Core,No,,cFMD subtype=raw_milk_C_core_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729964,No,Alpine_W,,,Cow,Core,No,,cFMD subtype=raw_milk_W_core_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729965,Yes,Pasteurized_P,,,Cow,Core,No,,cFMD subtype=pasteurized_core_lytic_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729966,No,Alpine_C,,,Cow,Rind,No,,cFMD subtype=raw_milk_C__lytic_rind_day_3 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729967,No,Alpine_C,,,Cow,Rind,No,,cFMD subtype=raw_milk_C__lytic_rind_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729968,No,Alpine_C,,,Cow,Rind,No,,cFMD subtype=raw_milk_C__lytic_rind_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729969,No,Alpine_C,,,Cow,Rind,No,,cFMD subtype=raw_milk_C_rind_day_3 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729970,No,Alpine_C,,,Cow,Rind,No,,cFMD subtype=raw_milk_C_rind_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729971,No,Alpine_C,,,Cow,Rind,No,,cFMD subtype=raw_milk_C_rind_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729972,No,Alpine_C,,,Cow,Core,No,,cFMD subtype=raw_milk_C_lytic_core_day_3 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729973,No,Alpine_C,,,Cow,Core,No,,cFMD subtype=raw_milk_C_lytic_core_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729974,No,Alpine_C,,,Cow,Core,No,,cFMD subtype=raw_milk_C_lytic_core_day_1 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729975,No,Alpine_C,,,Cow,Core,No,,cFMD subtype=raw_milk_C_core_day_3 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729976,Yes,Pasteurized_P,,,Cow,Core,No,,cFMD subtype=pasteurized_core_day_2 + de Sant'Anna et al. 2025
+add,SantAnnaMF_2025,SRR30729977,Yes,Pasteurized_P,,,Cow,Core,No,,cFMD subtype=pasteurized_core_day_1 + de Sant'Anna et al. 2025
+add,GardonH_2025,ERR12057276,No,AOP1_A2,Uncooked,,Cow,Core,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_A2_a_coeur'
+add,GardonH_2025,ERR12057277,No,AOP1_B1,Uncooked,,Cow,Core,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_B1_a_coeur'
+add,GardonH_2025,ERR12057278,No,AOP1_D1,Uncooked,,Cow,Core,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_D1_a_coeur'
+add,GardonH_2025,ERR12057279,No,AOP1_F1,Uncooked,,Cow,Core,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_F1_a_coeur'
+add,GardonH_2025,ERR12057280,No,AOP12_A1,Uncooked,,Goat,Core,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP12_A1_a_coeur'
+add,GardonH_2025,ERR12057281,No,AOP14_B2,Uncooked,,Goat,Core,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP14_B2_a_coeur'
+add,GardonH_2025,ERR12057282,No,AOP2_B2,Uncooked,,Goat,Core,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP2_B2_a_coeur'
+add,GardonH_2025,ERR12057283,No,AOP23_AC1,Uncooked,,Cow,Core,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Cow raw milk' | Submitter='AOP23_AC1_a_coeur'
+add,GardonH_2025,ERR12057284,No,AOP23_C1,Uncooked,,Cow,Core,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Cow raw milk' | Submitter='AOP23_C1_a_coeur'
+add,GardonH_2025,ERR12057285,No,AOP24_B1,Uncooked,,Cow,Core,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP24_B1_a_coeur'
+add,GardonH_2025,ERR12057286,No,AOP25_B1,Uncooked,,Cow,Core,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP25_B1_a_coeur'
+add,GardonH_2025,ERR12057287,No,AOP26_G1,Uncooked,,Goat,Core,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP26_G1_a_coeur'
+add,GardonH_2025,ERR12057288,No,AOP29_A1,Uncooked,,Goat,Core,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Goat raw milk' | Submitter='AOP29_A1_a_coeur'
+add,GardonH_2025,ERR12057289,Yes,AOP30_C1,Uncooked,,Cow,Core,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow pasteurised milk' | Submitter='AOP30_C1_a_coeur'
+add,GardonH_2025,ERR12057290,Yes,AOP33_10,Uncooked,,Cow,Core,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow pasteurised milk' | Submitter='AOP33_10_a_coeur'
+add,GardonH_2025,ERR12057291,No,AOP33_4,Uncooked,,Cow,Core,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP33_4_a_coeur'
+add,GardonH_2025,ERR12057292,No,AOP40_8SA,Uncooked,,Cow,Core,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP40_8SA_a_coeur'
+add,GardonH_2025,ERR12057293,No,AOP41_A1,Uncooked,,Cow,Core,No,PMCF,PRJEB64630 SAMPLE/TITLE='PMCF Cheese with Cow raw milk' | Submitter='AOP41_A1_a_coeur'
+add,GardonH_2025,ERR12057294,No,AOP43_C2,Uncooked,,Cow,Core,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP43_C2_a_coeur'
+add,GardonH_2025,ERR12057295,No,AOP44_E1,Uncooked,,Cow,Core,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP44_E1_a_coeur'
+add,GardonH_2025,ERR12057296,No,AOP5_DX2,Uncooked,,Cow,Core,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP5_DX2_a_coeur'
+add,GardonH_2025,ERR12057298,No,AOP1_A1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_A1_a_surf'
+add,GardonH_2025,ERR12057299,No,AOP1_B1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_B1_a_surf'
+add,GardonH_2025,ERR12057300,No,AOP1_C1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_C1_a_surf'
+add,GardonH_2025,ERR12057301,No,AOP1_E1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_E1_a_surf'
+add,GardonH_2025,ERR12057302,No,AOP1_F1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_F1_a_surf'
+add,GardonH_2025,ERR12057303,No,AOP1_G1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_G1_a_surf'
+add,GardonH_2025,ERR12057304,No,AOP1_H1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_H1_a_surf'
+add,GardonH_2025,ERR12057305,No,AOP1_I1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP1_I1_a_surf'
+add,GardonH_2025,ERR12057306,No,AOP10_L1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP10_L1_a_surf'
+add,GardonH_2025,ERR12057307,No,AOP11_C1,Uncooked,,Cow,Rind,No,PMCF,PRJEB64630 SAMPLE/TITLE='PMCF Cheese with Cow raw milk' | Submitter='AOP11_C1_a_surf'
+add,GardonH_2025,ERR12057308,No,AOP12_E2,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP12_E2_a_surf'
+add,GardonH_2025,ERR12057309,No,AOP13_A1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP13_A1_a_surf'
+add,GardonH_2025,ERR12057310,No,AOP13_A3,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP13_A3_a_surf'
+add,GardonH_2025,ERR12057311,No,AOP14_B2,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP14_B2_a_surf'
+add,GardonH_2025,ERR12057312,No,AOP14_E2,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP14_E2_a_surf'
+add,GardonH_2025,ERR12057313,No,AOP15_B1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP15_B1_a_surf'
+add,GardonH_2025,ERR12057314,No,AOP15_C2,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP15_C2_a_surf'
+add,GardonH_2025,ERR12057315,No,AOP15_D2,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP15_D2_a_surf'
+add,GardonH_2025,ERR12057316,No,AOP16_AQ2,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP16_AQ2_a_surf'
+add,GardonH_2025,ERR12057317,No,AOP17_E1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP17_E1_a_surf'
+add,GardonH_2025,ERR12057318,No,AOP18_A1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP18_A1_a_surf'
+add,GardonH_2025,ERR12057319,No,AOP18_A2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP18_A2_a_surf'
+add,GardonH_2025,ERR12057320,No,AOP18_B2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP18_B2_a_surf'
+add,GardonH_2025,ERR12057321,No,AOP18_D1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP18_D1_a_surf'
+add,GardonH_2025,ERR12057322,No,AOP19_D1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP19_D1_a_surf'
+add,GardonH_2025,ERR12057323,No,AOP19_E1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP19_E1_a_surf'
+add,GardonH_2025,ERR12057324,No,AOP19_H1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP19_H1_a_surf'
+add,GardonH_2025,ERR12057325,No,AOP2_E1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP2_E1_a_surf'
+add,GardonH_2025,ERR12057326,No,AOP20_C1,Uncooked,,Goat,Rind,No,PMCF,PRJEB64630 SAMPLE/TITLE='PMCF Cheese with Goat raw milk' | Submitter='AOP20_C1_a_surf'
+add,GardonH_2025,ERR12057327,No,AOP21_A1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP21_A1_a_surf'
+add,GardonH_2025,ERR12057328,No,AOP21_I1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP21_I1_a_surf'
+add,GardonH_2025,ERR12057329,No,AOP22_C1,Uncooked,,Cow,Rind,No,PMCF,PRJEB64630 SAMPLE/TITLE='PMCF Cheese with Cow raw milk' | Submitter='AOP22_C1_a_surf'
+add,GardonH_2025,ERR12057330,No,AOP22_E1,Uncooked,,Cow,Rind,No,PMCF,PRJEB64630 SAMPLE/TITLE='PMCF Cheese with Cow raw milk' | Submitter='AOP22_E1_a_surf'
+add,GardonH_2025,ERR12057331,No,AOP23_C1,Uncooked,,Cow,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Cow raw milk' | Submitter='AOP23_C1_a_surf'
+add,GardonH_2025,ERR12057332,No,AOP23_I1,Uncooked,,Cow,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Cow raw milk' | Submitter='AOP23_I1_a_surf'
+add,GardonH_2025,ERR12057333,No,AOP24_C2,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP24_C2_a_surf'
+add,GardonH_2025,ERR12057334,No,AOP24_D1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP24_D1_a_surf'
+add,GardonH_2025,ERR12057335,No,AOP25_A1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP25_A1_a_surf'
+add,GardonH_2025,ERR12057336,No,AOP25_B1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP25_B1_a_surf'
+add,GardonH_2025,ERR12057337,No,AOP25_B2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP25_B2_a_surf'
+add,GardonH_2025,ERR12057338,No,AOP25_C1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP25_C1_a_surf'
+add,GardonH_2025,ERR12057340,No,AOP25_F1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP25_F1_a_surf'
+add,GardonH_2025,ERR12057341,No,AOP25_F2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP25_F2_a_surf'
+add,GardonH_2025,ERR12057342,No,AOP26_D1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP26_D1_a_surf'
+add,GardonH_2025,ERR12057343,No,AOP27_A1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP27_A1_a_surf'
+add,GardonH_2025,ERR12057344,No,AOP28_A2,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP28_A2_a_surf'
+add,GardonH_2025,ERR12057345,No,AOP28_C2,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP28_C2_a_surf'
+add,GardonH_2025,ERR12057346,No,AOP28_E1,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP28_E1_a_surf'
+add,GardonH_2025,ERR12057347,No,AOP29_B2,Uncooked,,Goat,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Goat raw milk' | Submitter='AOP29_B2_a_surf'
+add,GardonH_2025,ERR12057348,No,AOP29_E1,Uncooked,,Goat,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Goat raw milk' | Submitter='AOP29_E1_a_surf'
+add,GardonH_2025,ERR12057349,Yes,AOP3_A1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow pasteurised milk' | Submitter='AOP3_A1_a_surf'
+add,GardonH_2025,ERR12057350,No,AOP3_F2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP3_F2_a_surf'
+add,GardonH_2025,ERR12057351,No,AOP30_B1,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP30_B1_a_surf'
+add,GardonH_2025,ERR12057352,No,AOP30_B2,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP30_B2_a_surf'
+add,GardonH_2025,ERR12057353,Yes,AOP30_C2,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow pasteurised milk' | Submitter='AOP30_C2_a_surf'
+add,GardonH_2025,ERR12057354,No,AOP30_D2,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP30_D2_a_surf'
+add,GardonH_2025,ERR12057355,No,AOP31_A2,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP31_A2_a_surf'
+add,GardonH_2025,ERR12057356,No,AOP31_B2,Uncooked,,Cow,Rind,No,PMCL,PRJEB64630 SAMPLE/TITLE='PMCL Cheese with Cow raw milk' | Submitter='AOP31_B2_a_surf'
+add,GardonH_2025,ERR12057359,Yes,AOP33_2,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow pasteurised milk' | Submitter='AOP33_2_a_surf'
+add,GardonH_2025,ERR12057360,Yes,AOP33_8,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow pasteurised milk' | Submitter='AOP33_8_a_surf'
+add,GardonH_2025,ERR12057361,No,AOP34_AQ2,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP34_AQ2_a_surf'
+add,GardonH_2025,ERR12057362,No,AOP34_BR2,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP34_BR2_a_surf'
+add,GardonH_2025,ERR12057363,No,AOP34_CS2,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP34_CS2_a_surf'
+add,GardonH_2025,ERR12057364,No,AOP35_A2,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP35_A2_a_surf'
+add,GardonH_2025,ERR12057365,No,AOP35_B2,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP35_B2_a_surf'
+add,GardonH_2025,ERR12057366,No,AOP35_C1,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP35_C1_a_surf'
+add,GardonH_2025,ERR12057367,No,AOP35_C2,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP35_C2_a_surf'
+add,GardonH_2025,ERR12057368,No,AOP35_D1,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP35_D1_a_surf'
+add,GardonH_2025,ERR12057369,No,AOP35_E1,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP35_E1_a_surf'
+add,GardonH_2025,ERR12057370,No,AOP36_A1,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP36_A1_a_surf'
+add,GardonH_2025,ERR12057371,No,AOP36_B1,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP36_B1_a_surf'
+add,GardonH_2025,ERR12057372,No,AOP36_E1,Cooked_curd,,Cow,Rind,No,PPC,PRJEB64630 SAMPLE/TITLE='PPC Cheese with Cow raw milk' | Submitter='AOP36_E1_a_surf'
+add,GardonH_2025,ERR12057373,Yes,AOP37_A2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow pasteurised milk' | Submitter='AOP37_A2_a_surf'
+add,GardonH_2025,ERR12057374,No,AOP38_B2,Uncooked,,Sheep,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Ewe raw milk' | Submitter='AOP38_B2_a_surf'
+add,GardonH_2025,ERR12057375,No,AOP38_C1,Uncooked,,Sheep,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Ewe raw milk' | Submitter='AOP38_C1_a_surf'
+add,GardonH_2025,ERR12057376,No,AOP38_E1,Uncooked,,Sheep,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Ewe raw milk' | Submitter='AOP38_E1_a_surf'
+add,GardonH_2025,ERR12057377,No,AOP39_D1,Uncooked,,Sheep,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Ewe raw milk' | Submitter='AOP39_D1_a_surf'
+add,GardonH_2025,ERR12057378,Yes,AOP4_A1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow pasteurised milk' | Submitter='AOP4_A1_a_surf'
+add,GardonH_2025,ERR12057379,Yes,AOP4_B2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow pasteurised milk' | Submitter='AOP4_B2_a_surf'
+add,GardonH_2025,ERR12057380,No,AOP4_E1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP4_E1_a_surf'
+add,GardonH_2025,ERR12057381,No,AOP40_10SA,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP40_10SA_a_surf'
+add,GardonH_2025,ERR12057382,No,AOP42_A1,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP42_A1_a_surf'
+add,GardonH_2025,ERR12057383,No,AOP42_A2,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP42_A2_a_surf'
+add,GardonH_2025,ERR12057384,No,AOP42_C1,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP42_C1_a_surf'
+add,GardonH_2025,ERR12057385,No,AOP42_C2,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP42_C2_a_surf'
+add,GardonH_2025,ERR12057386,No,AOP42_E1,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP42_E1_a_surf'
+add,GardonH_2025,ERR12057387,Yes,AOP43_A2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow pasteurised milk' | Submitter='AOP43_A2_a_surf'
+add,GardonH_2025,ERR12057388,No,AOP43_B1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP43_B1_a_surf'
+add,GardonH_2025,ERR12057389,No,AOP43_B2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP43_B2_a_surf'
+add,GardonH_2025,ERR12057390,No,AOP43_C2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP43_C2_a_surf'
+add,GardonH_2025,ERR12057391,No,AOP43_D1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP43_D1_a_surf'
+add,GardonH_2025,ERR12057392,No,AOP43_E1,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow raw milk' | Submitter='AOP43_E1_a_surf'
+add,GardonH_2025,ERR12057393,Yes,AOP43_F2,Uncooked,,Cow,Rind,No,PPS,PRJEB64630 SAMPLE/TITLE='PPS Cheese with Cow pasteurised milk' | Submitter='AOP43_F2_a_surf'
+add,GardonH_2025,ERR12057394,No,AOP44_A1,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP44_A1_a_surf'
+add,GardonH_2025,ERR12057395,No,AOP5_A1,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP5_A1_a_surf'
+add,GardonH_2025,ERR12057396,No,AOP5_B1,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP5_B1_a_surf'
+add,GardonH_2025,ERR12057397,No,AOP5_B2,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP5_B2_a_surf'
+add,GardonH_2025,ERR12057398,No,AOP5_CZ1,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP5_CZ1_a_surf'
+add,GardonH_2025,ERR12057399,No,AOP5_FY1,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP5_FY1_a_surf'
+add,GardonH_2025,ERR12057400,No,AOP5_GZ1,Uncooked,,Cow,Rind,No,PPNC,PRJEB64630 SAMPLE/TITLE='PPNC Cheese with Cow raw milk' | Submitter='AOP5_GZ1_a_surf'
+add,GardonH_2025,ERR12057401,No,AOP6_C1,Uncooked,,Cow,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Cow raw milk' | Submitter='AOP6_C1_a_surf'
+add,GardonH_2025,ERR12057402,Yes,AOP7_A1,Uncooked,,Cow,Rind,No,PLCL,PRJEB64630 SAMPLE/TITLE='PLCL Cheese with Cow pasteurised milk' | Submitter='AOP7_A1_a_surf'
+add,GardonH_2025,ERR12057403,Yes,AOP7_A2,Uncooked,,Cow,Rind,No,PLCL,PRJEB64630 SAMPLE/TITLE='PLCL Cheese with Cow pasteurised milk' | Submitter='AOP7_A2_a_surf'
+add,GardonH_2025,ERR12057404,Yes,AOP7_B1,Uncooked,,Cow,Rind,No,PLCL,PRJEB64630 SAMPLE/TITLE='PLCL Cheese with Cow pasteurised milk' | Submitter='AOP7_B1_a_surf'
+add,GardonH_2025,ERR12057405,No,AOP7_C1,Uncooked,,Cow,Rind,No,PLCL,PRJEB64630 SAMPLE/TITLE='PLCL Cheese with Cow raw milk' | Submitter='AOP7_C1_a_surf'
+add,GardonH_2025,ERR12057406,Yes,AOP7_D1,Uncooked,,Cow,Rind,No,PLCL,PRJEB64630 SAMPLE/TITLE='PLCL Cheese with Cow pasteurised milk' | Submitter='AOP7_D1_a_surf'
+add,GardonH_2025,ERR12057407,Yes,AOP7_D2,Uncooked,,Cow,Rind,No,PLCL,PRJEB64630 SAMPLE/TITLE='PLCL Cheese with Cow pasteurised milk' | Submitter='AOP7_D2_a_surf'
+add,GardonH_2025,ERR12057408,No,AOP7_E1,Uncooked,,Cow,Rind,No,PLCL,PRJEB64630 SAMPLE/TITLE='PLCL Cheese with Cow raw milk' | Submitter='AOP7_E1_a_surf'
+add,GardonH_2025,ERR12057410,No,AOP8_B2,Uncooked,,Cow,Rind,No,PLCL,PRJEB64630 SAMPLE/TITLE='PLCL Cheese with Cow raw milk' | Submitter='AOP8_B2_a_surf'
+add,GardonH_2025,ERR12057411,No,AOP9_A1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP9_A1_a_surf'
+add,GardonH_2025,ERR12057412,No,AOP9_I1,Uncooked,,Goat,Rind,No,PLCF,PRJEB64630 SAMPLE/TITLE='PLCF Cheese with Goat raw milk' | Submitter='AOP9_I1_a_surf'
