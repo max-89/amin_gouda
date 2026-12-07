@@ -1,0 +1,18 @@
+{
+  "device": "cuda",
+  "n_pretrain": 1523,
+  "pretrain_pool": "dairy_only_disjoint",
+  "vocab_selection": "strictly_X_pretrain_obs_ge_3_zero_strict_leakage",
+  "n_kept_sgbs": 971,
+  "kofam_matched_sgbs": 278,
+  "n_strict": 738,
+  "study_id_probe_n_classes": 20,
+  "study_id_probe_majority_baseline": 0.17344173441734417,
+  "study_id_probe_acc_erm_mean": 0.719059602026064,
+  "study_id_probe_acc_groupdro_mean": 0.7461637963898575,
+  "study_id_probe_macro_f1_erm_mean": 0.5055630493180386,
+  "study_id_probe_macro_f1_groupdro_mean": 0.5276937498134773,
+  "study_id_probe_bal_acc_erm_mean": 0.6890265044896624,
+  "study_id_probe_bal_acc_groupdro_mean": 0.7295694072009861,
+  "total_elapsed_sec": 2467.39
+}
