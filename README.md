@@ -2,36 +2,50 @@
 
 Analysis code and results for a cross-laboratory benchmark of raw-milk vs pasteurized-milk cheese prediction from public shotgun metagenomes (curatedFoodMetagenomicData, cFMD v1.3.2), compared with a model built only on declared cheese-making metadata, with Mondrian conformal abstention.
 
-Manuscript in preparation for the *International Journal of Food Microbiology*.
+Manuscript (paper v7) prepared for the *International Journal of Food Microbiology*.
 
-## Contents
+## Current version: paper v7 (N = 902)
+
+The manuscript submitted to IJFM is `paper_v7/`. It uses the expanded cohort of 902 metagenomes from 22 studies and 18 laboratory groups, after a BioSample audit of the cFMD heat-treatment labels.
 
 | Path | What it is |
 |---|---|
-| `scripts/run_phase1_v3.py` | Cohort curation (790 → 738 strict samples), confound models, CLR / presence–absence / tree models, fusion models, six-test Holm family, random-effects meta-analysis, 200 product-cluster permutations, Mondrian conformal prediction, optional-heat-treatment PDO probe, guilds, SHAP, co-occurrence tests |
-| `scripts/run_phase2_v3.py` | Dairy-only pretraining pool (1,523 profiles), Set Transformer (scratch / standard / group-robust training), superiority-rule comparisons, study-identity probe |
-| `scripts/generate_paper_figures_v3.py` | Figures F1–F5 and tables T1–T4 from `results_v3/` |
-| `results_v3/` | All result files: summaries, paired deltas, permutation nulls, conformal tables, PDO probe, guild/SHAP/co-occurrence tables, out-of-fold predictions (`oof/`), the 20-study label audit (`study_label_audit_20studies.csv`), run log and the trained Set Transformer weights |
-| `tables_v3/`, `figures_v3/` | Exported tables and 300-DPI figures |
+| `paper_v7/` | Manuscript, Supplementary Material and highlights (Markdown), rendered PDF, figures F1–F5, tables T1–T4 |
+| `paper_v7/IJFM_SUBMISSION_LATEX/` | Elsevier `cas-sc` LaTeX source, `references.bib`, figures, Supplementary Material PDF |
+| `paper_v7/scripts/` | Figure generation, manuscript audit, LaTeX build and check, PDF renderer |
+| `scripts/run_phase1_v5.py` | Main v5 analysis: 22-study cohort, recipe-only benchmark, CLR and tree models, learned stacking, six-test Holm family, random-effects meta-analysis, permutation nulls, Mondrian conformal prediction, PDO probe, guilds and SHAP |
+| `scripts/run_side_a_v5.py` | Recipe-matched (conditional) permutation null and identical-recipe cell analysis |
+| `scripts/build_v5_overrides.py`, `scripts/patch_v4_to_v5.py` | BioSample label audit and the v4 to v5 patch |
+| `label_overrides/v5_label_overrides.csv` | Heat-treatment labels corrected by the BioSample audit |
+| `scripts/colab_v5/` | Helpers used to run v5 on Google Colab |
+| `results_v5/` | v5 result files behind the paper, including out-of-fold predictions (`oof/`) |
+| `tables_v5/`, `figures_v5/` | Tables and figures exported from the v5 run |
+
+## Earlier versions
+
+| Path | What it is |
+|---|---|
+| `paper_v6/` | Paper v6 (N = 738, 20 studies, 2026-11-28): manuscript, results, figures, tables and scripts |
+| `scripts/*_v3.py`, `results_v3/`, `tables_v3/`, `figures_v3/` | v3 analysis (N = 738), including the Phase 2 Set Transformer |
 | `results_v1_kofam/` | KOfam SGB embedding used by Phase 2 (`--v1-results-dir`) |
 
 ## Data
 
 The input data are public and are not redistributed here. Download cFMD v1.3.2 from Zenodo (https://doi.org/10.5281/zenodo.20745131) and place `cFMD_v1.3.2.zip`, `cFMD_metadata.tsv` and `cFMD_datasets.tsv` in one folder (e.g. `data/`).
 
-## Run
+## Run (v7 results)
 
 ```
-python scripts/run_phase1_v3.py --data-dir data --out-dir results_v3
-python scripts/run_phase2_v3.py --data-dir data --out-dir results_v3 --v1-results-dir results_v1_kofam
-python scripts/generate_paper_figures_v3.py --results-dir results_v3 --fig-dir figures_v3 --tab-dir tables_v3
+python scripts/run_phase1_v5.py --data-dir data --overrides-csv label_overrides/v5_label_overrides.csv --out-dir results_v5
+python scripts/run_side_a_v5.py --data-dir data --overrides-csv label_overrides/v5_label_overrides.csv --out-dir results_v5
+python paper_v7/scripts/generate_paper_figures_v7.py --results-dir results_v5 --fig-dir paper_v7/figures --tab-dir paper_v7/tables
 ```
 
-Phase 2 uses a GPU if one is available. The scripts' default paths point to the authors' machine; pass the arguments above instead.
+The scripts' default paths point to the authors' machines; pass the arguments above instead. The v3 commands are in the history of this file.
 
-## Known data caveat
+## Label audit
 
-For two single-class studies the cFMD heat-treatment labels disagree with the source papers (FalardeauJ_2023: the paper reports 12 raw-milk cheeses, cFMD labels all 56 profiles pasteurized; SaakC_2023: the paper reports raw milk for one of three cheeses, cFMD labels all 18 profiles pasteurized). The results in `results_v3/` use the labels as distributed in cFMD v1.3.2.
+cFMD v1.3.2 heat-treatment labels were checked against NCBI BioSample records and the source papers. The audit relabeled records in FalardeauJ_2023 and SaakC_2023 and recovered two mixed-milk studies. The corrected labels are in `label_overrides/v5_label_overrides.csv` and are used for all v5 results and paper v7. `results_v3/` and `paper_v6/` use the labels as distributed in cFMD v1.3.2.
 
 ## License
 
