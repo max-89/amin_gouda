@@ -22,4 +22,4 @@ Scripts: `scripts/rebuild_f1_f5_190mm.py` (Figs. 1-5) and `scripts/rebuild_p1_p2
 | Page total written after all floats | Footer read "Page 17 of 16" |
 | Tables 1-3 narrowed (smaller font, wrapped first column, two-line headers) | Tables 2 and 3 ran past the right margin |
 | Heatmap (Fig. 6) shows white numbers on dark hatched cells | Low contrast in hatched cells |
-No text or value changed.
+No value changed. One text edit: the Appendix A line now lists Supplementary Fig. S1.
