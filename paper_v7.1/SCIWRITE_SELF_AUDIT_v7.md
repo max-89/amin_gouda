@@ -7,7 +7,7 @@
 | Check | Status | Measured Value |
 |---|---|---|
 | Abstract <= 250 words | **PASS** | 245 words |
-| Word budget informational (unrestricted per user) | **PASS** | 7824 words (prose 6832 + tables 992) |
+| Word budget informational (unrestricted per user) | **PASS** | 8391 words (prose 7399 + tables 992) |
 | All 5 Highlights <= 85 chars | **PASS** | count=5, max 84 chars |
 | 100% 1-to-1 Citations (0 uncited, 0 missing) | **PASS** | 83 refs, uncited=[], missing=[] |
 | Sentence rhythm (every section mean <= 26.5w, max <= 42w) | **PASS** | violations=0 () |
@@ -31,9 +31,9 @@
 | Component | Words |
 |---|---:|
 | **Abstract (whitespace)** | **245** |
-| **Body prose only** | **6832** |
+| **Body prose only** | **7399** |
 | **Body tables only** | **992** |
-| **Body TOTAL (excl. Refs)** | **7824** |
+| **Body TOTAL (excl. Refs)** | **8391** |
 | **References** | **3179 (83 refs)** |
 
 ### Section Breakdown
@@ -42,22 +42,22 @@
 |---|---:|---:|---:|
 | # Raw-milk cheese authentication from shotgun metagenomes: a cross-laboratory benchmark against declared cheese-making data | 54 | 0 | 54 |
 | ## Abstract | 282 | 0 | 282 |
-| ## 1. Introduction | 888 | 0 | 888 |
-| ## 2. Materials and methods | 1700 | 379 | 2079 |
-| ## 3. Results | 2418 | 613 | 3031 |
-| ## 4. Discussion | 1170 | 0 | 1170 |
-| ## 5. Conclusions | 202 | 0 | 202 |
+| ## 1. Introduction | 950 | 0 | 950 |
+| ## 2. Materials and methods | 1861 | 379 | 2240 |
+| ## 3. Results | 2603 | 613 | 3216 |
+| ## 4. Discussion | 1310 | 0 | 1310 |
+| ## 5. Conclusions | 221 | 0 | 221 |
 | ## Author disclosures and statements | 118 | 0 | 118 |
 
 ## 3. Sentence Rhythm Audit
 
 | Section | Sentences | Mean (words) | Median (words) | Min | Max |
 |---|---:|---:|---:|---:|---:|
-| Intro | 33 | 25.9 | 24.0 | 6 | 42 |
-| Methods | 65 | 22.1 | 21.0 | 7 | 41 |
-| Results | 71 | 24.9 | 26.0 | 8 | 41 |
-| Discussion | 46 | 23.6 | 23.5 | 5 | 42 |
-| Conclusions | 8 | 22.6 | 20.5 | 12 | 32 |
+| Intro | 38 | 24.1 | 23.5 | 8 | 42 |
+| Methods | 73 | 21.8 | 21.0 | 7 | 41 |
+| Results | 78 | 24.8 | 25.0 | 8 | 42 |
+| Discussion | 51 | 24.0 | 24.0 | 4 | 40 |
+| Conclusions | 9 | 22.2 | 21.0 | 12 | 32 |
 
 ## 4. Highlights Character Count
 
