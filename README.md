@@ -10,6 +10,7 @@ Manuscript (paper v7.1) prepared for the *International Journal of Food Microbio
 
 | Path | What it is |
 |---|---|
+| `paper_v7.2/` | Current manuscript (`MANUSCRIPT_IJFM_v7.2.md`, `IJFM_Full_Manuscript_v7.2.pdf`, LaTeX package): Figs. 1–5 refit to 190 mm print width, new Figs. 6–7, Results 3.7, Supplementary Fig. S1. Results unchanged; see `paper_v7.2/CHANGELOG_v7.1_to_v7.2.md` |
 | `paper_v7.1/` | Updated manuscript (`MANUSCRIPT_IJFM_v7.1.md`), rendered PDF (`IJFM_Full_Manuscript_v7.1.pdf`), Supplementary Material, highlights, changelog, figures F1–F5, tables T1–T4 |
 | `paper_v7.1/IJFM_SUBMISSION_LATEX/` | Rebuilt Elsevier `cas-sc` LaTeX source, `references.bib`, figures, Supplementary Material PDF |
 | `paper_v7.1/scripts/` | Figure generation, manuscript audit, LaTeX build and check, PDF renderer |
