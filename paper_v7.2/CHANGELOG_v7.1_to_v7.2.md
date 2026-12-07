@@ -11,3 +11,15 @@ No analysis, result value, or conclusion changed. This version changes figures a
 | New Supplementary Fig. S1: cohort curation flow | supplement, cited in 2.1 | 954 - 52 = 902; 201 - 1 = 200 |
 
 Scripts: `scripts/rebuild_f1_f5_190mm.py` (Figs. 1-5) and `scripts/rebuild_p1_p2_p4_p5_190mm.py` (Figs. 6, 7, S1).
+
+## Layout fixes (2026-12-08)
+
+| Change | Reason |
+|---|---|
+| Figures may fill more of a page and are capped at 78% of text height | Figs. 2-7 had been pushed to the end of the PDF |
+| Figure boxes for Figs. 2 and 4 moved next to their first citation | Figures now sit on or 1-4 pages after their first citation |
+| Float pages start at the top | Removed blank space above figures |
+| Page total written after all floats | Footer read "Page 17 of 16" |
+| Tables 1-3 narrowed (smaller font, wrapped first column, two-line headers) | Tables 2 and 3 ran past the right margin |
+| Heatmap (Fig. 6) shows white numbers on dark hatched cells | Low contrast in hatched cells |
+No text or value changed.

@@ -141,6 +141,12 @@ Within-study performance of declared recipes alone depended heavily on metadata 
 
 Including all seven mixed laboratories in training kept learned-stacking recipe weights positive in **every LGO fold**, yet cross-laboratory heterogeneity remained severe (Table 2; Fig. 2A; *w*<sub>meta</sub> = +0.295 and *w*<sub>CLR</sub> = +0.203 in the UNINA fold; *w*<sub>meta</sub> = +0.339 to +1.153 elsewhere). Across the full 18-group LGO benchmark, learned stacking reached 0.8290 within studies versus 0.7458 for declared recipes ($\Delta = +0.0832$, 95% confidence interval [CI] [+0.0068, +0.1551], $p_{\text{boot}} = 0.0318$, $p_{\text{holm}} = 0.1272$; pooled 0.8764 vs. 0.8059, $p_{\text{boot}} = 0.0002$). Exploratory sensitivity analyses aligned closely (Supplementary Table S5). Equal-weight fusion scored 0.8246 ($\Delta = +0.0788$, $p_{\text{boot}} = 0.0500$), 22-study LOSO stacking reached 0.8400 (mixed-only 0.8432, $p_{\text{boot}} = 0.0040$), and excluding the 77 optionally thermized profiles left the LGO gain intact ($\Delta = +0.1000$, $p_{\text{boot}} = 0.0184$).
 
+<div class="fig-box">
+<img src="figures/F2_within_study_and_re_forest.png" alt="Figure 2" />
+<div class="fig-caption"><strong>Fig. 2.</strong> Confirmatory contrasts, laboratory heterogeneity, and recipe-matched permutation nulls (<em>N</em> = 902). (A) Forest plot of the six Holm-adjusted confirmatory tests, pooled LGO reference, all seven held-out mixed laboratories, and DerSimonian–Laird random-effects summaries (HKSJ 95% CI and <em>p</em>) across 7 mixed laboratories and 10 mixed studies. (B) Matched fixed-<em>C</em> permutation density nulls for CLR logistic regression, comparing unconditional within-study (200 replicates), recipe-matched within-study (1,000 replicates), and single-class-inflated pooled nulls (200 replicates).</div>
+</div>
+
+
 Only one of the six Holm–Bonferroni confirmatory contrasts cleared multiplicity adjustment (Table 2). From UNINA to non-UNINA laboratories (*n* = 315 across 6 unseen mixed labs), stacking rose from 0.6959 to 0.8556 ($\Delta = +0.1597$, [+0.0822, +0.2449], $p_{\text{boot}} = 0.0002$, $p_{\text{holm}} = 0.0012$). Because three target studies (GardonH_2025, SantAnnaMF_2025, and SaakC_2023) lacked starter records, their recipe baselines fell to 0.500–0.662. In reverse (other labs to UNINA, *n* = 325), stacking matched the UNINA recipe baseline (0.8409 vs. 0.8230, $\Delta = +0.0179$, $p_{\text{holm}} = 1.0000$). All three confirmatory within-study 5-fold CV contrasts were also non-significant ($p_{\text{holm}} \ge 0.1170$; Table 2). In exploratory 5-fold CV (Supplementary Table S5), stacking improved GardonH_2025 but underperformed in small-sample FalardeauJ_2023 (*n* = 56; CLR 0.4172).
 
 Holding out each mixed laboratory individually revealed a sharp split in cross-laboratory transfer (Fig. 2A; Table 2). CLR transferred well to WolfeBE_2014 (0.9375), SantAnnaMF_2025 (0.8490), GardonH_2025 (0.8114), and UNINA (0.7631 within-study; stack vs. recipe *p* = 0.0048, 0.0003, 0.0002, and 0.8059). By contrast, CLR remained weak or near chance in FalardeauJ_2023 (0.6406), WalshAM_2020 (0.5775), and SaakC_2023 (0.5139; *p* = 0.4973, 0.7364, and 0.6718). Random-effects pooling across the *k* = 7 mixed laboratories confirmed high heterogeneity ($Q = 30.89$, $\tau^2 = 0.0156$, *I*<sup>2</sup> = 80.6%) and a non-significant HKSJ summary ($\Delta = +0.1238$, 95% CI [−0.0150, +0.2627], $p_{\text{HKSJ}} = 0.0719$; Wald *p* = 0.0294). Pooling across all *k* = 10 mixed studies yielded a similar result ($\Delta = +0.1039$, $I^2 = 79.2\%$, HKSJ 95% CI [−0.0019, +0.2096], $p_{\text{HKSJ}} = 0.0534$; Wald *p* = 0.0363).
@@ -174,10 +180,6 @@ Across 200 within-study product-key permutations under the fixed-*C* (*C* = 0.05
 
 Conditioning 1,000 permutations inside study × curd technology × starter culture cells raised the within-study CLR null by +0.085 to **0.5922 ± 0.0374** (Fig. 2B), confirming recipe co-variation. Even so, observed CLR (**0.7366**) cleared this recipe-matched null by +0.144 ($p_{\text{perm}} = 0.0010$, 0/1,000 ≥ observed; pooled **0.8259** vs. 0.7146 ± 0.0345, $p_{\text{perm}} = 0.0010$). Restricting evaluation to the **14 identical-recipe cells** holding both classes (2,901 pairs; 216 product units [149 raw, 67 pasteurized]) yielded AUROC **0.7163** against a 0.4997 ± 0.0626 null ($p_{\text{perm}} = 0.0020$, 1/1,000 ≥ observed; Supplementary Table S3). When incomplete-metadata cells were excluded, **8 complete-metadata identical-recipe cells** remained (929 pairs), dominated by FalardeauJ_2023 (640 pairs) and UNINA_SM_2025 (241 pairs). Across those 8 cells, AUROC dropped to **0.6233** against 0.4972 ± 0.1118 ($p_{\text{perm}} = 0.1419$; Supplementary Table S3B). Across all 14 same-recipe cells, **10 of 12** focal dairy taxa kept their mixed-study prevalence direction, led by *Enterococcus faecalis* (+0.589, 8/0 cells) and *Lacticaseibacillus paracasei* (+0.404, 7/2 cells; Fig. 5C; Supplementary Table S3C).
 
-<div class="fig-box">
-<img src="figures/F2_within_study_and_re_forest.png" alt="Figure 2" />
-<div class="fig-caption"><strong>Fig. 2.</strong> Confirmatory contrasts, laboratory heterogeneity, and recipe-matched permutation nulls (<em>N</em> = 902). (A) Forest plot of the six Holm-adjusted confirmatory tests, pooled LGO reference, all seven held-out mixed laboratories, and DerSimonian–Laird random-effects summaries (HKSJ 95% CI and <em>p</em>) across 7 mixed laboratories and 10 mixed studies. (B) Matched fixed-<em>C</em> permutation density nulls for CLR logistic regression, comparing unconditional within-study (200 replicates), recipe-matched within-study (1,000 replicates), and single-class-inflated pooled nulls (200 replicates).</div>
-</div>
 
 ### 3.4. Model-family parity, sensitivity controls, and laboratory heterogeneity
 
@@ -198,6 +200,12 @@ Under laboratory and curd-technology shifts, empirical coverage dropped asymmetr
 
 On the 200 optional-heat-treatment PDO cheeses ($\alpha = 0.10$; Fig. 4C), CLR logistic regression abstained on **18 of 19 (94.7%)** unseen DecadtH_2024 Gouda cheeses labeled pasteurized in cFMD (calling 1 pasteurized, 0 raw). Across the 181 PDO profiles from training-cohort laboratories (scored leave-lab-out), **86 of 103 (83.5%)** raw-declared PDOs received a raw-milk call (16 no call [15.5%], 1 pasteurized). Among **78 pasteurized-declared PDOs**, **34 (43.6%; 33 from UNINA under leave-lab-out shift)** received a raw-milk call, while 31 abstained (39.7%) and 13 (16.7%) received a pasteurized-milk call.
 
+<div class="fig-box">
+<img src="figures/F4_conformal_lab_shift.png" alt="Figure 4" />
+<div class="fig-caption"><strong>Fig. 4.</strong> Class-conditional conformal performance under shift and external PDO probe calls (<em>&alpha;</em> = 0.10, <em>N</em> = 902). (A) Empirical overall, raw-milk, and pasteurized-milk coverage matching the CLR splits in Table 3 against the 90% target. (B) Trade-off between no-call rate and single-label accuracy across laboratory and technology shifts. (C) Decisions on 200 optional-heat-treatment PDO cheeses (181 leave-lab-out, 19 unseen DecadtH_2024).</div>
+</div>
+
+
 **Table 3.** Class-conditional conformal operating characteristics at $\alpha = 0.10$ within UNINA and under laboratory or curd-technology shifts (*N* = 902; all-target UNINA → others rows: Supplementary Table S6).
 
 | Split (*n* cal raw/past.; *n* test) | Model | Overall cov. | Raw cov. | Past. cov. | Mean set size | No call (%) | Empty (%) | Single-call acc. (%) |
@@ -213,10 +221,6 @@ On the 200 optional-heat-treatment PDO cheeses ($\alpha = 0.10$; Fig. 4C), CLR l
 | Technology shift: Cooked curd held out (158.8/65.2; 186) | CLR logistic reg. | 0.981 | 0.983 | 0.964 | 1.29 | 28.8 | 0.0 | 95.4 |
 | Technology shift: *Pasta filata* held out (177.2/78.4; 96) | CLR logistic reg. | 0.946 | 0.993 | **0.489** | 1.14 | 14.0 | 0.0 | 93.7 |
 
-<div class="fig-box">
-<img src="figures/F4_conformal_lab_shift.png" alt="Figure 4" />
-<div class="fig-caption"><strong>Fig. 4.</strong> Class-conditional conformal performance under shift and external PDO probe calls (<em>&alpha;</em> = 0.10, <em>N</em> = 902). (A) Empirical overall, raw-milk, and pasteurized-milk coverage matching the CLR splits in Table 3 against the 90% target. (B) Trade-off between no-call rate and single-label accuracy across laboratory and technology shifts. (C) Decisions on 200 optional-heat-treatment PDO cheeses (181 leave-lab-out, 19 unseen DecadtH_2024).</div>
-</div>
 
 ### 3.6. Dairy guilds and biomarker consistency across mixed studies and identical recipes
 
@@ -292,7 +296,7 @@ Across 902 public cheese metagenomes spanning 22 studies and 18 laboratory group
 **Generative AI disclosure:** [AUTHORS: declare AI tools and purpose, with full author responsibility.]  
 **Acknowledgements:** [AUTHORS: insert or delete.]  
 **Data availability:** Metagenomic profiles and metadata are in cFMD v1.3.2 (DOI: `10.5281/zenodo.20745131`). Scripts and summary tables are archived at https://github.com/max-89/amin_gouda [AUTHORS: add tagged Zenodo release DOI].  
-**Appendix A. Supplementary data:** `SUPPLEMENTARY_MATERIAL_IJFM_v7.md` (Supplementary Methods and Supplementary Tables S1–S6) and `tables/T1–T4`.
+**Appendix A. Supplementary data:** `SUPPLEMENTARY_MATERIAL_IJFM_v7.md` (Supplementary Methods, Supplementary Fig. S1, and Supplementary Tables S1–S6) and `tables/T1–T4`.
 
 ---
 

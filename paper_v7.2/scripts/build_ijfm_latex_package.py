@@ -567,7 +567,7 @@ def build_table1_tex(cite_map: dict[tuple[str, str], str]) -> str:
         r"\caption{Strict cFMD v1.3.2 cohort ($N = 902$) after BioSample provenance audit and exclusions.}\label{tab:cohort}",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{2.5pt}",
-        r"\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}} llrrrrr>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.2cm} @{}}",
+        r"\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}} llrrrrr>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.0cm} @{}}",
         r"\toprule",
         r"Study (cFMD code) & Lab group & Raw & Past. & $n$ & Keys (no name) & Opt.\ therm. & Milk species & Curd technology & Primary source \\",
         r"\midrule",
@@ -606,11 +606,11 @@ def build_table2_tex() -> str:
     lines = [
         r"\begin{table}[width=\linewidth,cols=7,pos=htbp]",
         r"\caption{Confirmatory Holm--Bonferroni family ($m = 6$), exploratory multi-study fusion benchmarks, and held-out mixed-laboratory LGO contrasts ($N = 902$).}\label{tab:benchmarks}",
-        r"\footnotesize",
-        r"\setlength{\tabcolsep}{3pt}",
-        r"\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}} llrrlrr @{}}",
+        r"\scriptsize",
+        r"\setlength{\tabcolsep}{2.5pt}",
+        r"\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{4.2cm}lrlrrr @{}}",
         r"\toprule",
-        r"Contrast ($n$ $|$ product keys) & Scope & Baseline (recipe) & Comparator & $\Delta$AUROC [95\% CI] & $p_{\mathrm{boot}}$ & $p_{\mathrm{holm}}$ \\",
+        r"Contrast ($n$ $|$ product keys) & Scope & \shortstack[r]{Baseline\\(recipe)} & Comparator & $\Delta$AUROC [95\% CI] & $p_{\mathrm{boot}}$ & $p_{\mathrm{holm}}$ \\",
         r"\midrule",
     ]
     for r in rows:
@@ -643,9 +643,9 @@ def build_table3_tex() -> str:
         r"\caption{Class-conditional conformal operating characteristics at $\alpha = 0.10$ within UNINA and under laboratory or curd-technology shifts ($N = 902$; all-target UNINA $\rightarrow$ others rows: Supplementary Table S6).}\label{tab:conformal}",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{2.5pt}",
-        r"\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}} llrrrrrrr @{}}",
+        r"\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{4.4cm}lrrrrrrr @{}}",
         r"\toprule",
-        r"Split ($n$ cal raw/past.; $n$ test) & Model & Overall cov. & Raw cov. & Past.\ cov. & Mean set size & No call (\%) & Empty (\%) & Single-call acc.\ (\%) \\",
+        r"Split ($n$ cal raw/past.; $n$ test) & Model & \shortstack[r]{Overall\\cov.} & \shortstack[r]{Raw\\cov.} & \shortstack[r]{Past.\\cov.} & \shortstack[r]{Mean\\set size} & \shortstack[r]{No call\\(\%)} & \shortstack[r]{Empty\\(\%)} & \shortstack[r]{Single-call\\acc.\ (\%)} \\",
         r"\midrule",
     ]
     for r in rows:
@@ -660,51 +660,51 @@ def build_table3_tex() -> str:
 
 FIG_BLOCKS = {
     "F1": (
-        r"\begin{figure}[pos=htbp]" + "\n"
+        r"\begin{figure}[pos=!htbp]" + "\n"
         r"  \centering" + "\n"
-        r"  \includegraphics[width=\textwidth]{figures/F1_cohort_and_confounds}" + "\n"
+        r"  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/F1_cohort_and_confounds}" + "\n"
         r"  \caption{Cohort structure, recipe confounding, and non-sequencing benchmarks in the curated cFMD v1.3.2 cohort ($N = 902$). (A) Raw- and pasteurized-milk counts across the 22 retained studies (10 mixed studies in bold). (B) Proportion of raw-milk samples across declared starter culture and curd technology. (C) AUROC of sequencing-protocol, recipe-only, and CLR logistic regression models across within-study validation tiers (left of dashed divider) and single-class-inflated pooled LGO (right).}\label{fig:cohort}" + "\n"
         r"\end{figure}"
     ),
     "F2": (
-        r"\begin{figure}[pos=htbp]" + "\n"
+        r"\begin{figure}[pos=!htbp]" + "\n"
         r"  \centering" + "\n"
-        r"  \includegraphics[width=\textwidth]{figures/F2_within_study_and_re_forest}" + "\n"
+        r"  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/F2_within_study_and_re_forest}" + "\n"
         r"  \caption{Confirmatory contrasts, laboratory heterogeneity, and recipe-matched permutation nulls ($N = 902$). (A) Forest plot of the six Holm-adjusted confirmatory tests, pooled LGO reference, all seven held-out mixed laboratories, and DerSimonian--Laird random-effects summaries (HKSJ 95\% CI and $p$) across 7 mixed laboratories and 10 mixed studies. (B) Matched fixed-$C$ permutation density nulls for CLR logistic regression, comparing unconditional within-study (200 replicates), recipe-matched within-study (1,000 replicates), and single-class-inflated pooled nulls (200 replicates).}\label{fig:re}" + "\n"
         r"\end{figure}"
     ),
     "F3": (
-        r"\begin{figure}[pos=htbp]" + "\n"
+        r"\begin{figure}[pos=!htbp]" + "\n"
         r"  \centering" + "\n"
-        r"  \includegraphics[width=\textwidth]{figures/F3_model_parity_and_heterogeneity}" + "\n"
+        r"  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/F3_model_parity_and_heterogeneity}" + "\n"
         r"  \caption{Model-family parity, sensitivity controls, and cross-laboratory heterogeneity under 18-group LGO ($N = 902$). (A) Within-study AUROC comparing non-sequencing benchmarks, linear and tree-ensemble microbiome models, and four recipe--microbiome combiners. (B) Starter-SGB masking (CLR and binary presence/absence) and label-free study-centering controls across pooled and within-study LGO AUROC relative to the 0.50 chance reference. (C) Held-out within-study AUROC for each of the seven mixed laboratories: recipe-only, CLR logistic regression, and learned stacking (asterisks: unreported starter culture).}\label{fig:parity}" + "\n"
         r"\end{figure}"
     ),
     "F4": (
-        r"\begin{figure}[pos=htbp]" + "\n"
+        r"\begin{figure}[pos=!htbp]" + "\n"
         r"  \centering" + "\n"
-        r"  \includegraphics[width=\textwidth]{figures/F4_conformal_lab_shift}" + "\n"
+        r"  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/F4_conformal_lab_shift}" + "\n"
         r"  \caption{Class-conditional conformal performance under shift and external PDO probe calls ($\alpha = 0.10$, $N = 902$). (A) Empirical overall, raw-milk, and pasteurized-milk coverage matching the CLR splits in Table~\ref{tab:conformal} against the 90\% target. (B) Trade-off between no-call rate and single-label accuracy across laboratory and technology shifts. (C) Decisions on 200 optional-heat-treatment PDO cheeses (181 leave-lab-out, 19 unseen DecadtH\_2024).}\label{fig:conformal}" + "\n"
         r"\end{figure}"
     ),
     "F5": (
-        r"\begin{figure}[pos=htbp]" + "\n"
+        r"\begin{figure}[pos=!htbp]" + "\n"
         r"  \centering" + "\n"
-        r"  \includegraphics[width=\textwidth]{figures/F5_dairy_guilds_and_biomarkers}" + "\n"
+        r"  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/F5_dairy_guilds_and_biomarkers}" + "\n"
         r"  \caption{Dairy guild attributions, taxon consistency across 10 mixed studies, and identical-recipe shifts ($N = 902$). (A) Summed exact linear SHAP across 586 SGBs per guild with reagent-contaminant counts matching \citet{Salter2014}. (B) Top 16 SHAP-ranked SGBs showing mean 18-fold LGO CLR coefficients ($\pm$SD) and fraction of sign-concordant mixed studies out of 10. (C) Pair-weighted raw minus pasteurized prevalence difference inside the 14 identical-recipe cells (2,901 pairs; cell counts raw $>$ past.\ / past.\ $>$ raw in parentheses).}\label{fig:guilds}" + "\n"
         r"\end{figure}"
     ),
     "F6": (
-        r"\begin{figure}[pos=htbp]" + "\n"
+        r"\begin{figure}[pos=!htbp]" + "\n"
         r"  \centering" + "\n"
-        r"  \includegraphics[width=\textwidth]{figures/F6_taxon_by_study_heatmap}" + "\n"
+        r"  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/F6_taxon_by_study_heatmap}" + "\n"
         r"  \caption{Per-study product prevalence difference (raw minus pasteurized, percentage points) for the top 16 SHAP-ranked SGBs and three focal raw-milk NSLAB in each of the 10 mixed studies ($N = 640$). Dots mark taxa absent from both classes; the color scale is clipped at $\pm$75. Study labels give raw/pasteurized product keys; hatching marks studies with fewer than 5 product keys in one class. Right columns give the number of mixed studies with higher raw vs.\ higher pasteurized prevalence and the pair-weighted difference inside the 14 identical-recipe cells (Fig.~\ref{fig:guilds}C).}\label{fig:heatmap}" + "\n"
         r"\end{figure}"
     ),
     "F7": (
-        r"\begin{figure}[pos=htbp]" + "\n"
+        r"\begin{figure}[pos=!htbp]" + "\n"
         r"  \centering" + "\n"
-        r"  \includegraphics[width=\textwidth]{figures/F7_community_map_and_variance}" + "\n"
+        r"  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/F7_community_map_and_variance}" + "\n"
         r"  \caption{Community structure of CLR profiles ($N = 902$). (A) Principal component analysis of unscaled CLR profiles, colored by laboratory group (circles, raw milk; triangles, pasteurized). (B) The same analysis after label-free per-study centering; ellipses show 1 SD around the class means of the mixed studies. (C) Variance explained by the first 10 components before and after centering. (D) Share of each component's variance explained by laboratory group, curd technology, starter culture, and milk treatment (one-way $R^2$) and by species richness (squared correlation), before centering.}\label{fig:pca}" + "\n"
         r"\end{figure}"
     ),
@@ -919,6 +919,18 @@ def build_tex_document(md_text: str, cite_map: dict[tuple[str, str], str]) -> st
 \let\WriteBookmarks\relax
 \def\floatpagepagefraction{1}
 \def\textpagefraction{.001}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 
 \title[mode=title]{Raw-milk cheese authentication from shotgun metagenomes: a cross-laboratory benchmark against declared cheese-making data}
 
@@ -972,11 +984,13 @@ The authors declare that they have no known competing financial interests or per
 Metagenomic profiles and metadata are in cFMD v1.3.2 \citep[DOI: \texttt{10.5281/zenodo.20745131};][]{Dey2026}. Scripts and summary tables are archived at \url{https://github.com/max-89/amin_gouda} [AUTHORS: add tagged Zenodo release DOI].
 
 \section*{Appendix A. Supplementary data}
-Supplementary material related to this article is provided in \texttt{Supplementary\_Material\_IJFM.pdf} (Supplementary Methods and Supplementary Tables S1--S6) and CSV tables \texttt{T1--T4}.
+Supplementary material related to this article is provided in \texttt{Supplementary\_Material\_IJFM.pdf} (Supplementary Methods, Supplementary Fig.~S1, and Supplementary Tables S1--S6) and CSV tables \texttt{T1--T4}.
 
 \bibliographystyle{cas-model2-names}
 \bibliography{references}
 
+\clearpage
+\addtocounter{page}{-1}
 \end{document}
 """
     return preamble + body_latex + endmatter
