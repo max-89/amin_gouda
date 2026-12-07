@@ -2,17 +2,17 @@
 
 Analysis code and results for a cross-laboratory benchmark of raw-milk vs pasteurized-milk cheese prediction from public shotgun metagenomes (curatedFoodMetagenomicData, cFMD v1.3.2), compared with a model built only on declared cheese-making metadata, with Mondrian conformal abstention.
 
-Manuscript (paper v7) prepared for the *International Journal of Food Microbiology*.
+Manuscript (paper v7.1) prepared for the *International Journal of Food Microbiology*.
 
-## Current version: paper v7 (N = 902)
+## Current version: paper v7.1 (N = 902)
 
-The manuscript submitted to IJFM is `paper_v7/`. It uses the expanded cohort of 902 metagenomes from 22 studies and 18 laboratory groups, after a BioSample audit of the cFMD heat-treatment labels.
+`paper_v7.1/` is the updated IJFM manuscript (`MANUSCRIPT_IJFM_v7.1.md`, `IJFM_Full_Manuscript_v7.1.pdf`, and rebuilt `IJFM_SUBMISSION_LATEX/`) refining the dairy-microbiology explanations (Core-to-Rind asymmetry, conditional CLR weight reversals on *Brevibacterium aurantiacum* and *Streptococcus raffinosi*, per-SGB guild attributions, and *Lactobacillus delbrueckii* within-cell reversal) and improving readability while keeping all verified `v5` analysis results (`N = 902`, `22` studies, `18` laboratory groups) unchanged. See `paper_v7.1/CHANGELOG_v7_to_v7.1.md` for details.
 
 | Path | What it is |
 |---|---|
-| `paper_v7/` | Manuscript, Supplementary Material and highlights (Markdown), rendered PDF, figures F1–F5, tables T1–T4 |
-| `paper_v7/IJFM_SUBMISSION_LATEX/` | Elsevier `cas-sc` LaTeX source, `references.bib`, figures, Supplementary Material PDF |
-| `paper_v7/scripts/` | Figure generation, manuscript audit, LaTeX build and check, PDF renderer |
+| `paper_v7.1/` | Updated manuscript (`MANUSCRIPT_IJFM_v7.1.md`), rendered PDF (`IJFM_Full_Manuscript_v7.1.pdf`), Supplementary Material, highlights, changelog, figures F1–F5, tables T1–T4 |
+| `paper_v7.1/IJFM_SUBMISSION_LATEX/` | Rebuilt Elsevier `cas-sc` LaTeX source, `references.bib`, figures, Supplementary Material PDF |
+| `paper_v7.1/scripts/` | Figure generation, manuscript audit, LaTeX build and check, PDF renderer |
 | `scripts/run_phase1_v5.py` | Main v5 analysis: 22-study cohort, recipe-only benchmark, CLR and tree models, learned stacking, six-test Holm family, random-effects meta-analysis, permutation nulls, Mondrian conformal prediction, PDO probe, guilds and SHAP |
 | `scripts/run_side_a_v5.py` | Recipe-matched (conditional) permutation null and identical-recipe cell analysis |
 | `scripts/build_v5_overrides.py`, `scripts/patch_v4_to_v5.py` | BioSample label audit and the v4 to v5 patch |
@@ -25,6 +25,7 @@ The manuscript submitted to IJFM is `paper_v7/`. It uses the expanded cohort of 
 
 | Path | What it is |
 |---|---|
+| `paper_v7/` | Initial IJFM submission snapshot (`N = 902`, `22` studies, `18` laboratory groups) |
 | `paper_v6/` | Paper v6 (N = 738, 20 studies, 2026-11-28): manuscript, results, figures, tables and scripts |
 | `scripts/*_v3.py`, `results_v3/`, `tables_v3/`, `figures_v3/` | v3 analysis (N = 738), including the Phase 2 Set Transformer |
 | `results_v1_kofam/` | KOfam SGB embedding used by Phase 2 (`--v1-results-dir`) |
