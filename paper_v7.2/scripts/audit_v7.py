@@ -2,6 +2,7 @@
 """Comprehensive sci-write, citation, consistency, and v5 result-parity audit for PAPER_v7_REWRITE."""
 
 import json
+import numpy as np
 import re
 import statistics as st
 from pathlib import Path
@@ -135,7 +136,9 @@ def main():
     cond_cell_auc = float(side_sum["cond_perm"]["within_cell_all"]["obs"])
     cond_cell_p = float(side_sum["cond_perm"]["within_cell_all"]["p"])
     cond_pairs_sum = int(side_cells.loc[side_cells["n_pairs"] > 0, "n_pairs"].sum())
-    cond_dir_matches = int((side_taxa["v5_within_cell_dir"] == side_taxa["v4_mixed_prev_dir"]).sum())
+    # 2026-12-15: compare within-cell direction with the CURRENT mean mixed-study difference (not the v4 cohort)
+    _cur = side_taxa.merge(top_df[["sgb", "mixed_6study_prod_prev_diff"]], on="sgb", how="left")
+    cond_dir_matches = int((np.sign(_cur["diff_pairweighted_all"]) == np.sign(_cur["mixed_6study_prod_prev_diff"])).sum())
 
     ef_raw = float(top_df.loc[top_df["species"] == "Enterococcus_faecalis", "mixed_6study_mean_prod_prev_raw"].iloc[0])
     ef_gt = int(top_df.loc[top_df["species"] == "Enterococcus_faecalis", "mixed_studies_raw_gt_past"].iloc[0])
@@ -176,7 +179,7 @@ def main():
         ("v5 Primary Holm parity (0.8290 vs 0.7458; Holm 0.1272 & 0.0012)", (f"{lgo_row['auroc_a']:.4f}" in body and f"{lgo_row['auroc_b']:.4f}" in body and f"{lgo_row['p_holm_primary']:.4f}" in body and f"{unina_out_row['p_holm_primary']:.4f}" in body), f"LGO ph={lgo_row['p_holm_primary']:.4f}, U->O ph={unina_out_row['p_holm_primary']:.4f}"),
         ("v5 HKSJ RE_LGO_MixedLabs (I2 80.6%, p_hksj 0.0719) & LOSO 0.8400", (f"{hksj_labs_i2:.1f}%" in body and f"{hksj_labs_p:.4f}" in body and f"{loso_row['auroc_a']:.4f}" in body), f"I2={hksj_labs_i2:.1f}%, p={hksj_labs_p:.4f}"),
         ("v5 Study-centered CLR (0.6346 ws, 0.4920 pooled)", (f"{sc_ws:.4f}" in body and f"{sc_pl:.4f}" in body), f"ws={sc_ws:.4f}, pool={sc_pl:.4f}"),
-        ("v5 Side A parity (0.5922, 0.0010, 0.7163, 0.0020, 2,901, 10 of 12)", (f"{cond_ws_null:.4f}" in body and f"{cond_ws_p:.4f}" in body and f"{cond_cell_auc:.4f}" in body and f"{cond_cell_p:.4f}" in body and f"{cond_pairs_sum:,} pairs" in body and f"{cond_dir_matches} of 12" in body), f"null={cond_ws_null:.4f}, cell={cond_cell_auc:.4f}, pairs={cond_pairs_sum}"),
+        ("v5 Side A parity (0.5922, 0.0010, 0.7163, 0.0020, 2,901, 9 of 12 vs current mixed direction)", (f"{cond_ws_null:.4f}" in body and f"{cond_ws_p:.4f}" in body and f"{cond_cell_auc:.4f}" in body and f"{cond_cell_p:.4f}" in body and f"{cond_pairs_sum:,} sample pairs" in body and f"{cond_dir_matches} of 12" in body), f"null={cond_ws_null:.4f}, cell={cond_cell_auc:.4f}, pairs={cond_pairs_sum}"),
         ("v5 Conformal 36 configs & PDO probe (18 of 19 abstain, 34 past called raw)", ("36 expanded conformal" in body and f"{n_unseen_abst} of 19" in body and f"{n_known_past_raw}" in body), f"abstain={n_unseen_abst}/19, past_raw={n_known_past_raw}"),
         ("v5 E. faecalis (35.5%, 8/10) & all 6 guild SHAP sums", (f"{ef_raw*100:.1f}%" in body and f"{ef_gt}/10" in body and all(x in body for x in guild_shaps)), f"E.faecalis={ef_raw*100:.1f}% ({ef_gt}/10), guilds=6/6"),
         ("Zero stale v4 main metrics leaked & zero guarded Latin phrase", len(stale_hits) == 0 and no_guarded_latin, f"stale={stale_hits}, latin_ok={no_guarded_latin}"),

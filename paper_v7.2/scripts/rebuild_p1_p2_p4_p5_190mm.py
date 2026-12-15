@@ -303,9 +303,11 @@ def make_p1(meta_strict, X_strict, y_strict):
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#334155", markersize=5.2, label="Raw (n = 656)"),
         Line2D([0], [0], marker="^", color="w", markerfacecolor="#334155", markersize=5.2, label="Past. (n = 246)"),
     ] + [
-        Patch(facecolor=lab_palette[lb], label=lab_short[lb])
-        for lb in ["UNINA", "GardonH_2025", "FontanaF_2023", "FalardeauJ_2023", "WalshAM_2020", "BertuzziAS_2018"]
-    ] + [Patch(facecolor="#9AA5B1", label="Other 12 labs")]
+        # legend generated from the plotted set (edited 2026-12-15: all colored labs keyed, gray count computed)
+        Patch(facecolor=lab_palette[lb], label=f"{lb} (n = {int(lab_counts[lb])})")
+        for lb in top_labs
+    ] + [Patch(facecolor="#9AA5B1",
+               label=f"Other {len(set(labs)) - len(top_labs)} labs (n = {int(other_mask.sum())})")]
     ax_la.legend(handles=leg_a, loc="center", fontsize=7.0, ncol=3, columnspacing=0.6, handletextpad=0.35, handlelength=1.1, borderpad=0.35, frameon=True)
 
     ax_lb = fig.add_subplot(gs_leg[0, 1])
@@ -678,14 +680,14 @@ def make_p5():
 
     # Left Lane: Strict binary cohort (954 -> BioSample fixes -> -52 exclusions -> N = 902)
     fbox(1.5, 64.5, 61.0, 10.2,
-         "cFMD v1.3.2 Strict Binary Candidates: 954 Profiles",
+         "cFMD v1.3.2 Binary Records: 790 Profiles",
          [
-             "Retained after omitting 1 unverified study (BuzzancaD_2024, PRJNA1160470)",
-             "MetaPhlAn 4 SGB profiles + primary literature metadata extracted",
+             "Labeled raw or pasteurized in cFMD; 1 unverified study omitted",
+             "(BuzzancaD_2024, PRJNA1160470); MetaPhlAn 4 SGB profiles",
          ], edge="#1D6FA5", fill="#EFF6FF")
 
     fbox(1.5, 45.2, 61.0, 15.8,
-         "NCBI BioSample & Literature Provenance Audit",
+         "Audit of 4 Cohorts: 790 + 164 = 954 Candidates",
          [
              "2 omitted mixed studies recovered (+164 profiles):",
              "  \u2022 GardonH_2025 (PRJEB64630): +132 (excl. 9 milk, 2 thermized, 1 unspec.)",
@@ -696,7 +698,7 @@ def make_p5():
          ], edge="#1B7A68", fill="#ECFDF5", step=2.15)
 
     fbox(1.5, 29.0, 61.0, 12.6,
-         "Pre-Specified Binary Exclusions (n = 52 excluded)",
+         "Binary Exclusions: 954 − 52 = 902",
          [
              "\u2022 36 PfeferT_xxxx (PRJNA430402): E. coli-spiked enrichment broths",
              "\u2022 13 raw-labeled thermized samples (12 MASTER_WP4_UNINA_2, 1 WolfeBE_2014)",
@@ -710,7 +712,7 @@ def make_p5():
              "22 studies \u2192 18 lab groups (5 UNINA merged, n = 373, blocking facility leakage)",
              "7 mixed labs (10 mixed studies, n = 640, 6,811 pairs)  |  12 single-class (n = 262)",
              "552 product keys (207 unnamed sample-ID fallbacks)  |  77 opt. thermization",
-             "Complete metadata subset: n = 445 (199 keys)  |  14 same-recipe cells: 2,901 pairs",
+             "Complete metadata subset: n = 445 (199 keys)  |  14 matched cells: 2,901 pairs",
          ], edge="#0F172A", fill="#F8FAFC", step=2.45)
 
     # Right Lane: Optional-treatment PDO records (201 -> -1 missing -> n = 200)
@@ -756,8 +758,8 @@ def make_p5():
                            facecolor="#F1F5F9", edgecolor="#64748B", linewidth=1.1, zorder=2)
     ax.add_patch(p_bot)
     ax.text(50.0, 3.4,
-            "Strict Fold Hygiene: All prevalence filters, CLR centering, and scaling fit inside outer training folds only;\n"
-            "zero product keys shared across cross-validation or LGO partitions.",
+            "Fold hygiene (primary models): prevalence filters, CLR transform, and scaling fit inside outer training folds only;\n"
+            "no product key shared across cross-validation or LGO partitions.",
             ha="center", va="center", fontsize=7.0, color="#1E293B", fontweight="bold", zorder=4)
 
     save_exact(fig, "P5_biosample_audit_flowchart")

@@ -11,18 +11,18 @@
 
 | Component | Arm or tier | Specification | Estimand and scope |
 |---|---|---|---|
-| **Validation tiers** | Tier 1A: within-study cross-validation (5-fold, product-key grouped) | `UNINA_SM_2025`, `DeFilippisF_xxxx`, `WolfeBE_2014` (confirmatory); `GardonH_2025`, `CM_UNINA_FFOOD`, `FalardeauJ_2023`, `MASTER_WP4_UNINA_1`, `WalshAM_2020`, and pooled 10-study CV (exploratory; `SantAnnaMF_2025` and `SaakC_2023` excluded with 1 minority key) | Within-study AUROC; stratified 10-study AUROC |
+| **Validation tiers** | Tier 1A: within-study cross-validation (up to 5 folds, capped by minority-class keys; product-key grouped) | `UNINA_SM_2025`, `DeFilippisF_xxxx`, `WolfeBE_2014` (confirmatory); `GardonH_2025`, `CM_UNINA_FFOOD`, `FalardeauJ_2023`, `MASTER_WP4_UNINA_1`, `WalshAM_2020`, and pooled 10-study CV (exploratory; `SantAnnaMF_2025` and `SaakC_2023` excluded with 1 minority key) | Within-study AUROC; stratified 10-study AUROC |
 | | Tier 1B: UNINA ↔ other laboratories | Two-way hold-out between UNINA (*n* = 373) and non-UNINA laboratories (*n* = 529, 6 mixed labs; confirmatory within mixed studies) | Pair-weighted within-study AUROC; ΔAUROC vs. recipe-only model |
-| | Tier 2A: restricted subsets | Selected-starter uncooked/semi-cooked subset (*n* = 168, 97 keys); complete-metadata subset (*n* = 445, 199 keys, excluding `GardonH_2025`, `SantAnnaMF_2025`, `SaakC_2023`; exploratory) | Within-study AUROC under 5-fold CV and 18-lab LGO |
+| | Tier 2A: restricted subsets | Selected-starter uncooked/semi-cooked subset (*n* = 168, 97 keys); complete-metadata subset (*n* = 445, 199 keys, excluding `GardonH_2025`, `SantAnnaMF_2025`, `SaakC_2023`; exploratory) | Within-study AUROC under 5-fold CV and LGO over the laboratory groups present (4 and 10, respectively) |
 | | Tier 2B: LGO (18 groups), LOSO (22 studies), sensitivity | 18-group LGO (confirmatory); 22-study LOSO; LGO without optional thermization (*n* = 825, 540 keys); per-lab LGO across 7 mixed labs; 200 permutations | Within-study AUROC across 10 mixed studies vs. pooled AUROC |
 | | Tier 3: curd technology and core/rind | LGO predictions stratified by curd technology; core ↔ rind transfer (*n* = 623 core, 218 rind; exploratory) | Technology-stratified and core/rind-transfer AUROC |
 | **Non-sequencing benchmarks** | Recipe-only model (primary baseline) | *L*<sub>2</sub> logistic regression (`class_weight="balanced"`) on one-hot curd technology, starter type, milk species, cheese part, and 2 missingness flags | Predictability from declared recipe |
 | | Sequencing-protocol model | *L*<sub>2</sub> logistic regression on DNA extraction kit, sequencing platform, standardized `log(1 + reads)`, median read length, and 2 missingness flags | Technical protocol confounding |
 | **Microbiome models and controls** | CLR and presence/absence logistic regression | Nested-*C* *L*<sub>2</sub> logistic regression on SGBs in ≥ 2 training samples; CLR (*ε* = 10<sup>−4</sup> on 0–100% abundances) or binary detection | Linear compositional vs. presence/absence signal |
 | | Tree ensembles (exploratory) | Random forest, histogram gradient boosting, XGBoost, LightGBM on CLR + presence/absence of SGBs in ≥ 5 training samples | Nonlinear taxon interactions |
-| | Starter-masked and study-centered controls | (i) Zeroing 5 starter SGBs prior to CLR or binary presence/absence; (ii) label-free per-study CLR centering relative to global training mean (*n* ≥ 5 studies) | Sensitivity to starter species and study shift |
+| | Starter-masked and study-centered controls | (i) Zeroing 5 starter SGBs prior to CLR or binary presence/absence; (ii) label-free per-study CLR centering relative to the global training mean, applied to training studies and to each held-out study with *n* ≥ 5 (needs a batch of test profiles) | Sensitivity to starter species and study shift |
 | **Fusion models** | Learned stacking (primary) | Balanced logistic meta-learner (*C* = 1.0) on up to 5-fold inner clipped logits `[10^-4, 1 - 10^-4]` of recipe-only and CLR models | Six confirmatory Holm contrasts |
-| | Equal-weight, mixed-only stacking, and feature concatenation | Fixed 0.5/0.5 logit average; stacker fitted on mixed studies only; unified regularized model on CLR + 2× recipe features | Robustness against single-class stacker distortion |
+| | Equal-weight, mixed-only stacking, and feature concatenation | Fixed 0.5/0.5 logit average; stacker fitted on mixed studies only; unified regularized model on CLR + 2× recipe features; no stacker could be fitted where inner splits lacked both classes (Tier 1A `MASTER_WP4_UNINA_1`, `WalshAM_2020`) | Robustness against single-class stacker distortion |
 
 ### 2. Archival Note: Set Transformer Sensitivity Arm Evaluated on the Unexpanded Cohort (*N* = 738)
 
@@ -40,9 +40,9 @@ Before the NCBI BioSample provenance audit recovered `GardonH_2025`, `SantAnnaMF
 - **Tier sample counts:** The non-UNINA laboratories in Tier 1B (*n* = 529) include 315 samples across 6 mixed labs. Core-versus-rind transfer (*n* = 623 core vs. 218 rind) excludes 61 samples labeled neither or both.
 - **Within-study pairs per mixed laboratory (6,811 total):** UNINA 3,271; `GardonH_2025` 1,856; `WalshAM_2020` 684; `FalardeauJ_2023` 640; `SantAnnaMF_2025` 192; `WolfeBE_2014` 96; `SaakC_2023` 72.
 - **Product keys shared across row-based splits:** In conformal technology hold-outs, 6 product keys (4 single-label and 2 dual-label) spanned technologies across train and test. Core-versus-rind transfer shared 10 product keys (6 in `GardonH_2025`, 3 in `SantAnnaMF_2025`, and 1 in `MASTER_WP4_TEAGASC_1`).
-- **Inner tuning of *C*:** Inner grouping used laboratory group (≥ 4 groups), falling back to study (≥ 3) and then product key, selecting *C* by pooled inner AUROC. When fewer than two inner splits held both classes, *C* defaulted to 0.05 (> 100 features) or 1.0.
+- **Inner tuning of *C*:** Inner grouping used laboratory group (≥ 4 groups), falling back to study (≥ 3) and then product key, selecting *C* by pooled inner AUROC. Inner tuning used up to 3 stratified group folds. When fewer than two folds were possible or no inner split held both classes, *C* defaulted to 0.05 (> 100 features) or 1.0; with one usable split, *C* was chosen on that split alone and stayed at the first grid value (0.01) if its pooled validation labels held one class. Tuning reused the outer-fold preprocessing; the stacker refitted transforms inside its inner folds but reused the outer *C*.
 - **Starter-masked control:** The five masked starter SGBs were *Streptococcus thermophilus*, *Lactococcus lactis*, *Lactococcus cremoris*, *Lactobacillus helveticus*, and *Lactobacillus delbrueckii*.
-- **Conformal splits inside UNINA:** 56/22/22 nominal and 54/22/24 realized, with 8 pasteurized calibration products (8–15 samples) per split.
+- **Conformal splits inside UNINA:** 56/22/22 nominal and 54/22/24 realized, with 8 pasteurized calibration products (8–15 samples) per split. The pasteurized threshold was infinite in 1 of 5 splits at $\alpha = 0.10$ (the split with 8 calibration samples) and in all 5 splits at $\alpha = 0.05$; Table 3 reports mean coverage across the five splits.
 - **Conformal quantile rule:** NumPy's "higher" quantile rule returns the $(k + 1)$-th order statistic whenever $k = \lceil (n_y + 1)(1 - \alpha) \rceil < n_y$, one calibration rank more conservative than the exact finite-sample quantile.
 
 ---
@@ -51,7 +51,7 @@ Before the NCBI BioSample provenance audit recovered `GardonH_2025`, `SantAnnaMF
 
 <div class="fig-box">
 <img src="figures/FS1_cohort_flowchart.png" alt="Supplementary Figure S1" />
-<div class="fig-caption"><strong>Supplementary Fig. S1.</strong> Curation of the strict binary cohort (954 candidate profiles, 52 excluded, <em>N</em> = 902) and of the external optional-heat-treatment PDO probe (201 records, 1 excluded, <em>n</em> = 200).</div>
+<div class="fig-caption"><strong>Supplementary Fig. S1.</strong> Curation of the strict binary cohort (790 cFMD binary records plus 164 recovered profiles = 954 candidates; 52 excluded; <em>N</em> = 902) and of the external optional-heat-treatment PDO probe (201 records, 1 excluded, <em>n</em> = 200).</div>
 </div>
 
 ## Supplementary Table S2. Prior Evidence Summary
@@ -68,18 +68,18 @@ Before the NCBI BioSample provenance audit recovered `GardonH_2025`, `SantAnnaMF
 
 ## Supplementary Table S3. Recipe-Matched Conditional Permutation Results (*N* = 902; Sensitivity Analysis)
 
-All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic regression pipeline from `run_phase1_v5.py`, shuffling product-label units 1,000 times strictly within `study × curd technology × starter culture` cells (`run_side_a_v5.py`, `H:/Amin_gouda/results_v5/`).
+All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic regression pipeline from `run_phase1_v5.py`, shuffling product-label units 1,000 times strictly within `study × curd technology × starter culture` cells (`run_side_a_v5.py`, `H:/Amin_gouda/results_v5/`). Cells do not match milk species or cheese part, and an unreported technology or starter is its own code.
 
 ### S3A. Conditional Permutation Null vs. Observed AUROC (1,000 replicates)
 
 | Readout | Observed AUROC | Recipe-matched null (mean ± SD) | *p*-value (`(k+1)/1001`) |
 |---|---:|---:|---:|
 | Within-study AUROC (6,811 pairs, 10 studies) | **0.7366** | 0.5922 ± 0.0374 | **0.0010** (0/1,000 ≥ obs) |
-| Inside same-recipe cells (14 cells, 2,901 pairs) | **0.7163** | 0.4997 ± 0.0626 | **0.0020** (1/1,000 ≥ obs) |
-| Inside complete-metadata same-recipe cells (8 cells, 929 pairs) | 0.6233 | 0.4972 ± 0.1118 | 0.1419 (141/1,000 ≥ obs) |
+| Inside matched cells (14 cells, 2,901 pairs) | **0.7163** | 0.4997 ± 0.0626 | **0.0020** (1/1,000 ≥ obs) |
+| Inside complete-metadata matched cells (8 cells, 929 pairs) | 0.6233 | 0.4972 ± 0.1118 | 0.1419 (141/1,000 ≥ obs) |
 | Pooled AUROC | **0.8259** | 0.7146 ± 0.0345 | **0.0010** (0/1,000 ≥ obs) |
 
-### S3B. Same-Recipe Cells Holding Both Milk Classes (14 cells, 2,901 pairs, 216 product units)
+### S3B. Matched Cells Holding Both Milk Classes (14 cells, 2,901 sample pairs, 1,868 product pairs, 216 product units)
 
 | Cell (`study \| technology \| starter`) | Complete metadata | Raw samples (units) | Past. samples (units) | Pairs | CLR AUROC |
 |---|---|---:|---:|---:|---:|
@@ -98,22 +98,24 @@ All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic
 | `WolfeBE_2014 \| Unreported \| Selected` | No | 1 (1) | 3 (3) | 3 | 1.000 |
 | `UNINA_SM_2025 \| Semicooked \| Unreported` | No | 2 (2) | 1 (1) | 2 | 1.000 |
 
-### S3C. Biomarker Prevalence Direction Inside the 14 Same-Recipe Cells (216 product units)
+### S3C. Biomarker Prevalence Direction Inside the 14 Matched Cells (216 product units; any detection per unit, weighted by raw × pasteurized product pairs)
 
-| Taxon | Pair-weighted diff. (raw − past.) | Cells (raw > past. / past. > raw) | Units present | Matches unexpanded (`v4`) direction |
-|---|---:|---|---:|---|
-| *Enterococcus faecalis* | +0.589 | 8 / 0 | 101 | Yes |
-| *Lacticaseibacillus paracasei* | +0.404 | 7 / 2 | 135 | Yes |
-| *Lacticaseibacillus rhamnosus* | +0.231 | 4 / 1 | 41 | Yes |
-| *Brevibacterium aurantiacum* | +0.105 | 11 / 2 | 172 | Yes |
-| *Schleiferilactobacillus harbinensis* | +0.077 | 6 / 1 | 25 | Yes |
-| *Leuconostoc mesenteroides* | +0.050 | 9 / 4 | 152 | Yes |
-| *Limosilactobacillus fermentum* | +0.026 | 3 / 0 | 6 | Yes |
-| *Lacticaseibacillus casei* | +0.011 | 3 / 1 | 4 | Yes |
-| *Lactococcus lactis* | +0.006 | 4 / 2 | 206 | Yes |
-| *Lactobacillus delbrueckii* | −0.041 | 3 / 5 | 65 | Yes |
-| *Thermus thermophilus* | 0.000 | 1 / 2 | 3 | Tie |
-| *Streptococcus raffinosi* | 0.000 | 0 / 0 | 0 | Absent from all 14 cells |
+| Taxon | Product-pair-weighted diff. (raw − past.) | Cells (raw > past. / past. > raw) | Units present | Matches unexpanded (`v4`) direction | Matches current mixed-study direction |
+|---|---:|---|---:|---|---|
+| *Enterococcus faecalis* | +0.589 | 8 / 0 | 101 | Yes | Yes |
+| *Lacticaseibacillus paracasei* | +0.404 | 7 / 2 | 135 | Yes | Yes |
+| *Lacticaseibacillus rhamnosus* | +0.231 | 4 / 1 | 41 | Yes | Yes |
+| *Brevibacterium aurantiacum* | +0.105 | 11 / 2 | 172 | Yes | Yes |
+| *Schleiferilactobacillus harbinensis* | +0.077 | 6 / 1 | 25 | Yes | Yes |
+| *Leuconostoc mesenteroides* | +0.050 | 9 / 4 | 152 | Yes | Yes |
+| *Limosilactobacillus fermentum* | +0.026 | 3 / 0 | 6 | Yes | Yes |
+| *Lacticaseibacillus casei* | +0.011 | 3 / 1 | 4 | Yes | Yes |
+| *Lactococcus lactis* | +0.006 | 4 / 2 | 206 | Yes | Yes |
+| *Lactobacillus delbrueckii* | −0.041 | 3 / 5 | 65 | Yes | No (mixed +0.030) |
+| *Thermus thermophilus* | 0.000 | 1 / 2 | 3 | Tie | No difference in cells (mixed −0.090) |
+| *Streptococcus raffinosi* | 0.000 | 0 / 0 | 0 | Absent from all 14 cells | Absent (mixed −0.023) |
+
+*Notes:* The `v4` column compares with the 6-study pre-audit cohort. The last column compares with the mean per-study product prevalence difference across the 10 current mixed studies: 9 of 12 taxa match, 1 reverses, and 2 show no within-cell difference.
 
 ---
 
@@ -132,14 +134,14 @@ All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic
 | *Glutamicibacter arilaitensis* | Rind/smear | −0.218 ± 0.193 | 0.193 | 38.3 | 35.7 | 6/10 / 3/10 | Smear taxon |
 | *Lactococcus laudensis* | Ungrouped | −0.193 ± 0.192 | 0.191 | 33.4 | 32.5 | 2/10 / 6/10 | Psychrotrophic LAB |
 | *Streptococcus raffinosi* | Ungrouped | −0.139 ± 0.102 | 0.183 | 2.7 | 5.0 | 0/10 / 1/10 | Rare; described from human milk (Nguyen et al., 2024) |
-| *Thermus thermophilus* | Ungrouped | −0.275 ± 0.200 | 0.180 | 3.0 | 12.0 | 2/10 / 2/10 | Pink-defect cohort (Quigley et al., 2016) |
+| *Thermus thermophilus* | Ungrouped | −0.275 ± 0.200 | 0.180 | 3.0 | 12.0 | 2/10 / 2/10 | 48 past. vs. 19 raw detections; 10 of the 48 from the pink-defect cohort (Quigley et al., 2016) |
 
 ---
 
 ## Supplementary Data Files (`tables/`)
 
 - **Table T1 (`tables/T1_strict_22study_cohort.csv/.md`):** Complete 22-study metadata summary (`N = 902`, `552` product keys, BioProject accessions, curd technologies, starters). Systematic sample-by-sample audit of whether original cFMD heat-treatment declarations derive from vat logs or PDO product rules remains incomplete beyond the four studies verified against NCBI BioSample and source papers (`FalardeauJ_2023`, `SaakC_2023`, `GardonH_2025`, `SantAnnaMF_2025`).
-- **Table T2 (`tables/T2_benchmark_primary_and_exploratory.csv/.md`):** Classical ΔAUROC contrasts (`202` rows across all validation tiers and fusion combiners: learned stacking, equal-weight fusion, mixed-only stacking, and feature concatenation).
+- **Table T2 (`tables/T2_benchmark_primary_and_exploratory.csv/.md`):** Classical ΔAUROC contrasts (`202` rows across all validation tiers and fusion combiners: learned stacking, equal-weight fusion, mixed-only stacking, and feature concatenation). In Tier 1A `MASTER_WP4_UNINA_1` and `WalshAM_2020`, no stacker could be fitted; their mixed-only stacking rows repeat the equal-weight fallback and are not independent fits.
 - **Table T3 (`tables/T3_conformal_operating_characteristics.csv/.md`):** Complete 36-configuration Mondrian conformal summary (`CLR logistic regression` and `learned stacking` across `α = 0.05` and `0.10`).
 - **Table T4 (`tables/T4_top_sgbs_within_mixed_audit.csv/.md`):** Top 25 SHAP-ranked SGBs plus *Lacticaseibacillus rhamnosus* (rank 27) with 18-fold LGO coefficients, 10-mixed-study product prevalences, and corrected *Thermus thermophilus* cohort annotation (`is_kit_contaminant_risk = False`).
 
@@ -148,7 +150,7 @@ All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic
 | Contrast (*n* \| product keys) | Scope | Baseline (recipe) | Comparator | ΔAUROC [95% CI] | *p*<sub>boot</sub> |
 |---|---|---:|---:|---|---:|
 | 5-fold CV, GardonH_2025 (132 \| 126)* | Single study | 0.6444 | Learned stack 0.9041 | +0.2597 [+0.1269, +0.3961] | 0.0004 |
-| 5-fold CV, FalardeauJ_2023 (56 \| 15) | Single study | 0.5000 | Learned stack 0.2328 | −0.2672 [−0.4531, −0.0265] | 0.0346 |
+| 4-fold CV, FalardeauJ_2023 (56 \| 15) | Single study | 0.5000 | Learned stack 0.2328 | −0.2672 [−0.4531, −0.0265] | 0.0346 |
 | Selected non-cooked LGO (168 \| 97) | Within-study | 0.4983 | Equal-weight 0.7437 | +0.2454 [+0.1004, +0.3472] | 0.0030 |
 | Complete metadata LGO (445 \| 199) | Within-study | 0.6043 | Learned stack 0.7715 | +0.1672 [+0.0110, +0.3039] | 0.0392 |
 | 18-lab LGO (902 \| 552) | Within-study | 0.7458 | Mixed-only stack 0.8343 | +0.0885 [+0.0238, +0.1504] | 0.0090 |

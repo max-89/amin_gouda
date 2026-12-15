@@ -597,6 +597,7 @@ def make_f5():
     top_df = pd.read_csv(RES_DIR / "phase1_top_sgbs_v3.csv")
     guild_df = pd.read_csv(RES_DIR / "phase1_guild_summary_v3.csv")
     side_t = pd.read_csv(RES_DIR / "a_taxa_within_cell_v5.csv")
+    cells_df = pd.read_csv(RES_DIR / "a_cells_pair_counts_v5.csv")
     res_json = json.loads((RES_DIR / "phase1_v3_results.json").read_text(encoding="utf-8"))
     n_lgo = int(res_json["n_lab_groups"])
     n_mix_st = int(res_json["n_mixed_studies"])
@@ -629,7 +630,7 @@ def make_f5():
         ax.text(r["sum_exact_linear_shap"] + 0.16, yi, tag, va="center", fontsize=7.2, color="#1E293B")
     ax.set_yticks(y_g)
     ax.set_yticklabels([guild_plain.get(g, g) for g in gd["guild"]], fontsize=7.4)
-    ax.set_xlabel("Sum of exact linear SHAP values (log-odds)", fontsize=7.8)
+    ax.set_xlabel("Sum of mean absolute linear SHAP values (log-odds scale)", fontsize=7.8)
     ax.set_xlim(0, gd["sum_exact_linear_shap"].max() * 1.38)
     panel_letter(ax, "A", x=-0.50, y=1.02)
 
@@ -638,18 +639,15 @@ def make_f5():
     style_axes(ax_b, "x")
     t16 = top_df.head(16).iloc[::-1].copy().reset_index(drop=True)
     y_t = np.arange(len(t16))
-    cols_t = [
-        PAL["defect"] if r["species"] == "Thermus_thermophilus"
-        else (PAL["raw"] if r["lgo_coef_mean"] > 0 else PAL["past"])
-        for _, r in t16.iterrows()
-    ]
+    # colors give the sign of the conditional CLR coefficient for the raw class, not prevalence enrichment
+    cols_t = [PAL["raw"] if r["lgo_coef_mean"] > 0 else PAL["past"] for _, r in t16.iterrows()]
     ax_b.barh(y_t, t16["lgo_coef_mean"], xerr=t16["lgo_coef_std"], color=cols_t, height=0.66, capsize=2.2, alpha=0.92,
               error_kw={"elinewidth": 1.0, "ecolor": "#334155"})
     ax_b.axvline(0.0, color="#1E293B", lw=1.0)
     sp_labels = []
     for yi, r in t16.iterrows():
         sp_tex = fmt_species_tex(r["species"])
-        tag = " (defect cohort)" if r["species"] == "Thermus_thermophilus" else (" (starter)" if bool(r["is_starter_masked_ctrl"]) else "")
+        tag = " (starter)" if bool(r["is_starter_masked_ctrl"]) else ""
         sp_labels.append(f"{sp_tex}{tag}")
         c_mix = int(r["mixed_studies_raw_gt_past"]) if r["lgo_coef_mean"] > 0 else int(r["mixed_studies_past_gt_raw"])
         x_txt = r["lgo_coef_mean"] + (r["lgo_coef_std"] + 0.025 if r["lgo_coef_mean"] >= 0 else -(r["lgo_coef_std"] + 0.025))
@@ -660,11 +658,10 @@ def make_f5():
     ax_b.set_xlabel(f"Mean CLR coefficient across {n_lgo} LGO folds (\u00b1SD)", fontsize=7.8)
     ax_b.set_xlim(-0.62, 0.90)
     legend_handles = [
-        Patch(facecolor=PAL["raw"], label="Raw enriched"),
-        Patch(facecolor=PAL["past"], label="Past. enriched"),
-        Patch(facecolor=PAL["defect"], label="Defect cohort"),
+        Patch(facecolor=PAL["raw"], label="Positive CLR coefficient (raw class)"),
+        Patch(facecolor=PAL["past"], label="Negative CLR coefficient"),
     ]
-    ax_b.legend(handles=legend_handles, loc="lower center", bbox_to_anchor=(0.50, 1.015), frameon=True, fontsize=7.2, ncol=3)
+    ax_b.legend(handles=legend_handles, loc="lower center", bbox_to_anchor=(0.50, 1.015), frameon=True, fontsize=7.2, ncol=2)
     panel_letter(ax_b, "B", x=-0.50, y=1.02)
 
     # Panel C: Same-recipe-cell prevalence shifts across 14 cells (2,901 pairs)
@@ -683,7 +680,8 @@ def make_f5():
     ax_c.set_yticks(y_c)
     ax_c.set_yticklabels([r["species"].replace("_", " ") for _, r in st_present.iterrows()], fontsize=7.2, fontstyle="italic")
     ax_c.set_xlim(-0.18, 0.84)
-    ax_c.set_xlabel("Pair-weighted prevalence difference (raw \u2212 past.; 14 identical-recipe cells, 2,901 pairs)", fontsize=7.6)
+    n_prod_pairs = int((cells_df["n_raw_prod"] * cells_df["n_past_prod"]).sum())
+    ax_c.set_xlabel(f"Product-pair-weighted prevalence difference (raw \u2212 past.; 14 matched cells, {n_prod_pairs:,} product pairs)", fontsize=7.6)
     panel_letter(ax_c, "C", x=-0.50, y=1.02)
 
     save_exact(fig, "F5_dairy_guilds_and_biomarkers")

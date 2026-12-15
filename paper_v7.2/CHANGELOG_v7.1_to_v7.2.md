@@ -23,3 +23,25 @@ Scripts: `scripts/rebuild_f1_f5_190mm.py` (Figs. 1-5) and `scripts/rebuild_p1_p2
 | Tables 1-3 narrowed (smaller font, wrapped first column, two-line headers) | Tables 2 and 3 ran past the right margin |
 | Heatmap (Fig. 6) shows white numbers on dark hatched cells | Low contrast in hatched cells |
 No value changed. One text edit: the Appendix A line now lists Supplementary Fig. S1.
+
+## Integrity-review fixes (2026-12-15)
+
+An independent review traced every main-table number to the results exports and found no fabricated values and no test-to-training leakage. It found overstated wording, some wrong attributions, and wrong figure labels. All were corrected. No analysis was re-run and no result value changed.
+
+| Change | Where |
+|---|---|
+| "Identical-recipe cells" renamed "matched cells"; matched attributes (study, curd technology, starter) and unmatched ones (milk species, cheese part) stated | Abstract, 2.4, 3.3, 3.6, 4.1, 4.3, Conclusions, S3 |
+| Direction agreement now 9 of 12 against the current mixed cohort (was 10 of 12 against the pre-audit cohort); S3C gains a current-cohort column | 3.3, S3C |
+| Within-cell prevalence shifts weighted by 1,868 product pairs (not 2,901 sample pairs); GardonH_2025 supplies 83.9% | Fig. 5C, captions, 4.1, S3B/S3C |
+| Fig. 5B colors show coefficient sign, not enrichment | Fig. 5B, caption |
+| *Thermus thermophilus*: 48 pasteurized vs. 19 raw detections, 10 from the pink-defect cohort | 3.6, 4.3, S4 |
+| I² and HKSJ p describe the stacking-minus-recipe gain, not CLR | Abstract, 3.2, 4.2, Conclusions, Highlights |
+| Pooled-null inflation attributed to between-study comparisons | Abstract, 3.3, 4.1 |
+| BioSample checks limited to four cohorts (238 profiles); repeated SantAnnaMF_2025 BioSample disclosed | Abstract, 1.3, 2.1, Limitations |
+| Actual CV fold counts; fallback stacker rows flagged | 2.2, S1, S5, T2 note |
+| UNINA-to-others recipe baselines 0.500–0.697; missing-starter "inflation" claim removed | 3.2, 4.2 |
+| Conformal: infinite threshold in 1 of 5 splits at α = 0.10; coverage per profile; under-covered class depends on the shift | 2.5, 3.5, 4.4, Supplementary §3 |
+| Technology and core/rind strata dominated by single studies | 3.2, 4.3 |
+| SHAP defined as mean absolute value; tree-ensemble parity wording; study-centered control is batch-dependent; inner-tuning fallback as coded | 2.2, 2.6, 3.4, S1, Supplementary §3 |
+| Fig. 7 legend generated from the plotted labs; Fig. 6 caption lists the two added taxa; Fig. S1 flow 790 + 164 = 954 − 52 = 902 | Figs. 6, 7, S1 |
+| New `scripts/check_tables_vs_results.py`: Tables 1–3 match the results exports (46/46 rows) and the LaTeX tables match the Markdown | scripts |

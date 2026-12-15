@@ -691,14 +691,14 @@ FIG_BLOCKS = {
         r"\begin{figure}[pos=!htbp]" + "\n"
         r"  \centering" + "\n"
         r"  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/F5_dairy_guilds_and_biomarkers}" + "\n"
-        r"  \caption{Dairy guild attributions, taxon consistency across 10 mixed studies, and identical-recipe shifts ($N = 902$). (A) Summed exact linear SHAP across 586 SGBs per guild with reagent-contaminant counts matching \citet{Salter2014}. (B) Top 16 SHAP-ranked SGBs showing mean 18-fold LGO CLR coefficients ($\pm$SD) and fraction of sign-concordant mixed studies out of 10. (C) Pair-weighted raw minus pasteurized prevalence difference inside the 14 identical-recipe cells (2,901 pairs; cell counts raw $>$ past.\ / past.\ $>$ raw in parentheses).}\label{fig:guilds}" + "\n"
+        r"  \caption{Dairy guild attributions, taxon consistency across 10 mixed studies, and matched-cell shifts ($N = 902$). (A) Summed mean absolute exact linear SHAP values across 586 SGBs per guild, with reagent-contaminant counts matching \citet{Salter2014}. (B) Top 16 SHAP-ranked SGBs showing mean LGO CLR coefficients ($\pm$SD); colors give the coefficient sign for the raw class, not prevalence enrichment, and numbers give the mixed studies, out of 10, whose prevalence difference has the same sign. (C) Raw minus pasteurized product prevalence difference inside the 14 matched cells, weighted by raw $\times$ pasteurized product pairs (1,868 pairs; cell counts raw $>$ past.\ / past.\ $>$ raw in parentheses).}\label{fig:guilds}" + "\n"
         r"\end{figure}"
     ),
     "F6": (
         r"\begin{figure}[pos=!htbp]" + "\n"
         r"  \centering" + "\n"
         r"  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/F6_taxon_by_study_heatmap}" + "\n"
-        r"  \caption{Per-study product prevalence difference (raw minus pasteurized, percentage points) for the top 16 SHAP-ranked SGBs and three focal raw-milk NSLAB in each of the 10 mixed studies ($N = 640$). Dots mark taxa absent from both classes; the color scale is clipped at $\pm$75. Study labels give raw/pasteurized product keys; hatching marks studies with fewer than 5 product keys in one class. Right columns give the number of mixed studies with higher raw vs.\ higher pasteurized prevalence and the pair-weighted difference inside the 14 identical-recipe cells (Fig.~\ref{fig:guilds}C).}\label{fig:heatmap}" + "\n"
+        r"  \caption{Per-study product prevalence difference (raw minus pasteurized, percentage points) for the top 16 SHAP-ranked SGBs and two further raw-milk NSLAB (\textit{Schleiferilactobacillus harbinensis} and \textit{Lacticaseibacillus rhamnosus}) in each of the 10 mixed studies ($N = 640$). Dots mark taxa absent from both classes; the color scale is clipped at $\pm$75. Study labels give raw/pasteurized product keys; hatching marks studies with fewer than 5 product keys in one class. Right columns give the number of mixed studies with higher raw vs.\ higher pasteurized prevalence and the product-pair-weighted difference inside the 14 matched cells (Fig.~\ref{fig:guilds}C).}\label{fig:heatmap}" + "\n"
         r"\end{figure}"
     ),
     "F7": (
@@ -729,7 +729,7 @@ SECTION_LABELS = {
     "3.3. Unconditional and recipe-matched permutation nulls": "sec:res_perm",
     "3.4. Model-family parity, sensitivity controls, and laboratory heterogeneity": "sec:res_parity",
     "3.5. Conformal abstention within UNINA, shift failure, and PDO calls": "sec:res_conformal",
-    "3.6. Dairy guilds and biomarker consistency across mixed studies and identical recipes": "sec:res_guilds",
+    "3.6. Dairy guilds and biomarker consistency across mixed studies and matched cells": "sec:res_guilds",
     "3.7. Community structure before and after study centering": "sec:res_pca",
     "4. Discussion": "sec:disc",
     "4.1. Genuine recipe-controlled signal versus pooled baseline inflation": "sec:disc_signal",
