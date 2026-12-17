@@ -163,7 +163,9 @@ def main():
     # Check zero stale v4 metrics leak into v5 claims & zero forbidden Latin phrase
     # (N=738 is allowed strictly in the archival reference to v4 in §2.3/§4.2/SM §2? Actually let's check!)
     stale_tokens = ["4,051", "80.7%", "0.3962", "−1.340", "0.756", "524 SGBs", "44 conformal", "36 (46.2%)", "15 of 19"]
-    stale_hits = [tok for tok in stale_tokens if tok in prose_before_disc]
+    # Digit-boundary match: v5 recipe-only fixed-C AUROC 0.7566 must not hit the v4 token 0.756.
+    stale_hits = [tok for tok in stale_tokens
+                  if re.search(r"(?<![\d.,])" + re.escape(tok) + r"(?!\d)", prose_before_disc)]
     no_guarded_latin = not bool(re.search(r"\bpost[\s-]+hoc\b", md + "\n" + sm, re.I))
 
     checks = [

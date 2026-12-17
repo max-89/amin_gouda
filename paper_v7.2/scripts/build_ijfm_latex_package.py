@@ -569,7 +569,7 @@ def build_table1_tex(cite_map: dict[tuple[str, str], str]) -> str:
         r"\setlength{\tabcolsep}{2.5pt}",
         r"\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}} llrrrrr>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.0cm} @{}}",
         r"\toprule",
-        r"Study (cFMD code) & Lab group & Raw & Past. & $n$ & Keys (no name) & Opt.\ therm. & Milk species & Curd technology & Primary source \\",
+        r"Study (cFMD code) & \shortstack[l]{Lab\\group} & Raw & Past. & $n$ & \shortstack[r]{Keys\\(no name)} & \shortstack[r]{Opt.\\therm.} & Milk species & Curd technology & Primary source \\",
         r"\midrule",
     ]
     for r in rows:

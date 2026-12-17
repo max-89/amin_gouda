@@ -45,3 +45,21 @@ An independent review traced every main-table number to the results exports and 
 | SHAP defined as mean absolute value; tree-ensemble parity wording; study-centered control is batch-dependent; inner-tuning fallback as coded | 2.2, 2.6, 3.4, S1, Supplementary §3 |
 | Fig. 7 legend generated from the plotted labs; Fig. 6 caption lists the two added taxa; Fig. S1 flow 790 + 164 = 954 − 52 = 902 | Figs. 6, 7, S1 |
 | New `scripts/check_tables_vs_results.py`: Tables 1–3 match the results exports (46/46 rows) and the LaTeX tables match the Markdown | scripts |
+
+## Concision and clarity edits (2026-12-17)
+
+Edits after independent concision reviews. No analysis was re-run. Two values from existing result exports are now reported in the text: the recipe-only permutation result and the learned-stacking LOSO p-value.
+
+| Change | Where |
+|---|---|
+| Abstract adds the complete-metadata matched-cell result (0.623, p = 0.142) beside the 14-cell result (0.716, p = 0.002) | Abstract |
+| Missing-starter sensitivity (Δ = +0.164 vs. +0.160) reported in Results; the Discussion points to it | 3.2, 4.2 |
+| LOSO p-values for learned stacking (0.0166) and mixed-only stacking (0.0040) both named | 3.2 |
+| Recipe-only permutation result reported (0.7566 vs. null 0.5041 ± 0.0506, p = 0.0050) | 3.3 |
+| Matched-cell taxon results moved from 3.3 to 3.6, so figures are first cited in order | 3.3, 3.6 |
+| Per-study fold counts moved to Supplementary Table S1 | 2.2, S1 |
+| Section 3.7, the thermal/ALP paragraph and the Conclusions shortened; every caveat number kept | 3.7, 4.3, 5 |
+| Archival Set Transformer sentence removed from the Discussion (still disclosed in 2.3 and Supplementary Methods §2) | 4.2 |
+| Species-richness explanation hedged; incorrect majority-class explanation of conformal miscoverage removed; product-unit averaging method stated | 4.3, 4.4, 4.5 |
+| Table 1 headers set on two lines to fit the text width; Fig. 6 no longer tags *Thermus thermophilus* as a defect taxon | Table 1, Fig. 6 |
+| Audit stale-number check matches whole numbers only | scripts/audit_v7.py |

@@ -517,9 +517,7 @@ def make_p2(meta_strict, X_strict, y_strict, all_sgbs):
         sp_tex = fmt_species_tex(row["species"])
         sgb_tag = f" ({row['sgb'].split('|t__')[-1]})" if sp_counts[row["species"]] > 1 else ""
         tag = ""
-        if row["species"] == "Thermus_thermophilus":
-            tag = " [defect]"
-        elif bool(row["is_starter_masked_ctrl"]):
+        if bool(row["is_starter_masked_ctrl"]):
             tag = " [starter]"
         y_labels.append(f"{sp_tex}{sgb_tag}{tag}")
         gcol = GUILD_COLORS.get(row["guild"], "#64748B")
