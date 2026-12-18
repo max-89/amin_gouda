@@ -2,9 +2,13 @@
 
 Analysis code and results for a cross-laboratory benchmark of raw-milk vs pasteurized-milk cheese prediction from public shotgun metagenomes (curatedFoodMetagenomicData, cFMD v1.3.2), compared with a model built only on declared cheese-making metadata, with Mondrian conformal abstention.
 
-Manuscript (paper v7.1) prepared for the *International Journal of Food Microbiology*.
+Manuscript (paper v7.3) prepared for the *International Journal of Food Microbiology*.
 
-## Current version: paper v7.1 (N = 902)
+## Current version: paper v7.3 (fact-checked; N = 902)
+
+`paper_v7.3/` applies a full fact-check of v7.2 (every number, claim, citation, figure, table and data file; reports in `factcheck_v7.3/`, change list in `paper_v7.3/CHANGELOG_v7.2_to_v7.3.md`). Its analysis numbers are still the published `results_v5`. `reruns_v7.3/` rebuilds the analysis from the public cFMD v1.3.2 Zenodo archive (reproduction plus alternative laboratory groupings and corrected source data); see `factcheck_v7.3/HANDOFF.md` for the decisions these raise.
+
+## Previous version: paper v7.1 (N = 902)
 
 `paper_v7.1/` is the updated IJFM manuscript (`MANUSCRIPT_IJFM_v7.1.md`, `IJFM_Full_Manuscript_v7.1.pdf`, and rebuilt `IJFM_SUBMISSION_LATEX/`) refining the dairy-microbiology explanations (Core-to-Rind asymmetry, conditional CLR weight reversals on *Brevibacterium aurantiacum* and *Streptococcus raffinosi*, per-SGB guild attributions, and *Lactobacillus delbrueckii* within-cell reversal) and improving readability while keeping all verified `v5` analysis results (`N = 902`, `22` studies, `18` laboratory groups) unchanged. See `paper_v7.1/CHANGELOG_v7_to_v7.1.md` for details.
 
@@ -40,10 +44,12 @@ The input data are public and are not redistributed here. Download cFMD v1.3.2 f
 ```
 python scripts/run_phase1_v5.py --data-dir data --overrides-csv label_overrides/v5_label_overrides.csv --out-dir results_v5
 python scripts/run_side_a_v5.py --data-dir data --overrides-csv label_overrides/v5_label_overrides.csv --out-dir results_v5
-python paper_v7/scripts/generate_paper_figures_v7.py --results-dir results_v5 --fig-dir paper_v7/figures --tab-dir paper_v7/tables
+python paper_v7.3/scripts/generate_paper_figures_v7.py --results-dir results_v5 --fig-dir paper_v7.3/figures --tab-dir paper_v7.3/tables
 ```
 
 The scripts' default paths point to the authors' machines; pass the arguments above instead. The v3 commands are in the history of this file.
+
+The Zenodo file `SegataLab/cFMD-v1.3.2.zip` can be used directly as `data/cFMD_v1.3.2.zip`; extract `cFMD_metadata.tsv` and `cFMD_datasets.tsv` from its top folder into `data/`. Rerunning the commands above this way reproduces the cohort and all confirmatory statistics of `results_v5` (details in `reruns_v7.3/README.md`). Figure scripts for F6, F7 and FS1 are not in the repository.
 
 ## Label audit
 

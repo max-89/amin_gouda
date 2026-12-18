@@ -1,0 +1,52 @@
+{
+  "observed": {
+    "pooled": 0.795604674796748,
+    "within_study": 0.7379239465570401,
+    "within_study_pairs": 6811,
+    "within_study_k": 10,
+    "within_cell_all": 0.7156153050672182,
+    "within_cell_all_pairs": 2901,
+    "within_cell_all_k": 14,
+    "within_cell_complete": 0.6232508073196986,
+    "within_cell_complete_pairs": 929,
+    "within_cell_complete_k": 8
+  },
+  "cond_perm": {
+    "n_perm": 1000,
+    "elapsed_s": 171.9,
+    "within_study": {
+      "obs": 0.7379239465570401,
+      "null_mean": 0.5930216185216867,
+      "null_sd": 0.03759265163297738,
+      "k_ge": 0,
+      "n": 1000,
+      "p": 0.000999000999000999
+    },
+    "within_cell_all": {
+      "obs": 0.7156153050672182,
+      "null_mean": 0.49972257206192966,
+      "null_sd": 0.06266040547075528,
+      "k_ge": 0,
+      "n": 1000,
+      "p": 0.000999000999000999
+    },
+    "within_cell_complete": {
+      "obs": 0.6232508073196986,
+      "null_mean": 0.49729792677341456,
+      "null_sd": 0.11181365469537781,
+      "k_ge": 144,
+      "n": 1000,
+      "p": 0.14485514485514486
+    },
+    "pooled": {
+      "obs": 0.795604674796748,
+      "null_mean": 0.6731464133163602,
+      "null_sd": 0.03869533776370711,
+      "k_ge": 0,
+      "n": 1000,
+      "p": 0.000999000999000999
+    }
+  },
+  "n_mixed_cells": 14,
+  "table4_dir_agree_v4": 10
+}

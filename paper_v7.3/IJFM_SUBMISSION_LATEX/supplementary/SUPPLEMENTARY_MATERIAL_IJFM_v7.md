@@ -12,7 +12,7 @@
 | Component | Arm or tier | Specification | Estimand and scope |
 |---|---|---|---|
 | **Validation tiers** | Tier 1A: within-study cross-validation (up to 5 folds, capped by minority-class keys: 5 in the three confirmatory studies and `GardonH_2025`, 4 in `FalardeauJ_2023`, 3 in `CM_UNINA_FFOOD`, and 2 in `MASTER_WP4_UNINA_1` and `WalshAM_2020`; product-key grouped) | `UNINA_SM_2025`, `DeFilippisF_xxxx`, `WolfeBE_2014` (confirmatory); `GardonH_2025`, `CM_UNINA_FFOOD`, `FalardeauJ_2023`, `MASTER_WP4_UNINA_1`, `WalshAM_2020`, and pooled 10-study CV (exploratory; `SantAnnaMF_2025` and `SaakC_2023` excluded with 1 minority key) | Within-study AUROC; stratified 10-study AUROC |
-| | Tier 1B: UNINA ↔ other laboratories | Two-way hold-out between UNINA (*n* = 373) and non-UNINA laboratories (*n* = 529, 6 mixed labs; confirmatory within mixed studies) | Pair-weighted within-study AUROC; ΔAUROC vs. recipe-only model |
+| | Tier 1B: UNINA ↔ other laboratories | Two-way hold-out between UNINA (*n* = 373) and non-UNINA laboratories (*n* = 529, including 315 profiles from 6 mixed labs; confirmatory within mixed studies) | Pair-weighted within-study AUROC; ΔAUROC vs. recipe-only model |
 | | Tier 2A: restricted subsets | Selected-starter uncooked/semi-cooked subset (*n* = 168, 97 keys); complete-metadata subset (*n* = 445, 199 keys; profiles with curd technology and starter both reported, so mixed studies `GardonH_2025`, `SantAnnaMF_2025` and `SaakC_2023` drop out; exploratory) | Within-study AUROC under 5-fold CV and LGO over the laboratory groups present (4 and 10, respectively) |
 | | Tier 2B: LGO (18 groups), LOSO (22 studies), sensitivity | 18-group LGO (confirmatory); 22-study LOSO; LGO without optional thermization (*n* = 825, 540 keys); per-lab LGO across 7 mixed labs; 200 permutations | Within-study AUROC across 10 mixed studies vs. pooled AUROC |
 | | Tier 3: curd technology and core/rind | LGO predictions stratified by curd technology; core ↔ rind transfer (*n* = 623 core, 218 rind; exploratory) | Technology-stratified and core/rind-transfer AUROC |
@@ -37,13 +37,17 @@
 - **Conformal splits inside UNINA:** 56/22/22 nominal and 54/22/24 realized, with 8 pasteurized calibration products (8–15 samples) per split. The pasteurized threshold was infinite in 1 of 5 splits at $\alpha = 0.10$ (the split with 8 calibration samples) and in all 5 splits at $\alpha = 0.05$; Table 3 reports mean coverage across the five splits.
 - **Conformal quantile rule:** NumPy's "higher" quantile rule returns the $(k + 1)$-th order statistic whenever $k = \lceil (n_y + 1)(1 - \alpha) \rceil < n_y$, one calibration rank more conservative than the exact finite-sample quantile.
 
+### 3. Reagent-Contaminant Flag
+
+- **Flagged genera:** An SGB was flagged as a possible reagent contaminant when it belonged to 1 of 11 genera from Table 1 of Salter et al. (2014) that are not typical cheese taxa: *Acinetobacter*, *Bradyrhizobium*, *Brevundimonas*, *Burkholderia*, *Comamonas*, *Cutibacterium* (*Propionibacterium* in Salter et al.), *Methylobacterium*, *Novosphingobium*, *Ralstonia*, *Sphingomonas*, and *Stenotrophomonas*. Dairy-associated genera on the same list (for example *Pseudomonas*, *Psychrobacter*, *Corynebacterium*, *Brevibacterium*, *Brochothrix*, and *Streptococcus*) were not flagged. *Thermus*, which is not on that list, was treated as a cheese taxon (Quigley et al., 2016).
+
 ---
 
 ## Supplementary Figure S1. Cohort curation flow
 
 <div class="fig-box">
 <img src="../figures/FS1_cohort_flowchart.png" alt="Supplementary Figure S1" />
-<div class="fig-caption"><strong>Supplementary Fig. S1.</strong> Curation of the strict binary cohort (790 cFMD binary records plus 164 recovered profiles = 954 candidates; 52 excluded; <em>N</em> = 902) and of the external optional-heat-treatment PDO probe (201 records, 1 excluded, <em>n</em> = 200).</div>
+<div class="fig-caption"><strong>Supplementary Fig. S1.</strong> Curation of the strict binary cohort (790 cFMD binary records plus 164 recovered profiles = 954 candidates; 52 excluded; <em>N</em> = 902) and of the external optional-heat-treatment probe (mostly PDO cheeses; 201 records, 1 excluded, <em>n</em> = 200). The flowchart quotes the cFMD label "Facoltative" (optional heat treatment).</div>
 </div>
 
 ## Supplementary Table S2. Prior Evidence Summary
@@ -126,16 +130,9 @@ All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic
 | *Glutamicibacter arilaitensis* | Rind/smear | −0.218 ± 0.193 | 0.193 | 38.3 | 35.7 | 6/10 / 3/10 | Smear taxon |
 | *Lactococcus laudensis* | Ungrouped | −0.193 ± 0.192 | 0.191 | 33.4 | 32.5 | 2/10 / 6/10 | Psychrotrophic LAB |
 | *Streptococcus raffinosi* | Ungrouped | −0.139 ± 0.102 | 0.183 | 2.7 | 5.0 | 0/10 / 1/10 | Rare; described from human milk (Nguyen et al., 2024) |
-| *Thermus thermophilus* | Ungrouped | −0.275 ± 0.200 | 0.180 | 3.0 | 12.0 | 2/10 / 2/10 | 48 past. vs. 19 raw detections; 10 of the 48 from the pink-defect cohort (Quigley et al., 2016) |
+| *Thermus thermophilus* | Ungrouped | −0.275 ± 0.200 | 0.180 | 3.0 | 12.0 | 2/10 / 2/10 | 48 past. vs. 19 raw detections; 42 of the 48 from two Teagasc studies (32 at ≤ 0.3% in `BertuzziAS_2018`; 10 from the pink-discoloration study, Quigley et al., 2016); 17 of the 19 raw from UNINA |
 
 ---
-
-## Supplementary Data Files
-
-- **Table T1 (`T1_strict_22study_cohort.csv`):** Complete 22-study metadata summary (`N = 902`, `552` product keys, BioProject accessions, curd technologies, starters). Systematic sample-by-sample audit of whether original cFMD heat-treatment declarations derive from vat logs or PDO product rules remains incomplete beyond the four studies verified against NCBI BioSample and source papers (`FalardeauJ_2023`, `SaakC_2023`, `GardonH_2025`, `SantAnnaMF_2025`).
-- **Table T2 (`T2_benchmark_primary_and_exploratory.csv`):** Classical ΔAUROC contrasts (`202` rows across all validation tiers and fusion combiners: learned stacking, equal-weight fusion, mixed-only stacking, and feature concatenation). In Tier 1A `MASTER_WP4_UNINA_1` and `WalshAM_2020`, no stacker could be fitted; their mixed-only stacking rows repeat the equal-weight fallback and are not independent fits.
-- **Table T3 (`T3_conformal_operating_characteristics.csv`):** Complete 36-configuration Mondrian conformal summary (`CLR logistic regression` and `learned stacking` across `α = 0.05` and `0.10`).
-- **Table T4 (`T4_top_sgbs_within_mixed_audit.csv`):** Top 25 SHAP-ranked SGBs plus *Lacticaseibacillus rhamnosus* (rank 27) with 18-fold LGO coefficients, 10-mixed-study product prevalences, and corrected *Thermus thermophilus* cohort annotation (`is_kit_contaminant_risk = False`).
 
 ## Supplementary Table S5. Exploratory ΔAUROC Contrasts Not in the Holm Family (*N* = 902)
 
@@ -168,6 +165,42 @@ All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic
 | Lab shift: UNINA → others, all (116.8/22.4; 529) | Learned stacking | 0.884 | 0.847 | 0.952 | 1.43 | 42.8 | 0.0 | 79.2 |
 
 *Notes:* Rows use all non-UNINA test profiles (*n* = 529); main-text Table 3 gives the mixed-study subset (*n* = 315). Fig. 4B labels the learned-stacking point of this split.
+
+---
+
+## Supplementary Table S7. Reproduction from the public archive and sensitivity to laboratory grouping and source-record corrections
+
+All columns except *Published* were rebuilt from the cFMD v1.3.2 Zenodo archive with the archived scripts (Python 3.13; scikit-learn 1.10.0, XGBoost 3.4.1, LightGBM 4.7.0, SHAP 0.54.1). **A:** published 18-group mapping, published data. **B:** Teagasc (5 datasets, including `MASTER_WP4_TEAGASC_1`), University of Parma (2) and Dutton-laboratory (2) datasets merged (12 groups). **C:** provenance-based grouping, as B but with `MASTER_WP4_TEAGASC_1` (sequenced with the UNINA/MASTER datasets) in the UNINA group (12 groups). **D:** UNINA and all Teagasc datasets in one group (11 groups; `WalshAM_2020` then sits on the UNINA side of Tier 1B). **E:** published grouping with corrected source records: rind and core of 7 cheeses under one product key (2 `UNINA_SM_2025` pecorinos, 4 `WalshAM_2020` cheeses, 1 `LeechJ_2020` wagashi), `SRR30729963` assigned to cheese W, 6 `BertuzziAS_2018` commercial smear-culture mixes excluded, and 9 milk-species codes corrected from product names (*N* = 896). **F:** C with the corrections of E. Δ stack = learned stacking − recipe-only AUROC; Holm *p* over the six confirmatory contrasts; RE = random-effects stacking gain across held-out mixed laboratories (HKSJ). Run A differs from *Published* only where tied inner-CV choices of *C* or tree-ensemble implementations changed with library versions.
+
+| Statistic                            | Published              | A                      | B                      | C                      | D                      | E                      | F                      |
+|:-------------------------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|
+| N (raw / past.)                      | 902 (656/246)          | 902 (656/246)          | 902 (656/246)          | 902 (656/246)          | 902 (656/246)          | 896 (656/240)          | 896 (656/240)          |
+| Lab groups (mixed)                   | 18 (7)                 | 18 (7)                 | 12 (6)                 | 12 (6)                 | 11 (5)                 | 18 (7)                 | 12 (6)                 |
+| UNINA_SM_2025 CLR                    | 0.879                  | 0.879                  | 0.879                  | 0.879                  | 0.879                  | 0.780                  | 0.780                  |
+| UNINA_SM_2025: Δ stack (Holm p)      | +0.057 (0.117)         | +0.057 (0.117)         | +0.057 (0.094)         | +0.057 (0.094)         | +0.057 (0.140)         | +0.033 (0.296)         | +0.033 (0.296)         |
+| DeFilippisF_xxxx: Δ stack (Holm p)   | -0.041 (0.919)         | -0.041 (0.919)         | -0.041 (0.919)         | -0.041 (0.690)         | -0.041 (0.919)         | -0.041 (0.919)         | -0.041 (0.834)         |
+| WolfeBE_2014: Δ stack (Holm p)       | +0.052 (1.000)         | +0.052 (1.000)         | +0.052 (1.000)         | +0.052 (0.690)         | +0.052 (1.000)         | +0.010 (1.000)         | +0.010 (0.896)         |
+| LGO recipe / CLR / stack             | 0.746 / 0.748 / 0.829  | 0.746 / 0.751 / 0.828  | 0.746 / 0.742 / 0.832  | 0.757 / 0.746 / 0.852  | 0.766 / 0.729 / 0.820  | 0.745 / 0.751 / 0.829  | 0.757 / 0.746 / 0.849  |
+| LGO: Δ stack (Holm p)                | +0.083 (0.127)         | +0.083 (0.134)         | +0.085 (0.044)         | +0.096 (0.049)         | +0.054 (0.601)         | +0.084 (0.112)         | +0.092 (0.038)         |
+| UNINA → others (Holm p)              | 0.696 → 0.856 (0.001)  | 0.696 → 0.856 (0.001)  | 0.696 → 0.856 (0.001)  | 0.611 → 0.788 (0.020)  | 0.618 → 0.743 (0.207)  | 0.622 → 0.815 (0.004)  | 0.611 → 0.788 (0.017)  |
+| Others → UNINA (Holm p)              | 0.823 → 0.841 (1.000)  | 0.823 → 0.841 (1.000)  | 0.823 → 0.845 (1.000)  | 0.822 → 0.879 (0.690)  | 0.858 → 0.827 (1.000)  | 0.821 → 0.840 (1.000)  | 0.823 → 0.876 (0.834)  |
+| RE gain, k (HKSJ p; I²)              | +0.124, 7 (0.072; 81%) | +0.123, 7 (0.072; 81%) | +0.106, 6 (0.040; 75%) | +0.127, 6 (0.045; 64%) | +0.130, 5 (0.081; 84%) | +0.116, 7 (0.064; 75%) | +0.119, 6 (0.037; 53%) |
+| Recipe-matched: CLR vs null (p)      | 0.737 vs 0.592 (0.001) | 0.737 vs 0.592 (0.001) | 0.738 vs 0.593 (0.001) | 0.740 vs 0.592 (0.001) | 0.723 vs 0.586 (0.002) | 0.739 vs 0.593 (0.001) | 0.741 vs 0.593 (0.001) |
+| 14 matched cells (p)                 | 0.716 (0.002)          | 0.716 (0.002)          | 0.716 (0.001)          | 0.715 (0.001)          | 0.717 (0.001)          | 0.720 (0.001)          | 0.718 (0.001)          |
+| 8 complete cells (p)                 | 0.623 (0.142)          | 0.623 (0.142)          | 0.623 (0.145)          | 0.619 (0.151)          | 0.629 (0.131)          | 0.624 (0.131)          | 0.618 (0.142)          |
+| Complete-metadata LGO: CLR vs recipe | 0.773 vs 0.604         | 0.773 vs 0.604         | 0.773 vs 0.604         | 0.764 vs 0.667         | 0.792 vs 0.688         | 0.773 vs 0.604         | 0.764 vs 0.667         |
+| Positive recipe weights              | 18/18                  | 18/18                  | 12/12                  | 12/12                  | 11/11                  | 18/18                  | 12/12                  |
+| Probe raw calls (past.-declared)     | 34/78                  | 34/78                  | 35/78                  | 36/78                  | 25/78                  | 35/78                  | 34/78                  |
+| *Thermus* LGO coefficient            | -0.275                 | -0.320                 | -0.233                 | -0.196                 | -0.178                 | -0.299                 | -0.198                 |
+
+---
+
+## Supplementary Data Files
+
+- **Supplementary Data T1 (`T1_strict_22study_cohort.csv`):** Complete 22-study metadata summary (`N = 902`, `552` product keys, project accessions of the cohort samples, curd technologies, starters; the 8 `MASTER_WP4_TEAGASC_1` profiles have ENA sample records under PRJEB70611 but no public reads). Systematic sample-by-sample audit of whether original cFMD heat-treatment declarations derive from vat logs or PDO product rules remains incomplete beyond the four studies verified against NCBI BioSample and source papers (`FalardeauJ_2023`, `SaakC_2023`, `GardonH_2025`, `SantAnnaMF_2025`).
+- **Supplementary Data T2 (`T2_benchmark_primary_and_exploratory.csv`):** Classical ΔAUROC contrasts (`202` rows across all validation tiers and fusion combiners: learned stacking, equal-weight fusion, mixed-only stacking, and feature concatenation). In Tier 1A `MASTER_WP4_UNINA_1` and `WalshAM_2020`, no stacker could be fitted; their mixed-only stacking rows repeat the equal-weight fallback and are not independent fits.
+- **Supplementary Data T3 (`T3_conformal_operating_characteristics.csv`):** Complete 36-configuration Mondrian conformal summary (`CLR logistic regression` and `learned stacking` across `α = 0.05` and `0.10`).
+- **Supplementary Data T4 (`T4_top_sgbs_within_mixed_audit.csv`):** Top 25 SHAP-ranked SGBs plus *Lacticaseibacillus rhamnosus* (rank 27) with 18-fold LGO coefficients, 10-mixed-study product prevalences, and corrected *Thermus thermophilus* cohort annotation (`is_kit_contaminant_risk = False`).
 
 ---
 

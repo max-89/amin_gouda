@@ -1,0 +1,723 @@
+{
+  "exclusion_log": {
+    "n_strict_raw_pasteurization_yes_no": 954,
+    "n_excluded_pfefer_spiked_enriched": 36,
+    "n_excluded_thermisation_yes": 13,
+    "v5_override_log": {
+      "applied": true,
+      "overrides_file": "/home/user/amin_gouda/label_overrides/v5_label_overrides.csv",
+      "n_relabeled": 74,
+      "n_added": 164,
+      "studies_touched": [
+        "FalardeauJ_2023",
+        "GardonH_2025",
+        "SaakC_2023",
+        "SantAnnaMF_2025"
+      ]
+    },
+    "n_strict_clean": 902
+  },
+  "n_strict": 902,
+  "n_raw": 656,
+  "n_past": 246,
+  "n_products": 552,
+  "n_studies": 22,
+  "n_lab_groups": 12,
+  "n_mixed_studies": 10,
+  "mixed_studies": [
+    "GardonH_2025",
+    "CM_UNINA_FFOOD",
+    "UNINA_SM_2025",
+    "MASTER_WP4_UNINA_1",
+    "FalardeauJ_2023",
+    "WalshAM_2020",
+    "DeFilippisF_xxxx",
+    "SantAnnaMF_2025",
+    "WolfeBE_2014",
+    "SaakC_2023"
+  ],
+  "n_mixed_labs": 6,
+  "mixed_labs": [
+    "DUTTON",
+    "FalardeauJ_2023",
+    "GardonH_2025",
+    "SantAnnaMF_2025",
+    "TEAGASC",
+    "UNINA"
+  ],
+  "n_sgbs_total": 2822,
+  "unmatched_strict": [
+    [
+      "CM_UNINA_FFOOD",
+      "FFOOD_301",
+      "Parmigiano_Reggiano"
+    ],
+    [
+      "CM_UNINA_FFOOD",
+      "FFOOD_303",
+      "Parmigiano_Reggiano"
+    ],
+    [
+      "CM_UNINA_FFOOD",
+      "FFOOD_305",
+      "Parmigiano_Reggiano"
+    ]
+  ],
+  "unmatched_fac": [
+    [
+      "CM_UNINA_FFOOD",
+      "FFOOD_293",
+      "Taleggio"
+    ]
+  ],
+  "mmuphin_executed": false,
+  "mmuphin_note": "R MMUPHin was not executed; asymmetric training-only study centering dropped in favor of symmetric label-free test-time centering sensitivity arm Sens_Bio_CLR_TestCentered.",
+  "c_grid": [
+    0.01,
+    0.05,
+    0.2,
+    1.0
+  ],
+  "stack_weights_lgo": [
+    {
+      "group": "DUTTON",
+      "w_meta": 1.094846888178716,
+      "w_clr": 0.38761004623536366,
+      "w_mix_only_meta": 1.1205637863462052,
+      "w_mix_only_clr": 0.37283761663863496,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "EscobarZepedaA_2016",
+      "w_meta": 0.7492517690458864,
+      "w_clr": 0.3542695520889577,
+      "w_mix_only_meta": 0.7735291568290655,
+      "w_mix_only_clr": 0.34054224458343024,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "FalardeauJ_2023",
+      "w_meta": 0.7092756110858326,
+      "w_clr": 0.33328603935559054,
+      "w_mix_only_meta": 0.7132008573280552,
+      "w_mix_only_clr": 0.26044617081258653,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "GardonH_2025",
+      "w_meta": 0.7202471448598309,
+      "w_clr": 0.38813957782591857,
+      "w_mix_only_meta": 0.7016366883341671,
+      "w_mix_only_clr": 0.36873530058917825,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "PARMA",
+      "w_meta": 0.734072036969158,
+      "w_clr": 0.6491954801279536,
+      "w_mix_only_meta": 0.6871111530267893,
+      "w_mix_only_clr": 0.5687652725478917,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "PorcellatoD_2016",
+      "w_meta": 3.370559299740826,
+      "w_clr": 0.38054891264706264,
+      "w_mix_only_meta": 3.0310477943866347,
+      "w_mix_only_clr": 0.40672513877318767,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "QuijadaN_2022",
+      "w_meta": 0.7666908543325662,
+      "w_clr": 0.35249433626149085,
+      "w_mix_only_meta": 0.7844987099020467,
+      "w_mix_only_clr": 0.3417484911868931,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "SantAnnaMF_2025",
+      "w_meta": 0.7551720123816951,
+      "w_clr": 0.3908210339629104,
+      "w_mix_only_meta": 0.8442029988890364,
+      "w_mix_only_clr": 0.383214575289376,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "TEAGASC",
+      "w_meta": 0.49197105785858075,
+      "w_clr": 0.40470494933769785,
+      "w_mix_only_meta": 0.7943775105787533,
+      "w_mix_only_clr": 0.3175969046046358,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "UNINA",
+      "w_meta": 0.8475658221741534,
+      "w_clr": 0.1944190315273437,
+      "w_mix_only_meta": 0.49381680672087125,
+      "w_mix_only_clr": 0.2945534970206871,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "YangC_2021",
+      "w_meta": 0.730698504159424,
+      "w_clr": 0.36297792052531574,
+      "w_mix_only_meta": 0.7648378985275383,
+      "w_mix_only_clr": 0.33860943402097826,
+      "inner_group": "lab_group"
+    },
+    {
+      "group": "YasirM_2023",
+      "w_meta": 0.7466260833609579,
+      "w_clr": 0.35865328909117594,
+      "w_mix_only_meta": 0.7719209324056138,
+      "w_mix_only_clr": 0.34359226065255094,
+      "inner_group": "lab_group"
+    }
+  ],
+  "stacker_offset_diagnostic_unina_fold": [
+    {
+      "dataset_name": "BertuzziAS_2018",
+      "n": 42,
+      "y_raw_mean": 0.0,
+      "is_mixed_in_tr": false,
+      "oof_meta_logit_mean": -3.2608962357329196,
+      "oof_meta_logit_std": 8.881784197001252e-16,
+      "oof_clr_logit_mean": 1.9820780909000608,
+      "oof_clr_logit_std": 1.3730640057900565
+    },
+    {
+      "dataset_name": "EscobarZepedaA_2016",
+      "n": 1,
+      "y_raw_mean": 1.0,
+      "is_mixed_in_tr": false,
+      "oof_meta_logit_mean": 1.1261655635751813,
+      "oof_meta_logit_std": 0.0,
+      "oof_clr_logit_mean": 4.842481457097421,
+      "oof_clr_logit_std": 0.0
+    },
+    {
+      "dataset_name": "FalardeauJ_2023",
+      "n": 56,
+      "y_raw_mean": 0.2857142857142857,
+      "is_mixed_in_tr": true,
+      "oof_meta_logit_mean": -1.447112186973827,
+      "oof_meta_logit_std": 2.220446049250313e-16,
+      "oof_clr_logit_mean": 0.03497527438471566,
+      "oof_clr_logit_std": 2.8589408029109986
+    },
+    {
+      "dataset_name": "FontanaF_2023",
+      "n": 128,
+      "y_raw_mean": 1.0,
+      "is_mixed_in_tr": false,
+      "oof_meta_logit_mean": 0.7442154952408676,
+      "oof_meta_logit_std": 2.220446049250313e-16,
+      "oof_clr_logit_mean": 1.4637559210430955,
+      "oof_clr_logit_std": 2.234552700263559
+    },
+    {
+      "dataset_name": "GardonH_2025",
+      "n": 132,
+      "y_raw_mean": 0.8787878787878788,
+      "is_mixed_in_tr": true,
+      "oof_meta_logit_mean": 2.8795619427956343,
+      "oof_meta_logit_std": 0.6241343958309782,
+      "oof_clr_logit_mean": 3.303947512774932,
+      "oof_clr_logit_std": 3.047801536452885
+    },
+    {
+      "dataset_name": "LeechJ_2020",
+      "n": 2,
+      "y_raw_mean": 1.0,
+      "is_mixed_in_tr": false,
+      "oof_meta_logit_mean": -0.6819583103440113,
+      "oof_meta_logit_std": 0.03451458866730428,
+      "oof_clr_logit_mean": -0.5711016494739364,
+      "oof_clr_logit_std": 0.9506537893369066
+    },
+    {
+      "dataset_name": "MilaniC_2019",
+      "n": 2,
+      "y_raw_mean": 1.0,
+      "is_mixed_in_tr": false,
+      "oof_meta_logit_mean": 1.9633997628955275,
+      "oof_meta_logit_std": 0.0,
+      "oof_clr_logit_mean": 1.3107778380090696,
+      "oof_clr_logit_std": 0.7173107062468564
+    },
+    {
+      "dataset_name": "PorcellatoD_2016",
+      "n": 12,
+      "y_raw_mean": 0.0,
+      "is_mixed_in_tr": false,
+      "oof_meta_logit_mean": -0.7647988084596101,
+      "oof_meta_logit_std": 0.0,
+      "oof_clr_logit_mean": -1.0932166964064443,
+      "oof_clr_logit_std": 0.0944293137749565
+    },
+    {
+      "dataset_name": "QuigleyL_2016",
+      "n": 10,
+      "y_raw_mean": 0.0,
+      "is_mixed_in_tr": false,
+      "oof_meta_logit_mean": -1.7687921314203634,
+      "oof_meta_logit_std": 0.0,
+      "oof_clr_logit_mean": 4.897971444800355,
+      "oof_clr_logit_std": 0.391279775717715
+    },
+    {
+      "dataset_name": "QuijadaN_2022",
+      "n": 2,
+      "y_raw_mean": 1.0,
+      "is_mixed_in_tr": false,
+      "oof_meta_logit_mean": -1.8378213087549722,
+      "oof_meta_logit_std": 0.0,
+      "oof_clr_logit_mean": 5.055931971005028,
+      "oof_clr_logit_std": 0.2512223254018231
+    },
+    {
+      "dataset_name": "SaakC_2023",
+      "n": 18,
+      "y_raw_mean": 0.3333333333333333,
+      "is_mixed_in_tr": true,
+      "oof_meta_logit_mean": -0.9447694518139428,
+      "oof_meta_logit_std": 0.0,
+      "oof_clr_logit_mean": 1.6092473031137777,
+      "oof_clr_logit_std": 1.02801101704079
+    },
+    {
+      "dataset_name": "SantAnnaMF_2025",
+      "n": 32,
+      "y_raw_mean": 0.75,
+      "is_mixed_in_tr": true,
+      "oof_meta_logit_mean": -0.8830183581472324,
+      "oof_meta_logit_std": 0.06175109366671039,
+      "oof_clr_logit_mean": 0.3476547700406802,
+      "oof_clr_logit_std": 0.4946586930448855
+    },
+    {
+      "dataset_name": "WalshAM_2020",
+      "n": 55,
+      "y_raw_mean": 0.34545454545454546,
+      "is_mixed_in_tr": true,
+      "oof_meta_logit_mean": -1.4799006753570012,
+      "oof_meta_logit_std": 1.8804587251324254,
+      "oof_clr_logit_mean": -0.09607126241019284,
+      "oof_clr_logit_std": 1.679090871620698
+    },
+    {
+      "dataset_name": "WolfeBE_2014",
+      "n": 22,
+      "y_raw_mean": 0.7272727272727273,
+      "is_mixed_in_tr": true,
+      "oof_meta_logit_mean": -1.04966398145227,
+      "oof_meta_logit_std": 2.2173675932700627,
+      "oof_clr_logit_mean": 0.7457186057855015,
+      "oof_clr_logit_std": 2.1126261200077265
+    },
+    {
+      "dataset_name": "YangC_2021",
+      "n": 6,
+      "y_raw_mean": 1.0,
+      "is_mixed_in_tr": false,
+      "oof_meta_logit_mean": 3.078916068851687,
+      "oof_meta_logit_std": 0.9043332609785526,
+      "oof_clr_logit_mean": 2.872193503578662,
+      "oof_clr_logit_std": 2.3889181611821
+    },
+    {
+      "dataset_name": "YasirM_2023",
+      "n": 1,
+      "y_raw_mean": 1.0,
+      "is_mixed_in_tr": false,
+      "oof_meta_logit_mean": 1.1261655635751813,
+      "oof_meta_logit_std": 0.0,
+      "oof_clr_logit_mean": -1.8997085274726633,
+      "oof_clr_logit_std": 0.0
+    }
+  ],
+  "re_meta_analysis": {
+    "RE_LGO_6Mixed": {
+      "k_studies": 10,
+      "studies": [
+        "Tier2B_LeaveLabOut_in_GardonH_2025",
+        "Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD",
+        "Tier2B_LeaveLabOut_in_UNINA_SM_2025",
+        "Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1",
+        "Tier2B_LeaveLabOut_in_FalardeauJ_2023",
+        "Tier2B_LeaveLabOut_in_WalshAM_2020",
+        "Tier2B_LeaveLabOut_in_DeFilippisF_xxxx",
+        "Tier2B_LeaveLabOut_in_SantAnnaMF_2025",
+        "Tier2B_LeaveLabOut_in_WolfeBE_2014",
+        "Tier2B_LeaveLabOut_in_SaakC_2023"
+      ],
+      "study_deltas": [
+        0.18534482758620696,
+        0.07327586206896552,
+        -0.03378378378378377,
+        0.2666666666666667,
+        0.1171875,
+        -0.035818713450292305,
+        0.1557093425605537,
+        0.29166666666666663,
+        0.19791666666666663,
+        -0.041666666666666685
+      ],
+      "study_ses": [
+        0.042526454910391025,
+        0.056918814337248755,
+        0.03144499293086907,
+        0.1686736717778942,
+        0.23549661276757694,
+        0.08788893676183164,
+        0.09714154737304594,
+        0.06584009104920012,
+        0.0981301053042747,
+        0.034077621684922135
+      ],
+      "re_weights_pct": [
+        13.363727177191564,
+        12.195264731170482,
+        14.139628668437298,
+        4.80100815216032,
+        2.9105230645059046,
+        9.572633652238096,
+        8.846386069928732,
+        11.430519099651997,
+        8.771352847428894,
+        13.968956537286711
+      ],
+      "fe_est": 0.049518049955991114,
+      "re_est": 0.10036615853678331,
+      "re_se": 0.04467968465658704,
+      "ci_wald_low": 0.01279397660987272,
+      "ci_wald_high": 0.1879383404636939,
+      "p_wald": 0.024681671463839594,
+      "hksj_se": 0.04057538091692862,
+      "ci_hksj_low": 0.008578269962287638,
+      "ci_hksj_high": 0.19215404711127898,
+      "p_hksj": 0.035362378286569296,
+      "Q": 44.2442838532016,
+      "p_Q": 1.2724048239487473e-06,
+      "tau2": 0.01312950553620076,
+      "I2_pct": 79.65838925122812,
+      "bio_only_auroc_by_study": {
+        "Tier2B_LeaveLabOut_in_GardonH_2025": 0.8114224137931034,
+        "Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD": 0.6925287356321839,
+        "Tier2B_LeaveLabOut_in_UNINA_SM_2025": 0.674054054054054,
+        "Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1": 0.9838383838383838,
+        "Tier2B_LeaveLabOut_in_FalardeauJ_2023": 0.6171875,
+        "Tier2B_LeaveLabOut_in_WalshAM_2020": 0.5950292397660819,
+        "Tier2B_LeaveLabOut_in_DeFilippisF_xxxx": 0.889273356401384,
+        "Tier2B_LeaveLabOut_in_SantAnnaMF_2025": 0.8489583333333334,
+        "Tier2B_LeaveLabOut_in_WolfeBE_2014": 0.9270833333333334,
+        "Tier2B_LeaveLabOut_in_SaakC_2023": 0.4583333333333333
+      },
+      "meta_only_auroc_by_study": {
+        "Tier2B_LeaveLabOut_in_GardonH_2025": 0.7015086206896551,
+        "Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD": 0.8922413793103449,
+        "Tier2B_LeaveLabOut_in_UNINA_SM_2025": 0.8521621621621621,
+        "Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1": 0.7333333333333333,
+        "Tier2B_LeaveLabOut_in_FalardeauJ_2023": 0.5,
+        "Tier2B_LeaveLabOut_in_WalshAM_2020": 0.9320175438596491,
+        "Tier2B_LeaveLabOut_in_DeFilippisF_xxxx": 0.759515570934256,
+        "Tier2B_LeaveLabOut_in_SantAnnaMF_2025": 0.5,
+        "Tier2B_LeaveLabOut_in_WolfeBE_2014": 0.7708333333333334,
+        "Tier2B_LeaveLabOut_in_SaakC_2023": 0.5
+      }
+    },
+    "RE_LGO_MixedLabs": {
+      "k_studies": 6,
+      "studies": [
+        "Tier2B_LeaveLabOut_Lab_DUTTON",
+        "Tier2B_LeaveLabOut_Lab_FalardeauJ_2023",
+        "Tier2B_LeaveLabOut_Lab_GardonH_2025",
+        "Tier2B_LeaveLabOut_Lab_SantAnnaMF_2025",
+        "Tier2B_LeaveLabOut_Lab_TEAGASC",
+        "Tier2B_LeaveLabOut_Lab_UNINA"
+      ],
+      "study_deltas": [
+        0.09523809523809523,
+        0.1171875,
+        0.18534482758620696,
+        0.29166666666666663,
+        -0.035818713450292305,
+        0.05655762763680827
+      ],
+      "study_ses": [
+        0.08838540855354289,
+        0.23549661276757694,
+        0.042526454910391025,
+        0.06584009104920012,
+        0.08788893676183164,
+        0.04629251983732032
+      ],
+      "re_weights_pct": [
+        14.886350323158803,
+        3.695703611611007,
+        24.06963714261194,
+        19.10888653492324,
+        14.969607091466997,
+        23.269815296228014
+      ],
+      "fe_est": 0.1349013327018534,
+      "re_est": 0.12665339384251545,
+      "re_se": 0.048398442713775094,
+      "ci_wald_low": 0.03179244612351627,
+      "ci_wald_high": 0.22151434156151462,
+      "p_wald": 0.008873496889620025,
+      "hksj_se": 0.04749206310512243,
+      "ci_hksj_low": 0.004571159087594132,
+      "ci_hksj_high": 0.24873562859743675,
+      "p_hksj": 0.04451731527786795,
+      "Q": 13.920406476744425,
+      "p_Q": 0.016122988077269418,
+      "tau2": 0.007923301919329174,
+      "I2_pct": 64.08150862294825,
+      "bio_only_auroc_by_study": {
+        "Tier2B_LeaveLabOut_Lab_DUTTON": 0.702020202020202,
+        "Tier2B_LeaveLabOut_Lab_FalardeauJ_2023": 0.6171875,
+        "Tier2B_LeaveLabOut_Lab_GardonH_2025": 0.8114224137931034,
+        "Tier2B_LeaveLabOut_Lab_SantAnnaMF_2025": 0.8489583333333334,
+        "Tier2B_LeaveLabOut_Lab_TEAGASC": 0.43993506493506496,
+        "Tier2B_LeaveLabOut_Lab_UNINA": 0.8285686119873817
+      },
+      "meta_only_auroc_by_study": {
+        "Tier2B_LeaveLabOut_Lab_DUTTON": 0.5808080808080808,
+        "Tier2B_LeaveLabOut_Lab_FalardeauJ_2023": 0.5,
+        "Tier2B_LeaveLabOut_Lab_GardonH_2025": 0.7015086206896551,
+        "Tier2B_LeaveLabOut_Lab_SantAnnaMF_2025": 0.5,
+        "Tier2B_LeaveLabOut_Lab_TEAGASC": 0.9283008658008658,
+        "Tier2B_LeaveLabOut_Lab_UNINA": 0.7570977917981072
+      }
+    },
+    "RE_Tier1A_3PoweredMixed": {
+      "k_studies": 3,
+      "studies": [
+        "Tier1A_Mixed_UNINA_SM_2025",
+        "Tier1A_Mixed_DeFilippisF_xxxx",
+        "Tier1A_Mixed_WolfeBE_2014"
+      ],
+      "study_deltas": [
+        0.05702702702702711,
+        -0.040657439446366794,
+        0.05208333333333337
+      ],
+      "study_ses": [
+        0.031224889896052998,
+        0.04557136065302276,
+        0.09424218145838531
+      ],
+      "re_weights_pct": [
+        51.96140825823825,
+        35.7905388986274,
+        12.248052843134351
+      ],
+      "fe_est": 0.027643802344643257,
+      "re_est": 0.02145972383994412,
+      "re_se": 0.03559593770497297,
+      "ci_wald_low": -0.048308314061802894,
+      "ci_wald_high": 0.09122776174169114,
+      "p_wald": 0.5465951584317115,
+      "hksj_se": 0.03281146800533636,
+      "ci_hksj_low": -0.11971662854030349,
+      "ci_hksj_high": 0.16263607622019174,
+      "p_hksj": 0.5802450013022016,
+      "Q": 3.1990959863730097,
+      "p_Q": 0.20198779722427274,
+      "tau2": 0.0014634905484010555,
+      "I2_pct": 37.482338494397304,
+      "bio_only_auroc_by_study": {
+        "Tier1A_Mixed_UNINA_SM_2025": 0.8794594594594595,
+        "Tier1A_Mixed_DeFilippisF_xxxx": 0.8927335640138409,
+        "Tier1A_Mixed_WolfeBE_2014": 0.7708333333333334
+      },
+      "meta_only_auroc_by_study": {
+        "Tier1A_Mixed_UNINA_SM_2025": 0.8954054054054054,
+        "Tier1A_Mixed_DeFilippisF_xxxx": 0.9437716262975778,
+        "Tier1A_Mixed_WolfeBE_2014": 0.8229166666666666
+      }
+    },
+    "RE_Tier1A_AvailableMixed": {
+      "k_studies": 6,
+      "studies": [
+        "Tier1A_Mixed_GardonH_2025",
+        "Tier1A_Mixed_CM_UNINA_FFOOD",
+        "Tier1A_Mixed_UNINA_SM_2025",
+        "Tier1A_Mixed_FalardeauJ_2023",
+        "Tier1A_Mixed_DeFilippisF_xxxx",
+        "Tier1A_Mixed_WolfeBE_2014"
+      ],
+      "study_deltas": [
+        0.24057112068965514,
+        -0.12212643678160917,
+        0.05702702702702711,
+        -0.2671875,
+        -0.040657439446366794,
+        0.05208333333333337
+      ],
+      "study_ses": [
+        0.06728885556576336,
+        0.1663867220290444,
+        0.031224889896052998,
+        0.10684466350078362,
+        0.04557136065302276,
+        0.09424218145838531
+      ],
+      "re_weights_pct": [
+        18.634975021549042,
+        8.015293575858562,
+        23.389479981369682,
+        13.367023460032208,
+        21.674568411121353,
+        14.918659550069153
+      ],
+      "fe_est": 0.03568224835700365,
+      "re_est": 0.01162269572629445,
+      "re_se": 0.05706991086517271,
+      "ci_wald_low": -0.10023432956944406,
+      "ci_wald_high": 0.12347972102203297,
+      "p_wald": 0.8386214251801409,
+      "hksj_se": 0.06769269845112316,
+      "ci_hksj_low": -0.16238692531736923,
+      "ci_hksj_high": 0.18563231676995814,
+      "p_hksj": 0.8704078194344957,
+      "Q": 21.510192051691032,
+      "p_Q": 0.0006485924479792127,
+      "tau2": 0.012949961952230625,
+      "I2_pct": 76.75520521627828,
+      "bio_only_auroc_by_study": {
+        "Tier1A_Mixed_GardonH_2025": 0.8539870689655172,
+        "Tier1A_Mixed_CM_UNINA_FFOOD": 0.7270114942528736,
+        "Tier1A_Mixed_UNINA_SM_2025": 0.8794594594594595,
+        "Tier1A_Mixed_FalardeauJ_2023": 0.4171875,
+        "Tier1A_Mixed_DeFilippisF_xxxx": 0.8927335640138409,
+        "Tier1A_Mixed_WolfeBE_2014": 0.7708333333333334
+      },
+      "meta_only_auroc_by_study": {
+        "Tier1A_Mixed_GardonH_2025": 0.6646012931034483,
+        "Tier1A_Mixed_CM_UNINA_FFOOD": 0.9439655172413793,
+        "Tier1A_Mixed_UNINA_SM_2025": 0.8954054054054054,
+        "Tier1A_Mixed_FalardeauJ_2023": 0.5,
+        "Tier1A_Mixed_DeFilippisF_xxxx": 0.9437716262975778,
+        "Tier1A_Mixed_WolfeBE_2014": 0.8229166666666666
+      }
+    }
+  },
+  "permutation_summary": {
+    "n_perm": 200,
+    "perm_unit": "product_cluster_within_study",
+    "elapsed_sec": 356.11,
+    "Bio_CLR_within_study_obs": 0.7461459403905447,
+    "Bio_CLR_within_study_null_mean": 0.5071122048611231,
+    "Bio_CLR_within_study_null_sd": 0.047179483781825515,
+    "Bio_CLR_within_study_p_perm": 0.004975124378109453,
+    "Bio_CLR_within_study_unw_obs": 0.7497708683485191,
+    "Bio_CLR_within_study_unw_null_mean": 0.5071585841333202,
+    "Bio_CLR_within_study_unw_null_sd": 0.06037532688666981,
+    "Bio_CLR_within_study_unw_p_perm": 0.004975124378109453,
+    "Bio_CLR_pooled_obs": 0.801785891334523,
+    "Bio_CLR_pooled_null_mean": 0.6382924623848085,
+    "Bio_CLR_pooled_null_sd": 0.04713980492299149,
+    "Bio_CLR_pooled_p_perm": 0.004975124378109453,
+    "Combined_within_study_obs": 0.8524445749522831,
+    "Combined_within_study_null_mean": 0.506699193694564,
+    "Combined_within_study_p_perm": 0.004975124378109453,
+    "Combined_pooled_obs": 0.8966327087051358,
+    "Combined_pooled_null_mean": 0.5632374564926224,
+    "note_v4": "*_obs keys above are tuned (nested C) observed values, unmatched to the fixed-C null; use *_matched keys for p-values.",
+    "matched_pipeline": "LGO, recipe LogReg C=1.0, CLR LogReg C=0.05, max_iter 500, stacker on lab-grouped inner OOF",
+    "p_formula": "(k+1)/(n+1), k = null >= observed",
+    "Bio_CLR_within_study_auroc_obs_matched_fixedC": 0.7395389810600499,
+    "Bio_CLR_within_study_auroc_null_mean": 0.5071122048611231,
+    "Bio_CLR_within_study_auroc_null_sd": 0.047179483781825515,
+    "Bio_CLR_within_study_auroc_p_perm_matched": 0.004975124378109453,
+    "Bio_CLR_pooled_auroc_obs_matched_fixedC": 0.7983746034106682,
+    "Bio_CLR_pooled_auroc_null_mean": 0.6382924623848085,
+    "Bio_CLR_pooled_auroc_null_sd": 0.04713980492299149,
+    "Bio_CLR_pooled_auroc_p_perm_matched": 0.004975124378109453,
+    "Bio_CLR_within_study_auroc_unweighted_obs_matched_fixedC": 0.7249533018028446,
+    "Bio_CLR_within_study_auroc_unweighted_null_mean": 0.5071585841333202,
+    "Bio_CLR_within_study_auroc_unweighted_null_sd": 0.06037532688666981,
+    "Bio_CLR_within_study_auroc_unweighted_p_perm_matched": 0.004975124378109453,
+    "Gauge_Metadata_within_study_auroc_obs_matched_fixedC": 0.7562032007047423,
+    "Gauge_Metadata_within_study_auroc_null_mean": 0.5056569104068666,
+    "Gauge_Metadata_within_study_auroc_null_sd": 0.0504344271516518,
+    "Gauge_Metadata_within_study_auroc_p_perm_matched": 0.004975124378109453,
+    "Gauge_Metadata_pooled_auroc_obs_matched_fixedC": 0.8629566974023398,
+    "Gauge_Metadata_pooled_auroc_null_mean": 0.6117156731484752,
+    "Gauge_Metadata_pooled_auroc_null_sd": 0.08136717425245106,
+    "Gauge_Metadata_pooled_auroc_p_perm_matched": 0.004975124378109453,
+    "Gauge_Metadata_within_study_auroc_unweighted_obs_matched_fixedC": 0.7099945276956068,
+    "Gauge_Metadata_within_study_auroc_unweighted_null_mean": 0.503180889463079,
+    "Gauge_Metadata_within_study_auroc_unweighted_null_sd": 0.044001458586276555,
+    "Gauge_Metadata_within_study_auroc_unweighted_p_perm_matched": 0.004975124378109453,
+    "Combined_within_study_auroc_obs_matched_fixedC": 0.8434884745265012,
+    "Combined_within_study_auroc_null_mean": 0.506699193694564,
+    "Combined_within_study_auroc_null_sd": 0.047950811536250616,
+    "Combined_within_study_auroc_p_perm_matched": 0.004975124378109453,
+    "Combined_pooled_auroc_obs_matched_fixedC": 0.8950277612532223,
+    "Combined_pooled_auroc_null_mean": 0.5632374564926224,
+    "Combined_pooled_auroc_null_sd": 0.07815882244898095,
+    "Combined_pooled_auroc_p_perm_matched": 0.004975124378109453,
+    "Combined_within_study_auroc_unweighted_obs_matched_fixedC": 0.8039818947751389,
+    "Combined_within_study_auroc_unweighted_null_mean": 0.5051001766328012,
+    "Combined_within_study_auroc_unweighted_null_sd": 0.059844106482438625,
+    "Combined_within_study_auroc_unweighted_p_perm_matched": 0.004975124378109453
+  },
+  "folds_no_learned_stacker": 4,
+  "folds_stack_left_nan": 4,
+  "folds_fitted_total": 159,
+  "n_sgbs_nonzero_strict": 1406,
+  "metarefsgb_by_version": [
+    {
+      "metarefsgb_version": "*",
+      "n_studies": 3,
+      "n_strict_profiles": 165
+    },
+    {
+      "metarefsgb_version": "Jan25",
+      "n_studies": 6,
+      "n_strict_profiles": 329
+    },
+    {
+      "metarefsgb_version": "Mar22",
+      "n_studies": 12,
+      "n_strict_profiles": 309
+    },
+    {
+      "metarefsgb_version": "NOT_LISTED",
+      "n_studies": 1,
+      "n_strict_profiles": 99
+    }
+  ],
+  "units_done": [
+    "Tier1A_Mixed_GardonH_2025",
+    "Tier1A_Mixed_CM_UNINA_FFOOD",
+    "Tier1A_Mixed_UNINA_SM_2025",
+    "Tier1A_Mixed_MASTER_WP4_UNINA_1",
+    "Tier1A_Mixed_FalardeauJ_2023",
+    "Tier1A_Mixed_WalshAM_2020",
+    "Tier1A_Mixed_DeFilippisF_xxxx",
+    "Tier1A_Mixed_WolfeBE_2014",
+    "Tier1A_All6Mixed_Pooled5Fold",
+    "Tier1B_UNINA_to_NonUNINA_Mixed",
+    "Tier1B_NonUNINA_to_UNINA_Mixed",
+    "Tier2A_SelectedNonCooked_5Fold",
+    "Tier2A_SelectedNonCooked_LeaveLabOut",
+    "Tier2A_CompleteMetadata_5Fold",
+    "Tier2A_CompleteMetadata_LeaveLabOut",
+    "Tier2B_LGO",
+    "Tier2B_LOSO",
+    "Tier2B_NoThermFac_LGO",
+    "Tier3",
+    "RE_meta_Holm",
+    "perm",
+    "conformal",
+    "biomarkers",
+    "cohort_sgb_db"
+  ],
+  "total_elapsed_sec": 1154.94
+}

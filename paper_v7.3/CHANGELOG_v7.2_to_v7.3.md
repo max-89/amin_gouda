@@ -1,0 +1,404 @@
+# Changelog: paper v7.2 → v7.3 (fact-check pass, 18 Dec 2026)
+
+Every change below was verified against the cited source (result files, cFMD v1.3.2 source data, NCBI/ENA records or the cited paper) before it was applied.
+The tex, the Markdown manuscript and (where relevant) the supplement and data files were changed together; `edit_log.jsonl` in `factcheck_v7.3/` holds the exact before/after text of every edit.
+
+The analysis numbers in v7.3 are still those of the published v5 run (18 laboratory groups, N = 902). Corrected-data and corrected-grouping reruns are summarized in `factcheck_v7.3/HANDOFF.md` and Supplementary Table S7; adopting them is an author decision (v8).
+
+## Abstract, Introduction and Methods (report A)
+
+- **A1-tier1b-n** (md, tex): Tier 1B n=529 described only one training pool; test sets are 315 and 325
+  - was: Tier 1B tested two-way transfer between UNINA and non-UNINA laboratories (\textit{n} = 529).
+  - now: Tier 1B trained on all UNINA (\textit{n} = 373) or all non-UNINA profiles (\textit{n} = 529) and scored the mixed studies of the other side (\textit{n} = 315 and 325, respectively).
+  - evidence: A_front_methods.md; oof_Tier1B_*.csv (315/325 rows); T1 (UNINA 373)
+- **A2-python-seeds** (md, tex): Analyses ran on Python 3.13, not 3.12; permutation seeds differ from 42
+  - was: Analyses ran in Python 3.12 with scikit-learn, XGBoost, LightGBM, SHAP, and SciPy ([AUTHORS: insert package versions]) using random seed 42 (conformal splits used seeds 42--46, and 142--146 for the within-UNINA calibrati …
+  - now: Analyses ran in Python 3.13 with scikit-learn, XGBoost, LightGBM, SHAP, and SciPy ([AUTHORS: insert package versions]) using random seed 42 (conformal splits used seeds 42--46, and 142--146 for the within-UNINA calibrati …
+  - evidence: A_front_methods.md; run_v5.log + run_v5_stage2.log (python3.13 paths); run_phase1_v5.py/_permute_labels_v3 (1000+i); run_side_a_v5.py (20261129+i)
+- **A3-saak-source** (md, tex): BioSample supplies cheese identity; the source paper supplies heat treatment
+  - was: whereas BioSample metadata separated raw-milk Cheese C (6 profiles) from pasteurized Cheeses A and B
+  - now: whereas BioSample cheese identifiers, matched to treatments in the source paper, separated raw-milk Cheese C (6 profiles) from pasteurized Cheeses A and B
+  - evidence: A_front_methods.md; build_v5_overrides.py step 2 (BioSample gives cheese letter; treatment from Saak et al. 2023)
+- **A4-abstract-null** (md, tex): 'unconditional' alone implies no stratification
+  - was: cleared the unconditional permutation null (0.507, \textit{p} = 0.005)
+  - now: cleared the within-study permutation null (0.507, \textit{p} = 0.005)
+  - evidence: A_front_methods.md (null shuffles labels within each study; Fig. 2B labels it 'unconditional within-study')
+
+## Results 3.1–3.4 (report B)
+
+- **B1-rounding** (md, tex): 1/80 = 1.25% rounds to 1.3%
+  - was: and 1.2\% raw when technology was unreported.
+  - now: and 1.3\% raw (1 of 80) when technology was unreported.
+  - evidence: B_results_1_4.md; oof_Tier2B_LGO.csv: Selected starter & technology missing = 1/80
+- **B2-trees-wording** (md, tex): 'performed similarly' without an equivalence test; HGB is 0.037 below CLR
+  - was: Under 18-group LGO, fixed-hyperparameter tree ensembles performed similarly to nested-tuned CLR logistic regression
+  - now: Under 18-group LGO, fixed-hyperparameter tree ensembles came within 0.037 of nested-tuned CLR logistic regression
+  - evidence: B_results_1_4.md; stage-2 log LGO units (RF 0.7311, HGB 0.7118, XGB 0.7445, LGBM 0.7497 vs CLR 0.7483)
+- **B3-masking-wording** (md, tex): Masking barely changed within-study AUROC but pooled AUROC fell 0.032
+  - was: Masking the five canonical starter SGBs barely changed LGO discrimination
+  - now: Masking the five canonical starter SGBs barely changed within-study LGO discrimination
+  - evidence: B_results_1_4.md; pooled CLR fell 0.8207 -> 0.7887 under starter masking
+
+## Results 3.5–3.7 (report C)
+
+- **C1-salter-methods** (md, tex): 'excluding genus Thermus' implied Thermus is on Salter's list (it is not); code flags 11 non-dairy genera only
+  - was: Possible reagent contaminants were flagged against \citet{Salter2014}, excluding genus \textit{Thermus} because \textit{T. thermophilus} causes pink discoloration defects in cheese \citep{Quigley2016}.
+  - now: Possible reagent contaminants were flagged when an SGB belonged to 1 of 11 non-dairy genera from the reagent-contaminant list of \citet{Salter2014} (Supplementary Methods \S{}4); \textit{Thermus} was treated as a cheese  …
+  - evidence: C_results_5_7.md; Salter 2014 Table 1 (PMC4228153, read via NCBI efetch): Deinococcus-Thermus row lists only Deinococcus; code KIT_CONTAMINANT_GENERA = 11 genera
+- **C1-salter-supp** (SUPPLEMENTARY_MATERIAL_IJFM_v7.md): Document the 11 flagged genera referenced from Methods
+  - was: one calibration rank more conservative than the exact finite-sample quantile. 
+  - now: one calibration rank more conservative than the exact finite-sample quantile. ### 3. Reagent-Contaminant Flag - **Flagged genera:** An SGB was flagged as a possible reagent contaminant when it belonged to 1 of 11 genera  …
+  - evidence: Salter 2014 Table 1 (PMC4228153); scripts/run_phase1_v5.py KIT_CONTAMINANT_GENERA
+- **C1-salter-ref** (tex): Point to the new Supplementary Methods section 3
+  - was: reagent-contaminant list of \citet{Salter2014} (Supplementary Methods \S{}4)
+  - now: reagent-contaminant list of \citet{Salter2014} (Supplementary Methods \S{}3)
+  - evidence: supplement section numbering (Methods has sections 1-3 after edit)
+- **C-quigley-controls-results** (md, tex): '10 pink-defect cheeses' may include controls
+  - was: and 10 pink-defect cheeses; \citealp{Quigley2016})
+  - now: and 10 from a pink-discoloration study; \citealp{Quigley2016})
+  - evidence: C_results_5_7.md (Quigley 2016 sequenced defective and control cheeses; metadata do not say which)
+- **C-quigley-controls-discussion** (md, tex): same
+  - was: including 10 pink-defect cheeses \citep{Quigley2016}
+  - now: including 10 from a pink-discoloration study \citep{Quigley2016}
+  - evidence: C_results_5_7.md
+- **C-quigley-controls-S4** (SUPPLEMENTARY_MATERIAL_IJFM_v7.md): same
+  - was: 10 from the pink-defect cohort, Quigley et al., 2016
+  - now: 10 from the pink-discoloration study, Quigley et al., 2016
+  - evidence: C_results_5_7.md
+
+## Discussion and Conclusions (report D)
+
+- **D1-gain-source** (md, tex): 'Missing records do not explain the gain' hid that the remaining gain comes mostly from FalardeauJ, whose identical recipes fix the baseline at 0.500
+  - was: Missing records therefore do not explain the gain, although these subsets are small.
+  - now: Most of the remaining gain came from FalardeauJ\_2023, whose identical declared recipes fixed the recipe baseline at 0.500, so the gain concentrated where recipes could not discriminate; these subsets are small.
+  - evidence: D_discussion_conclusions.md row 1; recomputed from oof_Tier1B_UNINA_to_NonUNINA_Mixed.csv: excl-3 +0.1637 (1,420 pairs); Falardeau recipe constant 0.500 (640 pairs, +0.333); Walsh+Wolfe +0.025
+- **D2-semicooked** (md, tex): Semi-cooking is milder than the cooking/stretching temperatures cited; the near-chance stratum is one-study dominated
+  - was: fell to near chance in semi-cooked cheeses (Section~\ref{sec:res_conf}), which fits this thermal bottleneck. However, single studies dominated each stratum (GardonH\_2025 for uncooked and UNINA\_SM\_2025 for semi-cooked  …
+  - now: fell to near chance in semi-cooked cheeses (Section~\ref{sec:res_conf}). However, semi-cooking heats curd less than cooking or stretching, and single studies dominated each stratum (GardonH\_2025 for uncooked and UNINA\_ …
+  - evidence: D_discussion_conclusions.md row 2; Results 3.2 semi-cooked CLR 0.5523 (198/277 pairs UNINA_SM_2025), recipe 0.7256
+- **D3-D4-alp-heated** (md, tex): Intro does not discuss stretched cheeses; metagenomics was never tested within studies on heated varieties
+  - was: ALP also fails in cooked, stretched, and blue-veined cheeses (Section~\ref{sec:intro_alp}; \citealp{EFSA2021}). Neither ALP nor shotgun metagenomics therefore works as a stand-alone test across heated varieties; instead, …
+  - now: ALP also fails in cooked and blue-veined cheeses (Section~\ref{sec:intro_alp}) and is lowered by curd stretching \citep{EFSA2021}. ALP is therefore unreliable in heated varieties, and shotgun metagenomics could not be va …
+  - evidence: D_discussion_conclusions.md rows 3-4; Introduction 1.1 covers cooked and blue-veined only; Results 3.2: 0 mixed cooked studies, 9 pasta filata pairs
+- **D6-delbrueckii** (md, tex): Literature statement read as a finding of this study
+  - was: Finally, \textit{L. delbrueckii} tracked NWC cheese-making \citep{Bettera2026}, split evenly across mixed cohorts, and reversed direction inside matched cells (Supplementary Table S3C).
+  - now: Finally, \textit{L. delbrueckii}, a dominant NWC species \citep{Bettera2026}, split evenly across mixed cohorts and reversed direction inside matched cells (Supplementary Table S3C).
+  - evidence: D_discussion_conclusions.md row 6; Results 3.6 / S3C (5/10 vs 5/10; -0.041)
+- **D8-likely** (md, tex): No analysis separates out-of-distribution abstention from other causes
+  - was: near-total abstention prevented false raw-milk calls, yet reflects out-of-distribution unfamiliarity
+  - now: near-total abstention prevented false raw-milk calls, yet likely reflects out-of-distribution unfamiliarity
+  - evidence: D_discussion_conclusions.md row 8
+- **D11-live-dead** (md, tex): Taxonomic resolution cannot separate live cells from dead DNA; that is a total-DNA limitation
+  - was: SGB relative abundances lack strain resolution to distinguish milk-derived cells from plant biofilms or dead DNA \citep{Kable2019,Giagnoni2026}.
+  - now: SGB relative abundances lack the strain resolution to separate milk-derived from plant-biofilm lineages, and total-DNA sequencing cannot separate live cells from DNA of cells killed by pasteurization \citep{Kable2019,Gia …
+  - evidence: D_discussion_conclusions.md row 11
+- **D12-keys-each** (md, tex): '3 keys total' read as 3 combined; it is 3 each
+  - was: Six of 10 mixed studies held fewer than 5 product keys in one class, with 3 keys total in SaakC\_2023 and SantAnnaMF\_2025 inflating bootstrap meta-analysis weights.
+  - now: Six of 10 mixed studies held fewer than 5 product keys in one class; bootstrap errors from only 3 product keys each gave SaakC\_2023 and SantAnnaMF\_2025 19.3\% and 16.1\% of the random-effects weight.
+  - evidence: D_discussion_conclusions.md row 12; run_v5_stage2.log RE_LGO_MixedLabs re_weights_pct (SaakC 19.28, SantAnnaMF 16.09); T1 keys 3 and 3
+- **D10-conclusions-starters** (md, tex): 'reflected recipe practice and compositional adjustment' was never tested
+  - was: whereas thermophilic starters and negative CLR weights reflected recipe practice and compositional adjustment rather than simple milk markers.
+  - now: whereas \textit{Lactobacillus delbrueckii}, the top-ranked starter taxon, showed no consistent direction, and negative CLR weights did not reliably mark pasteurized-milk taxa.
+  - evidence: D_discussion_conclusions.md row 10; Results 3.6 (L. delbrueckii 5/10 vs 5/10, reversed in cells; B. aurantiacum negative weight but raw-leaning 7/10, 11/13)
+- **D9-conclusions-coverage** (md, tex): PDO calls are not a coverage measure; 'technology shifts' overgeneralized
+  - was: and conformal coverage failed under laboratory and technology shifts (43.6\% of known-lab pasteurized-declared PDO profiles called raw); both preclude stand-alone enforcement.
+  - now: and conformal coverage fell under laboratory shift and in uncooked and semi-cooked hold-outs, while 34 of 78 pasteurized-declared optional-treatment profiles were called raw against unverified labels; both preclude stand …
+  - evidence: D_discussion_conclusions.md row 9; Table 3 / Results 3.5 (uncooked 0.682, semi-cooked 0.759; cooked 0.981)
+
+## Citation support (report E2)
+
+- **E2-13-iso** (md, tex): ISO standard is the method, not the source of the 350 mU/L limit; 2013 edition withdrawn
+  - was: Bovine fluid-milk pasteurization relies on a fluorometric alkaline phosphatase (ALP) limit of 350 mU/L \citep{ISO2013,EFSA2021}.
+  - now: Bovine fluid-milk pasteurization is verified with the fluorometric alkaline phosphatase (ALP) reference method \citep{ISO2024} against a legal limit of 350 mU/L \citep{EFSA2021}.
+  - evidence: E2_claim_support.md row 13 (ISO 11816-1:2013 withdrawn, replaced by 2024; 350 mU/L is the legal limit from Reg. (EU) 2019/627 as quoted in EFSA 2021)
+- **E2-15-pellegrino** (md, tex): Mechanism is heat retained during molding, not curd cooking
+  - was: In large Grana Padano wheels, high curd cooking drops core ALP below 300 mU/kg while the cooler periphery exceeds $3 \times 10^{5}$ mU/kg \citep{Pellegrino1997}.
+  - now: In large Grana Padano wheels, heat retained in the core during molding drops core ALP below 300 mU/kg, whereas the faster-cooling periphery keeps more than $3 \times 10^{5}$ mU/kg \citep{Pellegrino1997}.
+  - evidence: E2_claim_support.md row 15 (abstract: centripetal gradient during moulding)
+- **E2-6-todaro** (md, tex): 'non-bovine' is wrong for goat milk; Todaro does not attribute high ALP to species
+  - was: False raw-milk failures can also arise from high baseline ALP in non-bovine milk \citep{Todaro2021} or mold phosphatases in blue-veined varieties.
+  - now: False raw-milk failures can also arise in sheep-milk cheeses, because raw ovine milk carries about three times the ALP of bovine milk and some pasteurized sheep-milk cheeses exceed 10 mU/g \citep{EFSA2021,Todaro2021}, or …
+  - evidence: E2_claim_support.md row 6 (EFSA 2021: ovine milk ~3x bovine ALP, caprine ~5x lower; Todaro 2021: pasteurized Pecorino >10 mU/g)
+- **E2-7-chavarri** (md, tex): Levels stayed low; they did not fall
+  - was: Other candidates, such as lactoperoxidase, fell in both pasteurized and summer raw-milk cheeses \citep{Chavarri1998},
+  - now: Other candidates, such as lactoperoxidase, stayed very low throughout ripening in both pasteurized-milk and summer raw-milk cheeses \citep{Chavarri1998},
+  - evidence: E2_claim_support.md row 7 (abstract: 'very low levels of lactoperoxidase throughout ripening')
+- **E2-4-wolfe-tzora** (md, tex): 'once geography and recipe are modeled' holds only for Reuben 2023
+  - was: find weak or absent pasteurization effects once geography and recipe are modeled.
+  - now: found milk pasteurization only weakly associated, or not associated, with community composition.
+  - evidence: E2_claim_support.md row 4 (Wolfe: 'only weakly associated'; Tzora: no association; neither models geography/recipe)
+- **E2-2-3-sources** (md, tex): Citations did not support the sentence as written
+  - was: Pasteurized cheeses commonly acquire non-starter lactic acid bacteria (NSLAB) and plant bacteria from thermoduric survivors, equipment biofilms, wooden vats, and hot-water lines \citep{Somers2001,Didienne2012,Quigley2016 …
+  - now: Pasteurized-milk cheeses can acquire non-starter lactic acid bacteria (NSLAB) and processing-plant bacteria from thermoduric survivors \citep{McAuley2015}, equipment biofilms \citep{Somers2001}, wooden vats \citep{Didien …
+  - evidence: E2_claim_support.md rows 2-3 (Alexa 2024 is raw-milk Cabrales; deSantAnna 2025 abstract is about resistome; McAuley 2015 covers thermoduric survivors)
+- **E2-12-stellato** (md, tex): 'curd fermentation kept' is causal; shared core taxa not shown
+  - was: In one dairy plant, however, curd fermentation kept cheese communities distinct from equipment swabs even though core taxa were shared \citep{Stellato2015}.
+  - now: In one dairy plant, however, cheese communities remained clearly separated from those on equipment and surface swabs \citep{Stellato2015}.
+  - evidence: E2_claim_support.md row 12 (abstract: clear separation of environmental and cheese samples)
+- **E2-5-clinical** (md, tex): Split the transfer-loss claim from the confounding/leakage claim
+  - was: Clinical benchmarks warn that cross-study classifiers lose accuracy whenever study identity correlates with class labels or preprocessing leaks across folds \citep{Thomas2019,Wirbel2019,Wirbel2021,Dudek2024,Romano2025}.
+  - now: Clinical benchmarks show that classifiers trained on single studies lose accuracy when transferred to other cohorts \citep{Thomas2019,Wirbel2019,Romano2025}, and that study--label confounding or preprocessing leakage acr …
+  - evidence: E2_claim_support.md row 5 (Thomas 2019, Wirbel 2019: accuracy mostly maintained; mechanisms from Wirbel 2021, Dudek 2024)
+- **E2-1-romano** (md, tex): Romano 2025 does not discuss single-class cohorts
+  - was: single-class cohorts bias pooled microbiome evaluation \citep{Wirbel2021,Romano2025}.
+  - now: single-class cohorts bias pooled microbiome evaluation \citep{Wirbel2021}.
+  - evidence: E2_claim_support.md row 1 (Romano 2025 analysed case-control cohorts only)
+- **E2-9-delcenserie-mcauley** (md, tex): 'rinds' and 'hygiene marker' not in source; McAuley says more than 4 log
+  - was: \textit{E. faecalis} is enriched in raw-milk Herve rinds and serves as a hygiene marker \citep{Delcenserie2014}, and factory pasteurization lowers raw-milk enterococci---predominantly \textit{E. faecalis}---by roughly 4  …
+  - now: \textit{E. faecalis} was more prevalent in raw-milk than in pasteurized-milk Herve cheeses \citep{Delcenserie2014}, and factory pasteurization lowers raw-milk enterococci---predominantly \textit{E. faecalis}---by more th …
+  - evidence: E2_claim_support.md row 9 (Delcenserie abstract: E. faecalis more prevalent in raw-milk cheeses; McAuley: >4 log)
+- **E2-10-didienne** (md, tex): Leuconostoc not singled out as the inoculated taxon
+  - was: However, wooden-vat biofilms raise leuconostocs in pasteurized milk within 1 min \citep{Didienne2012},
+  - now: However, wooden-vat biofilms rich in lactic acid bacteria, including \textit{Leuconostoc}, inoculated pasteurized milk within 1 min to levels above those of raw milk \citep{Didienne2012},
+  - evidence: E2_claim_support.md row 10 (abstract: biofilm inoculated pasteurized milk in <1 min above raw-milk levels)
+- **E2-11-mohamed** (md, tex): Drop unsupported citation (cited only here)
+  - was: also occur in pasteurized cheeses \citep{VanHoorde2010,Mohamed2023,ArraizFernandez2026}.
+  - now: also occur in pasteurized-milk cheeses \citep{VanHoorde2010,ArraizFernandez2026}.
+  - evidence: E2_claim_support.md row 11 (Mohamed 2023 never states milk treatment; ArraizFernandez 2026 fully supports)
+- **E2-8-decadt** (md, tex): Attribute the pasteurized label to cFMD
+  - was: On unseen DecadtH\_2024 Gouda cheeses labeled pasteurized \citep{Decadt2024}, near-total abstention
+  - now: On unseen DecadtH\_2024 industrial Gouda cheeses \citep{Decadt2024}, which cFMD labels as pasteurized \citep{Dey2026}, near-total abstention
+  - evidence: E2_claim_support.md row 8 (Decadt 2024 never states milk treatment; label comes from cFMD)
+- **E2-13-iso-bib** (references.bib): Cite current edition
+  - was: @misc{ISO2013, author = {{ISO}}, year = {2013}, title = {Milk and milk products: Determination of alkaline phosphatase activity. Part 1: Fluorimetric method for milk and milk-based drinks (ISO 11816-1:2013)}, howpublishe …
+  - now: @misc{ISO2024, author = {{ISO}}, year = {2024}, title = {Milk and milk products: Determination of alkaline phosphatase activity. Part 1: Fluorimetric method for milk and milk-based drinks (ISO 11816-1:2024 | IDF 155-1:20 …
+  - evidence: E2_claim_support.md row 13 (ISO 11816-1:2024 | IDF 155-1:2024, 4th edition, replaces 2013)
+- **E2-14-dudek-bib** (references.bib): Cite the published version
+  - was: @misc{Dudek2024, author = {Dudek, N.K. and Chakhvadze, M. and Kobakhidze, S. and Kantidze, O. and Gankin, Y.}, year = {2024}, title = {Supervised machine learning for microbiomics: bridging the gap between current and be …
+  - now: @article{Dudek2024, author = {Dudek, N.K. and Chakhvadze, M. and Kobakhidze, S. and Kantidze, O. and Gankin, Y.}, year = {2024}, title = {Supervised machine learning for microbiomics: bridging the gap between current and …
+  - evidence: E2_claim_support.md row 14 (Crossref: Mach. Learn. Appl. 18, 100607; same work as arXiv 2402.17621)
+- **E2-11-mohamed-bib** (references.bib): Entry no longer cited
+  - evidence: E2_claim_support.md row 11
+- **E2-14-dudek-ref** (md): mirror of bib fix
+  - was: - Dudek, N.K., Chakhvadze, M., Kobakhidze, S., Kantidze, O., Gankin, Y., 2024. Supervised machine learning for microbiomics: bridging the gap between current and best practices. *arXiv*. https://doi.org/10.48550/arxiv.24 …
+  - now: - Dudek, N.K., Chakhvadze, M., Kobakhidze, S., Kantidze, O., Gankin, Y., 2024. Supervised machine learning for microbiomics: bridging the gap between current and best practices. *Mach. Learn. Appl.* 18, 100607. https://d …
+  - evidence: E2_claim_support.md
+- **E2-13-iso-ref** (md): mirror of bib fix
+  - was: - ISO, 2013. Milk and milk products: Determination of alkaline phosphatase activity. Part 1: Fluorimetric method for milk and milk-based drinks (ISO 11816-1:2013). International Organization for Standardization, Geneva.
+  - now: - ISO, 2024. Milk and milk products: Determination of alkaline phosphatase activity. Part 1: Fluorimetric method for milk and milk-based drinks (ISO 11816-1:2024 | IDF 155-1:2024). International Organization for Standard …
+  - evidence: E2_claim_support.md
+- **E2-11-mohamed-ref** (md): mirror of bib fix
+  - evidence: E2_claim_support.md
+
+## Figures, tables and supplement (report F)
+
+- **F3-S1-tier1b** (SUPPLEMENTARY_MATERIAL_IJFM_v7.md): S1 implied all 529 non-UNINA profiles came from 6 mixed labs
+  - was: non-UNINA laboratories (*n* = 529, 6 mixed labs; confirmatory within mixed studies)
+  - now: non-UNINA laboratories (*n* = 529, including 315 profiles from 6 mixed labs; confirmatory within mixed studies)
+  - evidence: F_figures_tables_supp.md; T1 counts (non-UNINA 529; mixed 315)
+- **F8-fig1-caption** (md, tex): Caption said dashed divider; panel abbreviations undefined
+  - was: within-study tiers left of the dashed divider, pooled LGO right.}
+  - now: within-study (ws) tiers left of the dotted divider, pooled LGO right; non-cook., selected-starter uncooked or semi-cooked subset; meta., metadata.}
+  - evidence: F_figures_tables_supp.md item 8; F1 PNG inspected (panel C divider is dotted; x labels use ws/non-cook./meta.)
+- **F2-data-T2a** (md, tex): CSV data files were called 'Supplementary Table T2/T3', colliding with Tables S1-S6
+  - was: their mixed-study stacking rows in Supplementary Table T2 repeat the equal-weight fallback
+  - now: their mixed-study stacking rows in Supplementary Data T2 repeat the equal-weight fallback
+  - evidence: F_figures_tables_supp.md item 2
+- **F2-data-T2b** (md, tex): same naming fix
+  - was: (Supplementary Tables S5 and T2)
+  - now: (Supplementary Table S5; Supplementary Data T2)
+  - evidence: F_figures_tables_supp.md item 2
+- **F2-data-T3** (md, tex): same naming fix
+  - was: (stacking technology rows: Supplementary Table T3)
+  - now: (stacking technology rows: Supplementary Data T3)
+  - evidence: F_figures_tables_supp.md item 2
+- **F1-rank16-27** (md, tex): Rows cited from S4 are not in S4
+  - was: followed the same pattern.
+  - now: followed the same pattern (Supplementary Data T4).
+  - evidence: F_figures_tables_supp.md item 1; Supplementary Table S4 lists top 12 only; ranks 16 and 27 are in T4_top_sgbs_within_mixed_audit.csv
+- **F12-subset-name-a** (md, tex): 'non-cooked' could be read as uncooked only; S1 names the subset selected-starter uncooked/semi-cooked
+  - was: selected starters in non-cooked curds (\textit{n} = 168)
+  - now: selected starters in uncooked or semi-cooked curds (\textit{n} = 168)
+  - evidence: F_figures_tables_supp.md item 12; run_phase1_v5.py Tier 2A (starter == Selected, technology in {Uncooked, Semicooked})
+- **F12-subset-name-b** (md, tex): same naming fix
+  - was: On selected-starter non-cooked curds (\textit{n} = 168, 97 keys)
+  - now: On selected-starter uncooked or semi-cooked curds (\textit{n} = 168, 97 keys)
+  - evidence: same
+- **F10-genus-paracasei** (md, tex): First Discussion mention; L. is ambiguous (Lactobacillus/Lacticaseibacillus/Limosilactobacillus)
+  - was: \textit{L. paracasei} showed the second-largest
+  - now: \textit{Lacticaseibacillus paracasei} showed the second-largest
+  - evidence: F_figures_tables_supp.md item 10
+- **F10-genus-delbrueckii** (md, tex): First Discussion mention; L. is ambiguous
+  - was: Finally, \textit{L. delbrueckii}, a dominant NWC species
+  - now: Finally, \textit{Lactobacillus delbrueckii}, a dominant NWC species
+  - evidence: F_figures_tables_supp.md item 10
+- **F11-supp-layout+F2-data-names+F4-FS1** (SUPPLEMENTARY_MATERIAL_IJFM_v7.md): Move Supplementary Data Files after Tables S5-S6; rename Table T1-T4 to Supplementary Data T1-T4; explain 'Facoltative' in Fig. S1 caption
+  - evidence: F_figures_tables_supp.md items 2, 4, 11
+- **F6-checklist-figs** (SUBMISSION_CHECKLIST.md): Checklist listed 5 figures; package has 7 main figures plus Fig. S1
+  - was: | **Figures (5)** | `figures/F1_*.pdf` .. `F5_*.pdf` (plus `.png`) |
+  - now: | **Figures (7 + Fig. S1)** | `figures/F1_*.pdf` .. `F7_*.pdf` and `FS1_*.pdf` (plus `.png`) |
+  - evidence: F_figures_tables_supp.md item 6; figures/ holds F1-F7 + FS1
+
+## Data, labels and columns (report G)
+
+- **G-M4-abstract** (md, tex): Probe is cFMD 'Facoltative', not all PDO
+  - was: calling 34 of 78 pasteurized-declared Protected Designation of Origin profiles from training laboratories raw.
+  - now: calling 34 of 78 pasteurized-declared optional-treatment profiles (mostly Protected Designation of Origin cheeses) from training laboratories raw.
+  - evidence: G_data_labels_columns.md M4; probe list (about a third of the 78 are non-PDO, PGI or generic)
+- **G-M4-intro** (md, tex): Probe is not all PDO
+  - was: and 200 optional-heat-treatment PDO cheeses,
+  - now: and 200 optional-heat-treatment profiles (mostly PDO cheeses),
+  - evidence: G_data_labels_columns.md M4
+- **G-M1-intro** (md, tex): Product replicates were grouped, not fully controlled
+  - was: after controlling for product replicates and recipes.
+  - now: after grouping profiles by product and controlling for recipes.
+  - evidence: G_data_labels_columns.md M1
+- **G-M4-methods-a** (md, tex): Probe is not all PDO
+  - was: Starting from 954 binary candidates and 201 optional-heat-treatment PDO records,
+  - now: Starting from 954 binary candidates and 201 optional-heat-treatment records,
+  - evidence: G_data_labels_columns.md M4
+- **G-M4-methods-b** (md, tex): Define the probe precisely
+  - was: First, we withheld the 200 PDO profiles permitting either milk treatment (103 raw- and 97 pasteurized-declared;
+  - now: First, we withheld the 200 profiles whose product specification permits either milk treatment (cFMD ``Facoltative''; mostly PDO cheeses, plus PGI and generic products; 103 raw- and 97 pasteurized-declared;
+  - evidence: G_data_labels_columns.md M4; MetaCheeseDB definition of 'Facoltative'
+- **G-QC-unmatched+M3** (md, tex): Precise reason for 3 exclusions; disclose cFMD depth flag
+  - was: plus 3 unmatched CM\_UNINA\_FFOOD records (\textit{FFOOD\_301, 303, 305}) identified during metadata and sample screening.
+  - now: plus 3 CM\_UNINA\_FFOOD records (\textit{FFOOD\_301, 303, 305}) without taxonomic profiles (cFMD quality-control failures). Nineteen retained profiles (15 from SantAnnaMF\_2025) fall below cFMD's sequencing-depth flag ($ …
+  - evidence: G_data_labels_columns.md (FFOOD_301/303/305 are cFMD QC failures without profiles) and M3 (19 strict profiles flagged filtered=yes; recomputed: CLR 0.7464, recipe 0.7500, stack 0.8282 without them)
+- **G-M1-methods-keys** (md, tex): 'verified cheese or wheel identifiers' overstated
+  - was: Product keys paired study with verified cheese or wheel identifiers, falling back to sample ID for 207 unnamed records
+  - now: Product keys combined study with the most specific product identifier available (wheel, cheese, producer, or product name), falling back to sample ID for 207 unnamed records
+  - evidence: G_data_labels_columns.md M1 (keys mix wheel, cheese, producer and product-name identifiers)
+- **G-C1-M1-methods-crossing** (md, tex): Parts of one cheese under different keys could cross within-study folds
+  - was: No product key spanned cross-validation or LGO partitions, so replicates sharing a product key never crossed training and test sets.
+  - now: No product key spanned cross-validation or LGO partitions, so profiles sharing a product key never crossed training and test sets. However, rind and core profiles of one cheese recorded under different names or sample ID …
+  - evidence: G_data_labels_columns.md C1/M1; source metadata: Pecorino_parte_esterna/interna = rind/core (Mauriello_C4/C5, D1/D2)
+- **G-M4-methods-title** (md, tex): Probe naming
+  - was: \subsection{Class-conditional conformal prediction and PDO probe}
+  - now: \subsection{Class-conditional conformal prediction and optional-treatment probe}
+  - evidence: G_data_labels_columns.md M4
+- **G-M4-methods-c** (md, tex): Probe naming
+  - was: The 200 optional-treatment PDO samples were scored
+  - now: The 200 optional-treatment samples were scored
+  - evidence: G_data_labels_columns.md M4
+- **G-M4-results-title** (md, tex): Probe naming
+  - was: \subsection{Conformal abstention within UNINA, shift failure, and PDO calls}
+  - now: \subsection{Conformal abstention within UNINA, shift failure, and probe calls}
+  - evidence: G_data_labels_columns.md M4
+- **G-M4-M5-results** (md, tex): Probe naming; flag known label errors inside headline counts
+  - was: On the 200 optional-heat-treatment PDO cheeses ($\alpha = 0.10$;
+  - now: On the 200 optional-heat-treatment profiles ($\alpha = 0.10$;
+  - evidence: G_data_labels_columns.md M4/M5; phase1_facoltative_v3.csv (FFOOD_317 Grana Padano and FFOOD_340 Fontina declared pasteurized, CERTIFY_RAW; Wensleydale Cranberry raw-declared, CERTIFY_PAST)
+- **G-M4-results-b** (md, tex): Probe naming
+  - was: Across the 181 PDO profiles from training-cohort laboratories (scored leave-lab-out), \textbf{86 of 103 (83.5\%)} raw-declared PDOs received
+  - now: Across the 181 probe profiles from training-cohort laboratories (scored leave-lab-out), \textbf{86 of 103 (83.5\%)} raw-declared profiles received
+  - evidence: G_data_labels_columns.md M4
+- **G-M5-results-c** (md, tex): Flag known label errors
+  - was: Among \textbf{78 pasteurized-declared PDOs}, \textbf{34 (43.6\%; 33 from UNINA under leave-lab-out shift)} received a raw-milk call, while 31 abstained (39.7\%) and 13 (16.7\%) received a pasteurized-milk call.
+  - now: Among \textbf{78 pasteurized-declared profiles}, \textbf{34 (43.6\%; 33 from UNINA under leave-lab-out shift)} received a raw-milk call, while 31 abstained (39.7\%) and 13 (16.7\%) received a pasteurized-milk call. Two o …
+  - evidence: G_data_labels_columns.md M5
+- **G-M4-caption-a** (md, tex): Probe naming
+  - was: caption{Class-conditional conformal performance under shift and PDO probe calls
+  - now: caption{Class-conditional conformal performance under shift and optional-treatment probe calls
+  - evidence: G_data_labels_columns.md M4
+- **G-M4-caption-b** (md, tex): Probe naming
+  - was: (C) Decisions on 200 optional-heat-treatment PDO cheeses (181 scored leave-lab-out, 19 unseen DecadtH\_2024).
+  - now: (C) Decisions on 200 optional-heat-treatment profiles (181 scored leave-lab-out, 19 unseen DecadtH\_2024).
+  - evidence: G_data_labels_columns.md M4
+- **G-M4-M5-discussion+D7** (md, tex): Probe is not all PDO; flag label errors
+  - was: Across 78 pasteurized-declared PDO cheeses from training laboratories, the LGO classifier still issued \textbf{34 raw-milk calls (43.6\%; 33 from UNINA)} under laboratory shift without independent verification of declare …
+  - now: Across 78 pasteurized-declared optional-treatment cheeses from training laboratories (about a third not PDO-named), the LGO classifier still issued \textbf{34 raw-milk calls (43.6\%; 33 from UNINA)} under laboratory shif …
+  - evidence: G_data_labels_columns.md M4/M5; D_discussion_conclusions.md row 7
+- **G-M4-FS1** (SUPPLEMENTARY_MATERIAL_IJFM_v7.md): Probe is not all PDO
+  - was: and of the external optional-heat-treatment PDO probe (201 records, 1 excluded, <em>n</em> = 200).
+  - now: and of the external optional-heat-treatment probe (mostly PDO cheeses; 201 records, 1 excluded, <em>n</em> = 200).
+  - evidence: G_data_labels_columns.md M4
+- **G-M4-highlights** (HIGHLIGHTS_IJFM_v7.md): Probe is not all PDO
+  - was: - Conformal coverage broke under shift; 34/78 pasteurized-declared PDOs called raw.
+  - now: - Conformal coverage broke under shift; 34/78 pasteurized-declared optional-treatment cheeses called raw.
+  - evidence: G_data_labels_columns.md M4
+- **G-M4-highlights-length** (HIGHLIGHTS_IJFM_v7.md): Previous fix exceeded 85 characters
+  - was: - Conformal coverage broke under shift; 34/78 pasteurized-declared optional-treatment cheeses called raw.
+  - now: - Conformal coverage broke under shift; 34/78 pasteurized-declared cheeses called raw.
+  - evidence: Elsevier highlight limit 85 characters
+- **G-M4-highlights-docx** (Highlights_IJFM.docx): mirror Highlights md fix
+  - was: 34/78 pasteurized-declared PDOs called raw.
+  - now: 34/78 pasteurized-declared cheeses called raw.
+  - evidence: G M4
+- **G-M2-santanna-design** (md, tex): Describe the technical-duplicate structure of the 32 profiles
+  - was: Added all 32 cFMD cheese profiles spanning raw-milk cheeses C and W and pasteurized cheese P.
+  - now: Added all 32 cFMD cheese profiles spanning raw-milk cheeses C and W and pasteurized cheese P (16 rind and core samples over 2--3 ripening months, each extracted with two DNA protocols).
+  - evidence: G M2; SRA library names for PRJNA1162899: {C,W,E} cheese x {C,R} core/rind x {M,S} extraction x month 1-3 (E: 1-2) = 32
+
+## Lab provenance, duplicates and taxonomy (report H)
+
+- **H-T1-accession-CM_UNINA_FFOOD** (T1_strict_22study_cohort.csv (+ supplementary copy, .md)): Accessions recomputed from per-sample cFMD metadata of cohort samples; MASTER_WP4_TEAGASC_1 samples are under ENA PRJEB70611 (cFMD 'PRGEB63604' is a typo for an unrelated IATA-CSIC project PRJEB63604)
+  - was: PRJNA1206071, PRJNA1054326
+  - now: PRJNA1206071
+  - evidence: H_labs_duplicates_taxonomy.md; cFMD_metadata.tsv project_accession; ENA browser API
+- **H-T1-accession-MASTER_WP4_UNINA_2** (T1_strict_22study_cohort.csv (+ supplementary copy, .md)): Accessions recomputed from per-sample cFMD metadata of cohort samples; MASTER_WP4_TEAGASC_1 samples are under ENA PRJEB70611 (cFMD 'PRGEB63604' is a typo for an unrelated IATA-CSIC project PRJEB63604)
+  - was: PRJNA897099, PRJNA997801, PRJNA1094419
+  - now: PRJNA997801
+  - evidence: H_labs_duplicates_taxonomy.md; cFMD_metadata.tsv project_accession; ENA browser API
+- **H-T1-accession-UNINA_SM_2025** (T1_strict_22study_cohort.csv (+ supplementary copy, .md)): Accessions recomputed from per-sample cFMD metadata of cohort samples; MASTER_WP4_TEAGASC_1 samples are under ENA PRJEB70611 (cFMD 'PRGEB63604' is a typo for an unrelated IATA-CSIC project PRJEB63604)
+  - was: PRJNA1233909|PRJNA1299487
+  - now: PRJNA1233909, PRJNA1299487
+  - evidence: H_labs_duplicates_taxonomy.md; cFMD_metadata.tsv project_accession; ENA browser API
+- **H-T1-accession-MASTER_WP4_TEAGASC_1** (T1_strict_22study_cohort.csv (+ supplementary copy, .md)): Accessions recomputed from per-sample cFMD metadata of cohort samples; MASTER_WP4_TEAGASC_1 samples are under ENA PRJEB70611 (cFMD 'PRGEB63604' is a typo for an unrelated IATA-CSIC project PRJEB63604)
+  - was: PRGEB63604, PRJNA1094419
+  - now: PRJEB70611 (8 ENA samples ERS17785789-ERS17785811; reads not public)
+  - evidence: H_labs_duplicates_taxonomy.md; cFMD_metadata.tsv project_accession; ENA browser API
+- **H-T1-accession-WolfeBE_2014** (T1_strict_22study_cohort.csv (+ supplementary copy, .md)): Accessions recomputed from per-sample cFMD metadata of cohort samples; MASTER_WP4_TEAGASC_1 samples are under ENA PRJEB70611 (cFMD 'PRGEB63604' is a typo for an unrelated IATA-CSIC project PRJEB63604)
+  - was: mgp3362
+  - now: MG-RAST mgp3362
+  - evidence: H_labs_duplicates_taxonomy.md; cFMD_metadata.tsv project_accession; ENA browser API
+- **H-T1-accession-PorcellatoD_2016** (T1_strict_22study_cohort.csv (+ supplementary copy, .md)): Accessions recomputed from per-sample cFMD metadata of cohort samples; MASTER_WP4_TEAGASC_1 samples are under ENA PRJEB70611 (cFMD 'PRGEB63604' is a typo for an unrelated IATA-CSIC project PRJEB63604)
+  - was: mgp14606
+  - now: MG-RAST mgp14606
+  - evidence: H_labs_duplicates_taxonomy.md; cFMD_metadata.tsv project_accession; ENA browser API
+- **H-T1-desc** (SUPPLEMENTARY_MATERIAL_IJFM_v7.md): Describe corrected accession column
+  - was: (`N = 902`, `552` product keys, BioProject accessions, curd technologies, starters).
+  - now: (`N = 902`, `552` product keys, project accessions of the cohort samples, curd technologies, starters; the 8 `MASTER_WP4_TEAGASC_1` profiles have ENA sample records under PRJEB70611 but no public reads).
+  - evidence: H_labs_duplicates_taxonomy.md; cFMD per-sample project_accession; ENA (ERS17785789 under PRJEB70611, no runs)
+- **H-santanna-biosample** (md, tex): The two runs are libraries of different cheeses (C and W) mislinked to one BioSample, not replicate runs
+  - was: Two raw cheese C profiles (SRR30729946 and SRR30729963) are separate sequencing runs of one BioSample (SAMN43831278); both were kept, under one product key.
+  - now: Two raw-milk profiles linked to one BioSample (SAMN43831278) carry library names of cheeses C (SRR30729946, CCS2) and W (SRR30729963, WCS2), indicating a mislinked record; both were kept under the cheese C product key.
+  - evidence: H_labs_duplicates_taxonomy.md; NCBI SRA: SRR30729946 library CCS2, SRR30729963 library WCS2, both BioSample SAMN43831278
+- **H-santanna-limitation** (md, tex): Limitation relied on the mistaken replicate-run reading
+  - was: Two SantAnnaMF\_2025 profiles are separate runs of one BioSample, so the 902 profiles are not 902 independent cheeses.
+  - now: Because many cheeses were sampled repeatedly (902 profiles from 552 product keys), profiles are not independent.
+  - evidence: H_labs_duplicates_taxonomy.md
+- **H-M2-thermus-results** (md, tex): Thermus signal is concentrated in two Teagasc studies; text mentioned only the Quigley 10
+  - was: It was detected in 48 pasteurized and 19 raw profiles; the pasteurized pink-defect cohort \citep{Quigley2016} contributed 10 of the 48, and the taxon tied 2/10 vs. 2/10 inside mixed studies.
+  - now: However, 42 of its 48 pasteurized detections came from two Teagasc studies (32 at $\le$ 0.3\% abundance in BertuzziAS\_2018 and 10 pink-defect cheeses; \citealp{Quigley2016}), 17 of its 19 raw detections came from UNINA, …
+  - evidence: H_labs_duplicates_taxonomy.md; recomputed from cFMD profiles: past. detections BertuzziAS 32 (max 0.30%), QuigleyL 10, MASTER_WP4_UNINA_1 4, DeFilippisF 2; raw: 17 UNINA, 2 YangC
+- **H-M2-thermus-discussion** (md, tex): Same disclosure in Discussion
+  - was: In this cohort, it was more frequent in pasteurized profiles (48 vs. 19 detections, 10 of the 48 from pink-defect cheeses; \citealp{Quigley2016}) but tied within mixed studies (2/10 vs. 2/10).
+  - now: In this cohort, it was more frequent in pasteurized profiles (48 vs. 19 detections), but 42 of the 48 came from two Teagasc studies, including 10 pink-defect cheeses \citep{Quigley2016}, and it tied within mixed studies  …
+  - evidence: H_labs_duplicates_taxonomy.md; same recount
+- **H-genus-abbrev-results** (md, tex): Ambiguous L. abbreviations
+  - was: \textit{L. paracasei} (+0.404, 7/2 cells) shifted most, \textit{L. delbrueckii} reversed
+  - now: \textit{Lacticaseibacillus paracasei} (+0.404, 7/2 cells) shifted most, \textit{Lactobacillus delbrueckii} reversed
+  - evidence: H_labs_duplicates_taxonomy.md (two genera abbreviated L. in one sentence)
+- **H-public-profiles** (md, tex): 8 of the 902 have public profiles but no public reads
+  - was: 902 public cheese metagenomes
+  - now: 902 public cheese metagenomic profiles
+  - evidence: H_labs_duplicates_taxonomy.md; ENA: 8 MASTER_WP4_TEAGASC_1 samples have no read runs
+- **H-M2-thermus-S4** (SUPPLEMENTARY_MATERIAL_IJFM_v7.md): S4 note mentioned only the Quigley 10
+  - was: | 48 past. vs. 19 raw detections; 10 of the 48 from the pink-defect cohort (Quigley et al., 2016) |
+  - now: | 48 past. vs. 19 raw detections; 42 of the 48 from two Teagasc studies (32 at ≤ 0.3% in `BertuzziAS_2018`; 10 from the pink-defect cohort, Quigley et al., 2016); 17 of the 19 raw from UNINA |
+  - evidence: H_labs_duplicates_taxonomy.md; recount from cFMD profiles
+- **H-T4-sgb-ids** (T4 (+ supplementary copy, .md)): Species names map to several SGBs (Psychrobacter immobilis x3, Pseudomonas helleri x2); add SGB IDs
+  - was: (no SGB column)
+  - now: SGB column added
+  - evidence: H_labs_duplicates_taxonomy.md; results_v5/phase1_top_sgbs_v3.csv
+- **H-raffinosi-artifact** (md, tex): Detections point to cross-assignment in S. thermophilus-dominated samples
+  - was: Likewise, rare absent-dominated taxa such as \textit{Streptococcus raffinosi} (0/10 vs. 1/10) may reflect lower background species richness in pasteurized samples.
+  - now: Likewise, \textit{Streptococcus raffinosi} (0/10 vs. 1/10) was detected in only 9 profiles from one study, all dominated by \textit{S. thermophilus} (median 77.5\%), so its weight more likely reflects read cross-assignme …
+  - evidence: H_labs_duplicates_taxonomy.md; recomputed from cFMD profiles: SGB8005 detected in 9 profiles, all MASTER_WP4_UNINA_1, S. thermophilus SGB8002 median 77.5% (min 40.1%)
+- **H-C1-independent-labs** (md, tex): The seven mixed laboratory groups are not all independent
+  - was: Evaluating seven independent mixed laboratories also shows why cross-laboratory deployment fails as a universal test.
+  - now: Evaluating seven mixed laboratory groups also shows why cross-laboratory deployment fails as a universal test.
+  - evidence: H_labs_duplicates_taxonomy.md (WolfeBE_2014 and SaakC_2023 share a PI; shared institutions among groups)
+- **H-C1-methods-grouping** (md, tex): State that the primary grouping keeps shared-institution groups separate, and point to the sensitivity analyses
+  - was: Five datasets from the University of Naples Federico II were merged into one UNINA laboratory group (\textit{n} = 373) so facility signatures could not leak into test folds.
+  - now: Five datasets from the University of Naples Federico II were merged into one UNINA laboratory group (\textit{n} = 373) so facility signatures could not leak into test folds. Other groups that share an institution or sequ …
+  - evidence: H_labs_duplicates_taxonomy.md C1; G_data_labels_columns.md C2
+
+## Reproduction and sensitivity reruns (reruns_v7.3/)
+
+- **RERUN-results-robustness** (tex, md): new paragraph at the end of Results 3.4 reporting the rebuild from the public archive, the provenance-based regrouping and the source-record corrections (numbers from runs A, D and F; Supplementary Table S7).
+- **RERUN-limitation** (tex, md): new Limitations item on shared laboratories and source-record errors.
+- **RERUN-S7-table** (supplement): new Supplementary Table S7 comparing the published run with runs A–F; Appendix now lists Tables S1–S7.
+- **RERUN-results-robustness-rounding**: 0.87946 printed as 0.879 (not 0.880).
+

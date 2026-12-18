@@ -47,7 +47,7 @@
 
 <div class="fig-box">
 <img src="figures/FS1_cohort_flowchart.png" alt="Supplementary Figure S1" />
-<div class="fig-caption"><strong>Supplementary Fig. S1.</strong> Curation of the strict binary cohort (790 cFMD binary records plus 164 recovered profiles = 954 candidates; 52 excluded; <em>N</em> = 902) and of the external optional-heat-treatment PDO probe (201 records, 1 excluded, <em>n</em> = 200). The flowchart quotes the cFMD label "Facoltative" (optional heat treatment).</div>
+<div class="fig-caption"><strong>Supplementary Fig. S1.</strong> Curation of the strict binary cohort (790 cFMD binary records plus 164 recovered profiles = 954 candidates; 52 excluded; <em>N</em> = 902) and of the external optional-heat-treatment probe (mostly PDO cheeses; 201 records, 1 excluded, <em>n</em> = 200). The flowchart quotes the cFMD label "Facoltative" (optional heat treatment).</div>
 </div>
 
 ## Supplementary Table S2. Prior Evidence Summary
@@ -130,7 +130,7 @@ All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic
 | *Glutamicibacter arilaitensis* | Rind/smear | −0.218 ± 0.193 | 0.193 | 38.3 | 35.7 | 6/10 / 3/10 | Smear taxon |
 | *Lactococcus laudensis* | Ungrouped | −0.193 ± 0.192 | 0.191 | 33.4 | 32.5 | 2/10 / 6/10 | Psychrotrophic LAB |
 | *Streptococcus raffinosi* | Ungrouped | −0.139 ± 0.102 | 0.183 | 2.7 | 5.0 | 0/10 / 1/10 | Rare; described from human milk (Nguyen et al., 2024) |
-| *Thermus thermophilus* | Ungrouped | −0.275 ± 0.200 | 0.180 | 3.0 | 12.0 | 2/10 / 2/10 | 48 past. vs. 19 raw detections; 42 of the 48 from two Teagasc studies (32 at ≤ 0.3% in `BertuzziAS_2018`; 10 from the pink-defect cohort, Quigley et al., 2016); 17 of the 19 raw from UNINA |
+| *Thermus thermophilus* | Ungrouped | −0.275 ± 0.200 | 0.180 | 3.0 | 12.0 | 2/10 / 2/10 | 48 past. vs. 19 raw detections; 42 of the 48 from two Teagasc studies (32 at ≤ 0.3% in `BertuzziAS_2018`; 10 from the pink-discoloration study, Quigley et al., 2016); 17 of the 19 raw from UNINA |
 
 ---
 
@@ -165,6 +165,33 @@ All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic
 | Lab shift: UNINA → others, all (116.8/22.4; 529) | Learned stacking | 0.884 | 0.847 | 0.952 | 1.43 | 42.8 | 0.0 | 79.2 |
 
 *Notes:* Rows use all non-UNINA test profiles (*n* = 529); main-text Table 3 gives the mixed-study subset (*n* = 315). Fig. 4B labels the learned-stacking point of this split.
+
+---
+
+## Supplementary Table S7. Reproduction from the public archive and sensitivity to laboratory grouping and source-record corrections
+
+All columns except *Published* were rebuilt from the cFMD v1.3.2 Zenodo archive with the archived scripts (Python 3.13; scikit-learn 1.10.0, XGBoost 3.4.1, LightGBM 4.7.0, SHAP 0.54.1). **A:** published 18-group mapping, published data. **B:** Teagasc (5 datasets, including `MASTER_WP4_TEAGASC_1`), University of Parma (2) and Dutton-laboratory (2) datasets merged (12 groups). **C:** provenance-based grouping, as B but with `MASTER_WP4_TEAGASC_1` (sequenced with the UNINA/MASTER datasets) in the UNINA group (12 groups). **D:** UNINA and all Teagasc datasets in one group (11 groups; `WalshAM_2020` then sits on the UNINA side of Tier 1B). **E:** published grouping with corrected source records: rind and core of 7 cheeses under one product key (2 `UNINA_SM_2025` pecorinos, 4 `WalshAM_2020` cheeses, 1 `LeechJ_2020` wagashi), `SRR30729963` assigned to cheese W, 6 `BertuzziAS_2018` commercial smear-culture mixes excluded, and 9 milk-species codes corrected from product names (*N* = 896). **F:** C with the corrections of E. Δ stack = learned stacking − recipe-only AUROC; Holm *p* over the six confirmatory contrasts; RE = random-effects stacking gain across held-out mixed laboratories (HKSJ). Run A differs from *Published* only where tied inner-CV choices of *C* or tree-ensemble implementations changed with library versions.
+
+| Statistic                            | Published              | A                      | B                      | C                      | D                      | E                      | F                      |
+|:-------------------------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|
+| N (raw / past.)                      | 902 (656/246)          | 902 (656/246)          | 902 (656/246)          | 902 (656/246)          | 902 (656/246)          | 896 (656/240)          | 896 (656/240)          |
+| Lab groups (mixed)                   | 18 (7)                 | 18 (7)                 | 12 (6)                 | 12 (6)                 | 11 (5)                 | 18 (7)                 | 12 (6)                 |
+| UNINA_SM_2025 CLR                    | 0.879                  | 0.879                  | 0.879                  | 0.879                  | 0.879                  | 0.780                  | 0.780                  |
+| UNINA_SM_2025: Δ stack (Holm p)      | +0.057 (0.117)         | +0.057 (0.117)         | +0.057 (0.094)         | +0.057 (0.094)         | +0.057 (0.140)         | +0.033 (0.296)         | +0.033 (0.296)         |
+| DeFilippisF_xxxx: Δ stack (Holm p)   | -0.041 (0.919)         | -0.041 (0.919)         | -0.041 (0.919)         | -0.041 (0.690)         | -0.041 (0.919)         | -0.041 (0.919)         | -0.041 (0.834)         |
+| WolfeBE_2014: Δ stack (Holm p)       | +0.052 (1.000)         | +0.052 (1.000)         | +0.052 (1.000)         | +0.052 (0.690)         | +0.052 (1.000)         | +0.010 (1.000)         | +0.010 (0.896)         |
+| LGO recipe / CLR / stack             | 0.746 / 0.748 / 0.829  | 0.746 / 0.751 / 0.828  | 0.746 / 0.742 / 0.832  | 0.757 / 0.746 / 0.852  | 0.766 / 0.729 / 0.820  | 0.745 / 0.751 / 0.829  | 0.757 / 0.746 / 0.849  |
+| LGO: Δ stack (Holm p)                | +0.083 (0.127)         | +0.083 (0.134)         | +0.085 (0.044)         | +0.096 (0.049)         | +0.054 (0.601)         | +0.084 (0.112)         | +0.092 (0.038)         |
+| UNINA → others (Holm p)              | 0.696 → 0.856 (0.001)  | 0.696 → 0.856 (0.001)  | 0.696 → 0.856 (0.001)  | 0.611 → 0.788 (0.020)  | 0.618 → 0.743 (0.207)  | 0.622 → 0.815 (0.004)  | 0.611 → 0.788 (0.017)  |
+| Others → UNINA (Holm p)              | 0.823 → 0.841 (1.000)  | 0.823 → 0.841 (1.000)  | 0.823 → 0.845 (1.000)  | 0.822 → 0.879 (0.690)  | 0.858 → 0.827 (1.000)  | 0.821 → 0.840 (1.000)  | 0.823 → 0.876 (0.834)  |
+| RE gain, k (HKSJ p; I²)              | +0.124, 7 (0.072; 81%) | +0.123, 7 (0.072; 81%) | +0.106, 6 (0.040; 75%) | +0.127, 6 (0.045; 64%) | +0.130, 5 (0.081; 84%) | +0.116, 7 (0.064; 75%) | +0.119, 6 (0.037; 53%) |
+| Recipe-matched: CLR vs null (p)      | 0.737 vs 0.592 (0.001) | 0.737 vs 0.592 (0.001) | 0.738 vs 0.593 (0.001) | 0.740 vs 0.592 (0.001) | 0.723 vs 0.586 (0.002) | 0.739 vs 0.593 (0.001) | 0.741 vs 0.593 (0.001) |
+| 14 matched cells (p)                 | 0.716 (0.002)          | 0.716 (0.002)          | 0.716 (0.001)          | 0.715 (0.001)          | 0.717 (0.001)          | 0.720 (0.001)          | 0.718 (0.001)          |
+| 8 complete cells (p)                 | 0.623 (0.142)          | 0.623 (0.142)          | 0.623 (0.145)          | 0.619 (0.151)          | 0.629 (0.131)          | 0.624 (0.131)          | 0.618 (0.142)          |
+| Complete-metadata LGO: CLR vs recipe | 0.773 vs 0.604         | 0.773 vs 0.604         | 0.773 vs 0.604         | 0.764 vs 0.667         | 0.792 vs 0.688         | 0.773 vs 0.604         | 0.764 vs 0.667         |
+| Positive recipe weights              | 18/18                  | 18/18                  | 12/12                  | 12/12                  | 11/11                  | 18/18                  | 12/12                  |
+| Probe raw calls (past.-declared)     | 34/78                  | 34/78                  | 35/78                  | 36/78                  | 25/78                  | 35/78                  | 34/78                  |
+| *Thermus* LGO coefficient            | -0.275                 | -0.320                 | -0.233                 | -0.196                 | -0.178                 | -0.299                 | -0.198                 |
 
 ---
 
