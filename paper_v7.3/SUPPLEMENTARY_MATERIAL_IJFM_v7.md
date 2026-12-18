@@ -130,7 +130,7 @@ All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic
 | *Glutamicibacter arilaitensis* | Rind/smear | −0.218 ± 0.193 | 0.193 | 38.3 | 35.7 | 6/10 / 3/10 | Smear taxon |
 | *Lactococcus laudensis* | Ungrouped | −0.193 ± 0.192 | 0.191 | 33.4 | 32.5 | 2/10 / 6/10 | Psychrotrophic LAB |
 | *Streptococcus raffinosi* | Ungrouped | −0.139 ± 0.102 | 0.183 | 2.7 | 5.0 | 0/10 / 1/10 | Rare; described from human milk (Nguyen et al., 2024) |
-| *Thermus thermophilus* | Ungrouped | −0.275 ± 0.200 | 0.180 | 3.0 | 12.0 | 2/10 / 2/10 | 48 past. vs. 19 raw detections; 10 of the 48 from the pink-defect cohort (Quigley et al., 2016) |
+| *Thermus thermophilus* | Ungrouped | −0.275 ± 0.200 | 0.180 | 3.0 | 12.0 | 2/10 / 2/10 | 48 past. vs. 19 raw detections; 42 of the 48 from two Teagasc studies (32 at ≤ 0.3% in `BertuzziAS_2018`; 10 from the pink-defect cohort, Quigley et al., 2016); 17 of the 19 raw from UNINA |
 
 ---
 
@@ -170,7 +170,7 @@ All readouts used the identical fixed-*C* (*C* = 0.05) 18-group LGO CLR logistic
 
 ## Supplementary Data Files (`tables/`)
 
-- **Supplementary Data T1 (`tables/T1_strict_22study_cohort.csv/.md`):** Complete 22-study metadata summary (`N = 902`, `552` product keys, BioProject accessions, curd technologies, starters). Systematic sample-by-sample audit of whether original cFMD heat-treatment declarations derive from vat logs or PDO product rules remains incomplete beyond the four studies verified against NCBI BioSample and source papers (`FalardeauJ_2023`, `SaakC_2023`, `GardonH_2025`, `SantAnnaMF_2025`).
+- **Supplementary Data T1 (`tables/T1_strict_22study_cohort.csv/.md`):** Complete 22-study metadata summary (`N = 902`, `552` product keys, project accessions of the cohort samples, curd technologies, starters; the 8 `MASTER_WP4_TEAGASC_1` profiles have ENA sample records under PRJEB70611 but no public reads). Systematic sample-by-sample audit of whether original cFMD heat-treatment declarations derive from vat logs or PDO product rules remains incomplete beyond the four studies verified against NCBI BioSample and source papers (`FalardeauJ_2023`, `SaakC_2023`, `GardonH_2025`, `SantAnnaMF_2025`).
 - **Supplementary Data T2 (`tables/T2_benchmark_primary_and_exploratory.csv/.md`):** Classical ΔAUROC contrasts (`202` rows across all validation tiers and fusion combiners: learned stacking, equal-weight fusion, mixed-only stacking, and feature concatenation). In Tier 1A `MASTER_WP4_UNINA_1` and `WalshAM_2020`, no stacker could be fitted; their mixed-only stacking rows repeat the equal-weight fallback and are not independent fits.
 - **Supplementary Data T3 (`tables/T3_conformal_operating_characteristics.csv/.md`):** Complete 36-configuration Mondrian conformal summary (`CLR logistic regression` and `learned stacking` across `α = 0.05` and `0.10`).
 - **Supplementary Data T4 (`tables/T4_top_sgbs_within_mixed_audit.csv/.md`):** Top 25 SHAP-ranked SGBs plus *Lacticaseibacillus rhamnosus* (rank 27) with 18-fold LGO coefficients, 10-mixed-study product prevalences, and corrected *Thermus thermophilus* cohort annotation (`is_kit_contaminant_risk = False`).
