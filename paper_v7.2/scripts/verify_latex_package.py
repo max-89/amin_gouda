@@ -153,7 +153,7 @@ def main() -> None:
     if check_balanced_braces(bib):
         failures.extend(["BIB: " + e for e in check_balanced_braces(bib)])
 
-    # 4. 83/83 1-to-1 citation parity (83 since McAuley et al., 2015 was added)
+    # 4. 84/84 1-to-1 citation parity (84 since ISO 11816-1:2013 was added)
     bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", bib))
     cited_keys: set[str] = set()
     for m in re.finditer(r"\\cite[a-z]*(?:\[[^\]]*\])*\{([^}]+)\}", tex):
@@ -161,7 +161,7 @@ def main() -> None:
             cited_keys.add(k.strip())
     missing_in_bib = sorted(cited_keys - bib_keys)
     uncited_in_tex = sorted(bib_keys - cited_keys)
-    if len(bib_keys) != 83 or missing_in_bib or uncited_in_tex:
+    if len(bib_keys) != 84 or missing_in_bib or uncited_in_tex:
         failures.append(
             f"Citation parity mismatch: bib={len(bib_keys)}, cited={len(cited_keys)}, "
             f"missing={missing_in_bib}, uncited={uncited_in_tex}"
