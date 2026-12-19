@@ -26,9 +26,13 @@ N_LAB = int(json.loads((RES_DIR / "phase1_v3_results.json").read_text(encoding="
 LAB_NAME_F2 = {"UNINA": "UNINA", "TEAGASC": "Teagasc (WalshAM)", "DUTTON": "Dutton (WolfeBE, SaakC*)", "PARMA": "Parma",
                "GardonH_2025": "GardonH_2025*", "SantAnnaMF_2025": "SantAnnaMF_2025*", "SaakC_2023": "SaakC_2023*",
                "FalardeauJ_2023": "FalardeauJ_2023", "WolfeBE_2014": "WolfeBE_2014", "WalshAM_2020": "WalshAM_2020"}
-LAB_NAME_F3 = {"UNINA": "UNINA", "TEAGASC": "Teagasc", "DUTTON": "Dutton", "GardonH_2025": "GardonH*",
-               "SantAnnaMF_2025": "SantAnnaMF*", "SaakC_2023": "SaakC*", "FalardeauJ_2023": "FalardeauJ",
-               "WolfeBE_2014": "WolfeBE", "WalshAM_2020": "WalshAM"}
+# Fig. 3C axis labels: merged laboratories by group name, single-study laboratories by their exact study code
+# (as in Fig. 2 and Table 1); * = starter culture unreported.
+LAB_NAME_F3 = {"UNINA": "UNINA", "TEAGASC": "Teagasc", "DUTTON": "Dutton", "PARMA": "Parma",
+               "GardonH_2025": "GardonH_2025*", "SantAnnaMF_2025": "SantAnnaMF_2025*", "SaakC_2023": "SaakC_2023*",
+               "FalardeauJ_2023": "FalardeauJ_2023", "WolfeBE_2014": "WolfeBE_2014", "WalshAM_2020": "WalshAM_2020"}
+AUROC_TICKS = np.arange(0.0, 1.0001, 0.2)  # bar charts of AUROC start at 0 (dashed line = chance, 0.5)
+VAL_BOX = dict(boxstyle="square,pad=0.06", fc="white", ec="none")  # keeps the chance line off bar labels
 
 
 W_MM = 190.0
@@ -235,11 +239,12 @@ def make_f1():
                 # Rotate 90° and show exact 0.746 vs 0.748 on tier 1 (or clean .2f separated cleanly vertically)
                 txt = f"{v:.3f}" if bi == 1 and mi >= 1 else f"{v:.2f}"
                 ax_c.text(b.get_x() + b.get_width() / 2, v + 0.014, txt, ha="center", va="bottom",
-                          fontsize=7.0, rotation=90, fontweight="semibold", color="#1E293B")
+                          fontsize=7.0, rotation=90, fontweight="semibold", color="#1E293B", bbox=VAL_BOX)
 
     ax_c.axhline(0.50, ls="--", lw=1.0, color="#64748B")
     ax_c.axvline(3.80, ls=":", lw=1.2, color="#94A3B8")
-    ax_c.set_ylim(0.25, 0.99)
+    ax_c.set_ylim(0.0, 1.05)
+    ax_c.set_yticks(AUROC_TICKS)
     ax_c.set_xticks(x)
     ax_c.set_xticklabels([t[2] for t in tiers_show], fontsize=7.0)
     ax_c.set_ylabel("AUROC", fontsize=8.0)
@@ -385,10 +390,13 @@ def make_f3():
         r = p1_sum[(p1_sum["tier"] == tier) & (p1_sum["model"] == model)]
         return float(r[col].iloc[0])
 
-    fig = plt.figure(figsize=(W_IN, h_in(176.0)))
+    H3_MM = 184.0  # was 176 mm; the extra 8 mm sit below panels B and C
+    def fy(f, h0=176.0):  # figure fraction on the 176-mm layout -> same distance from the top edge
+        return 1.0 - (1.0 - f) * h0 / H3_MM
+    fig = plt.figure(figsize=(W_IN, h_in(H3_MM)))
 
     # Top row: Panel A (12 model bars)
-    gs_a = fig.add_gridspec(1, 1, left=0.10, right=0.975, top=0.955, bottom=0.615)
+    gs_a = fig.add_gridspec(1, 1, left=0.10, right=0.975, top=fy(0.955), bottom=fy(0.615))
     ax_a = fig.add_subplot(gs_a[0, 0])
     style_axes(ax_a, "y")
     tier_ws = "Tier2B_LeaveLabGroupOut_WithinStudy6Mixed"
@@ -412,18 +420,19 @@ def make_f3():
     bars = ax_a.bar(xs_a, vals_a, width=0.68, color=cols_a, edgecolor="white", linewidth=0.5)
     for b, v in zip(bars, vals_a):
         ax_a.text(b.get_x() + b.get_width() / 2, v + 0.012, f"{v:.3f}", ha="center", va="bottom",
-                  fontsize=7.05, rotation=90, fontweight="semibold", color="#1E293B")
+                  fontsize=7.05, rotation=90, fontweight="semibold", color="#1E293B", bbox=VAL_BOX)
     ax_a.axvline(1.675, ls=":", lw=1.0, color="#94A3B8")
     ax_a.axvline(8.025, ls=":", lw=1.0, color="#94A3B8")
     ax_a.axhline(0.50, ls="--", lw=1.0, color="#64748B")
-    ax_a.set_ylim(0.40, 0.96)
+    ax_a.set_ylim(0.0, 1.05)
+    ax_a.set_yticks(AUROC_TICKS)
     ax_a.set_xticks(xs_a)
     ax_a.set_xticklabels([it[0] for it in items_a], fontsize=7.2, rotation=32, ha="right")
     ax_a.set_ylabel(f"{N_LAB}-lab LGO within-study AUROC", fontsize=7.8)
     panel_letter(ax_a, "A", x=-0.095, y=1.02)
 
     # Bottom row: B (left) + C (right)
-    gs_bc = fig.add_gridspec(1, 2, width_ratios=[0.95, 1.25], wspace=0.26, left=0.10, right=0.975, top=0.450, bottom=0.135)
+    gs_bc = fig.add_gridspec(1, 2, width_ratios=[0.95, 1.25], wspace=0.26, left=0.10, right=0.975, top=fy(0.450), bottom=fy(0.135))
 
     ax_b = fig.add_subplot(gs_bc[0, 0])
     style_axes(ax_b, "y")
@@ -441,10 +450,11 @@ def make_f3():
     bs_b = ax_b.bar(xs_b, [s[1] for s in sens_items], color=[s[2] for s in sens_items], width=0.66, edgecolor="white", linewidth=0.5)
     for bb in bs_b:
         ax_b.text(bb.get_x() + bb.get_width() / 2, bb.get_height() + 0.012, f"{bb.get_height():.3f}",
-                  ha="center", va="bottom", fontsize=7.05, rotation=90, fontweight="semibold", color="#1E293B")
+                  ha="center", va="bottom", fontsize=7.05, rotation=90, fontweight="semibold", color="#1E293B", bbox=VAL_BOX)
     ax_b.axhline(0.50, ls="--", lw=1.0, color="#64748B")
     ax_b.axvline(3.675, ls=":", lw=1.1, color="#94A3B8")
-    ax_b.set_ylim(0.40, 0.96)
+    ax_b.set_ylim(0.0, 1.05)
+    ax_b.set_yticks(AUROC_TICKS)
     ax_b.set_xticks(xs_b)
     ax_b.set_xticklabels([s[0] for s in sens_items], fontsize=7.05, rotation=52, ha="right")
     ax_b.set_ylabel("LGO AUROC", fontsize=7.8)
@@ -469,9 +479,10 @@ def make_f3():
         bars = ax_c.bar(xc + (mi - 1) * bw, vals, width=bw, color=mcol, label=mlbl, edgecolor="white", linewidth=0.5)
         for b, v in zip(bars, vals):
             ax_c.text(b.get_x() + b.get_width() / 2, v + 0.014, f"{v:.2f}", ha="center", va="bottom",
-                      fontsize=7.05, rotation=90, fontweight="semibold", color="#1E293B")
+                      fontsize=7.05, rotation=90, fontweight="semibold", color="#1E293B", bbox=VAL_BOX)
     ax_c.axhline(0.50, ls="--", lw=1.0, color="#64748B")
-    ax_c.set_ylim(0.35, 1.15)
+    ax_c.set_ylim(0.0, 1.12)
+    ax_c.set_yticks(AUROC_TICKS)
     ax_c.set_xticks(xc)
     ax_c.set_xticklabels([l[1] for l in lab_order], fontsize=7.05, rotation=45, ha="right")
     ax_c.set_ylabel("Held-out lab within-study AUROC", fontsize=7.8)

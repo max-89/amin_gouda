@@ -20,9 +20,9 @@ W_IN = 190.0 / 25.4
 GUILD_COL = {"NSLAB": "#B83A2D", "Starters": "#D96B27", "Rind_Smear_Halotolerant": "#1B7A68",
              "Psychrotrophs_Enterobacterales": "#1D6FA5", "Other": "#64748B", "Staphylococci": "#7D4E9F"}
 CMAP = LinearSegmentedColormap.from_list("div", ["#1F5F8B", "#6FA3C7", "#F5F1E4", "#DF816D", "#B83A2D"])
-ABBR = {"GardonH_2025": "GardonH'25", "UNINA_SM_2025": "UNINA_SM'25", "DeFilippisF_xxxx": "DeFilippisF", "WolfeBE_2014": "WolfeBE'14",
-        "WalshAM_2020": "WalshAM'20", "FalardeauJ_2023": "FalardeauJ'23", "MASTER_WP4_UNINA_1": "MASTER_UNINA_1",
-        "CM_UNINA_FFOOD": "CM_FFOOD", "SantAnnaMF_2025": "SantAnnaMF'25", "SaakC_2023": "SaakC'23"}
+# Column labels use the exact study codes of Table 1. The figure is 203 mm tall (was 192 mm) so the longer
+# labels clear the colorbar; heatmap and legend keep their distance from the top edge, the colorbar from the bottom.
+H_MM = 203.0
 
 top = pd.read_csv(RES_DIR / "phase1_top_sgbs_v3.csv").sort_values("exact_linear_shap", ascending=False).reset_index(drop=True)
 cells = pd.read_csv(RES_DIR / "a_taxa_within_cell_v5.csv")
@@ -46,8 +46,8 @@ n_mixed = len(cols); n_mixed_samples = int(meta.dataset_name.isin(cols).sum())
 D = pt.pivot(index="species", columns="study", values="diff").reindex(index=sel.species, columns=cols)
 A = pt.pivot(index="species", columns="study", values="absent").reindex(index=sel.species, columns=cols)
 
-fig = plt.figure(figsize=(W_IN, 192.0 / 25.4))
-ax = fig.add_axes([0.335, 0.235, 0.445, 0.665])
+fig = plt.figure(figsize=(W_IN, H_MM / 25.4))
+ax = fig.add_axes([0.335, (H_MM - 19.2 - 127.68) / H_MM, 0.445, 127.68 / H_MM])
 nr, nc = D.shape
 norm = Normalize(-75, 75)
 for i in range(nr):
@@ -67,7 +67,7 @@ for i in range(nr):
 ax.axvline(len(big), color="#1E293B", lw=1.6)
 ax.set_xlim(0, nc); ax.set_ylim(nr, 0)
 ax.set_xticks(np.arange(nc) + 0.5)
-ax.set_xticklabels([f"{ABBR.get(d, d)} ({keys[d][0]}/{keys[d][1]})" for d in cols], rotation=58, ha="right", fontsize=7.2)
+ax.set_xticklabels([f"{d} ({keys[d][0]}/{keys[d][1]})" for d in cols], rotation=58, ha="right", fontsize=7.2)
 ax.set_yticks(np.arange(nr) + 0.5)
 starters = set(top.loc[top.is_starter_masked_ctrl.astype(bool), "species"])
 ylabels = [rf"$\it{{{sp.split('_')[0]}\ {sp.split('_')[1]}}}$" + (" [starter]" if sp in starters else "") for sp in sel.species]
@@ -105,9 +105,9 @@ for i, r in sel.iterrows():
 handles = [Patch(facecolor=GUILD_COL[g], label=l) for g, l in [("NSLAB", "NSLAB"), ("Starters", "Starters"), ("Rind_Smear_Halotolerant", "Rind/smear"),
            ("Psychrotrophs_Enterobacterales", "Psychro./Enterobact."), ("Other", "Other")]]
 handles.append(Patch(facecolor="#E2E8F0", edgecolor="#94A3B8", hatch="///", label="<5 keys in a class"))
-fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.53, 0.995), ncol=3, frameon=True, fontsize=7.4, edgecolor="#CBD5E1")
+fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.53, 1.0 - 0.96 / H_MM), ncol=3, frameon=True, fontsize=7.4, edgecolor="#CBD5E1")
 # colorbar
-cax = fig.add_axes([0.335, 0.065, 0.445, 0.018])
+cax = fig.add_axes([0.335, 12.48 / H_MM, 0.445, 3.456 / H_MM])
 sm = plt.cm.ScalarMappable(cmap=CMAP, norm=norm)
 cb = fig.colorbar(sm, cax=cax, orientation="horizontal", extend="both")
 cb.set_label("Prevalence diff. raw \u2212 past. (percentage points) [clipped at \u00b175]", fontsize=7.4)

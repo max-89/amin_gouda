@@ -22,12 +22,10 @@ W_IN = 190.0 / 25.4
 RAW, PAST = "#B83A2D", "#25668F"
 LAB_COL = ["#1D6FA5", "#D96B27", "#8C564B", "#7D4E9F", "#1B7A68", "#C49A0E", "#17A2B8", "#C0392B", "#D6336C", "#2E7D32", "#6D4C41"]
 LAB_NICE = {"UNINA": "UNINA", "TEAGASC": "Teagasc", "PARMA": "Parma", "DUTTON": "Dutton"}
-LABEL_POS = {"UNINA": (13.0, 10.5), "PARMA": (11.0, -9.0), "TEAGASC": (-1.5, 6.5), "FalardeauJ_2023": (-12.5, 10.0),
-             "GardonH_2025": (-21.0, 3.0), "DUTTON": (-15.0, -7.5), "SantAnnaMF_2025": (-1.0, -11.0)} if TAG != "A" else {}
-def short(l):
-    if l in LAB_NICE: return LAB_NICE[l]
-    p = l.split("_")
-    return p[0] + " '" + p[1][-2:] if len(p) > 1 else l
+LABEL_POS = {"UNINA": (13.0, 10.5), "PARMA": (12.0, -9.0), "TEAGASC": (-1.5, 6.5), "FalardeauJ_2023": (-12.5, 10.0),
+             "GardonH_2025": (-21.0, 3.0), "DUTTON": (-15.0, -7.5), "SantAnnaMF_2025": (-2.0, -11.0)} if TAG != "A" else {}
+def short(l):  # in-plot labels match the legend: group names for merged labs, exact study codes otherwise
+    return LAB_NICE.get(l, l)
 
 
 def r2(sc, g):

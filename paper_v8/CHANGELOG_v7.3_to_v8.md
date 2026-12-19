@@ -100,6 +100,10 @@ Two new runs with corrected records complete the grouping comparison:
   - `make_f7.py` reproduces the published PCA numbers exactly on the earlier cohort.
   - The FS1 flowchart now includes the culture-mix exclusion and the record corrections.
 - **Fonts:** Liberation Sans, which is metric-compatible with Arial. Arial was not available in the build environment.
+- **Presentation fixes** (v7.3 fact-check, report F items 7–8):
+  - AUROC bars in Figs 1C and 3A–C now start at 0. The dashed chance line (0.5) is kept, and value labels sit on a white background so the line does not cross them. Fig. 3C no longer shows a 1.1 tick.
+  - Study labels in Figs 3C, 6 and 7A use the exact study codes of Table 1, matching Fig. 2 and the Fig. 7A legend. Merged laboratories keep their group names.
+  - To fit the longer labels, Fig. 3 is now 184 mm tall (was 176 mm) and Fig. 6 is 203 mm (was 192 mm). Figs 2, 4 and 5 regenerate byte-identically.
 
 ## Supplement
 

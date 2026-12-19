@@ -69,6 +69,7 @@ These, plus the rebuilt published analysis, are in Supplementary Table S7.
 2. **Laboratory-group names.** The text uses "UNINA", "Teagasc", "Parma" and "Dutton" (Rachel J. Dutton is the corresponding PI of both WolfeBE_2014 and SaakC_2023). Rename them if you prefer neutral labels.
 3. **Figures 6, 7 and S1 are re-drawn**, because the original scripts were not in the repository. Their layout follows the originals, with Liberation Sans instead of Arial.
    - If you still have the original scripts, you can regenerate these three figures from `reruns_v7.3/runF` and the cohort dump. Commands are in `scripts/README_v8_figures.md`.
+   - The v7.3 fact-check's figure fixes are done: AUROC bars in Figs 1C and 3 start at 0, and Figs 3C, 6 and 7A use exact study codes (see the CHANGELOG).
 4. **Word count:** 8,007 by texcount (abstract + body + captions), against 7,825 for v7.3. The abstract is 247 words by texcount (v7.3: 244).
 
 ## 4. Still only you can do
@@ -76,9 +77,6 @@ These, plus the rebuilt published analysis, are in Supplementary Table S7.
 - **`[AUTHORS: ...]` placeholders:** corresponding email, funding, AI declaration, acknowledgements, and the Zenodo DOI of a tagged code release. Package versions are now filled in.
 - **License:** add one to the repository.
 - **cFMD curators:** report the CM_UNINA_FFOOD rows that look misaligned (e.g., Pecorino Toscano coded *pasta filata*). Two raw-milk-only PDOs (Grana Padano, Fontina) are declared pasteurized, and both got raw calls. v8 leaves these uncorrected, because the true values are unknown.
-- **Figure cosmetics** (still open from the v7.3 fact-check, report F items 7–8):
-  - Fig. 6 and 7A use abbreviated study labels (e.g., "CM_FFOOD", "GardonH'25"). Either use the exact codes (the `ABBR` dict in `scripts/make_f6.py`, `short()` in `scripts/make_f7.py`) or add "Study labels are abbreviated; full codes in Table 1" to the captions.
-  - The bars in Fig. 1C and 3A–C start from a truncated baseline. Start them at 0 or 0.5 (chance), or switch to dot plots (`scripts/rebuild_f1_f5_190mm.py`).
 
 ## 5. Continue on your computer
 
