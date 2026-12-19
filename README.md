@@ -2,9 +2,13 @@
 
 Analysis code and results for a cross-laboratory benchmark of raw-milk vs pasteurized-milk cheese prediction from public shotgun metagenomes (curatedFoodMetagenomicData, cFMD v1.3.2), compared with a model built only on declared cheese-making metadata, with Mondrian conformal abstention.
 
-Manuscript (paper v7.3) prepared for the *International Journal of Food Microbiology*.
+Manuscript (paper v8) prepared for the *International Journal of Food Microbiology*.
 
-## Current version: paper v7.3 (fact-checked; N = 902)
+## Current version: paper v8 (corrected records, provenance-based laboratory groups; N = 896)
+
+`paper_v8/` makes run F of `reruns_v7.3/` the primary analysis: six non-cheese culture mixes excluded, rind and core of seven cheeses keyed together, nine milk-species codes corrected, and laboratory groups defined by data provenance (12 groups; UNINA with MASTER_WP4_TEAGASC_1, and the Teagasc, Parma and Dutton studies merged). All text numbers, Tables 1–3, Figs 1–7, Fig. S1, Supplementary Tables S1–S7 and Data T1–T4 come from `reruns_v7.3/runF`; runs E, G and H give the grouping sensitivities (Supplementary Table S7). Start with `paper_v8/HANDOFF_v8.md`; changes are listed in `paper_v8/CHANGELOG_v7.3_to_v8.md`, and figure commands are in `paper_v8/scripts/README_v8_figures.md`.
+
+## Previous version: paper v7.3 (fact-checked; N = 902)
 
 `paper_v7.3/` applies a full fact-check of v7.2 (every number, claim, citation, figure, table and data file; reports in `factcheck_v7.3/`, change list in `paper_v7.3/CHANGELOG_v7.2_to_v7.3.md`). Its analysis numbers are still the published `results_v5`. `reruns_v7.3/` rebuilds the analysis from the public cFMD v1.3.2 Zenodo archive (reproduction plus alternative laboratory groupings and corrected source data); see `factcheck_v7.3/HANDOFF.md` for the decisions these raise.
 
@@ -49,7 +53,7 @@ python paper_v7.3/scripts/generate_paper_figures_v7.py --results-dir results_v5 
 
 The scripts' default paths point to the authors' machines; pass the arguments above instead. The v3 commands are in the history of this file.
 
-The Zenodo file `SegataLab/cFMD-v1.3.2.zip` can be used directly as `data/cFMD_v1.3.2.zip`; extract `cFMD_metadata.tsv` and `cFMD_datasets.tsv` from its top folder into `data/`. Rerunning the commands above this way reproduces the cohort and all confirmatory statistics of `results_v5` (details in `reruns_v7.3/README.md`). Figure scripts for F6, F7 and FS1 are not in the repository.
+The Zenodo file `SegataLab/cFMD-v1.3.2.zip` can be used directly as `data/cFMD_v1.3.2.zip`; extract `cFMD_metadata.tsv` and `cFMD_datasets.tsv` from its top folder into `data/`. Rerunning the commands above this way reproduces the cohort of `results_v5` exactly, and five of its six confirmatory contrasts exactly; the LGO stacking contrast differs slightly (Δ +0.0825 vs +0.0832; Holm p 0.134 vs 0.127; details in `reruns_v7.3/README.md`). The original figure scripts for F6, F7 and FS1 are not in the repository; v8 versions are in `paper_v8/scripts/`.
 
 ## Label audit
 

@@ -1,0 +1,209 @@
+CONFIG v4 out=/tmp/claude-0/s/062788710400/scratchpad/rerun/runG n_perm=200 n_boot=10000 exclude=none expected_units=24
+[Phase1 v4] Strict N=896 (Raw=656, Past=240), products=541, studies=22, labs=11, SGBs=2822
+[Phase1 v4] Unmatched strict (3): [('CM_UNINA_FFOOD', 'FFOOD_301', 'Parmigiano_Reggiano'), ('CM_UNINA_FFOOD', 'FFOOD_303', 'Parmigiano_Reggiano'), ('CM_UNINA_FFOOD', 'FFOOD_305', 'Parmigiano_Reggiano')]
+[Phase1 v4] Facoltative matched N=200 | Unmatched fac (1): [('CM_UNINA_FFOOD', 'FFOOD_293', 'Taleggio')]
+[Phase1 v4] Exclusions: {'n_strict_raw_pasteurization_yes_no': 948, 'n_excluded_pfefer_spiked_enriched': 36, 'n_excluded_thermisation_yes': 13, 'v5_override_log': {'applied': True, 'overrides_file': '/tmp/claude-0/s/062788710400/scratchpad/rerun/overrides_corrected.csv', 'n_relabeled': 96, 'n_added': 164, 'studies_touched': ['CM_UNINA_FFOOD', 'FalardeauJ_2023', 'GardonH_2025', 'LeechJ_2020', 'SaakC_2023', 'SantAnnaMF_2025', 'UNINA_SM_2025', 'WalshAM_2020', 'WolfeBE_2014'], 'n_excluded_samples_env': 6}, 'n_strict_clean': 896} | Exported 22-study audit sheet. Starter masked SGBs: 5
+[Phase1 v4] Running Tier 1A...
+UNIT_DONE Tier1A_Mixed_GardonH_2025 n=132 recipe_pool=0.6646 recipe_ws=0.6646 clr_pool=0.8540 clr_ws=0.8540 stack_pool=0.9052 stack_ws=0.9052 folds=5 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier1A_Mixed_CM_UNINA_FFOOD n=119 recipe_pool=0.9756 recipe_ws=0.9756 clr_pool=0.7270 clr_ws=0.7270 stack_pool=0.9397 stack_ws=0.9397 folds=3 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier1A_Mixed_UNINA_SM_2025 n=99 recipe_pool=0.8978 recipe_ws=0.8978 clr_pool=0.7800 clr_ws=0.7800 stack_pool=0.9308 stack_ws=0.9308 folds=5 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier1A_Mixed_MASTER_WP4_UNINA_1 n=56 recipe_pool=1.0000 recipe_ws=1.0000 clr_pool=0.6929 clr_ws=0.6929 folds=2 no_learned_stacker=2 stack_left_nan=2
+UNIT_DONE Tier1A_Mixed_FalardeauJ_2023 n=56 recipe_pool=0.5000 recipe_ws=0.5000 clr_pool=0.4172 clr_ws=0.4172 stack_pool=0.2328 stack_ws=0.2328 folds=4 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier1A_Mixed_WalshAM_2020 n=55 recipe_pool=0.9086 recipe_ws=0.9086 clr_pool=0.2997 clr_ws=0.2997 folds=2 no_learned_stacker=2 stack_left_nan=2
+UNIT_DONE Tier1A_Mixed_DeFilippisF_xxxx n=51 recipe_pool=0.9438 recipe_ws=0.9438 clr_pool=0.8927 clr_ws=0.8927 stack_pool=0.9031 stack_ws=0.9031 folds=5 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier1A_Mixed_WolfeBE_2014 n=22 recipe_pool=0.8958 recipe_ws=0.8958 clr_pool=0.7708 clr_ws=0.7708 stack_pool=0.9062 stack_ws=0.9062 folds=5 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier1A_All6Mixed_Pooled5Fold n=640 recipe_pool=0.8631 recipe_ws=0.7455 clr_pool=0.8785 clr_ws=0.7972 stack_pool=0.9184 stack_ws=0.8576 folds=5 no_learned_stacker=0 stack_left_nan=0
+[Phase1 v4] Running Tier 1B...
+UNIT_DONE Tier1B_UNINA_to_NonUNINA_Mixed n=260 recipe_pool=0.7682 recipe_ws=0.6183 clr_pool=0.7353 clr_ws=0.7339 stack_pool=0.7871 stack_ws=0.7586 folds=1 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier1B_NonUNINA_to_UNINA_Mixed n=380 recipe_pool=0.9097 recipe_ws=0.8546 clr_pool=0.8361 clr_ws=0.7024 stack_pool=0.9035 stack_ws=0.8230 folds=1 no_learned_stacker=0 stack_left_nan=0
+[Phase1 v4] Running Tier 2A...
+[Phase1 v4] Tier2A SelectedNonCooked subset N=168 technology x label (pasteurization):
+pasteurization            No  Yes
+technology_of_production         
+Semicooked                25   24
+Uncooked                  50   69
+UNIT_DONE Tier2A_SelectedNonCooked_5Fold n=168 recipe_pool=0.5796 recipe_ws=0.5643 clr_pool=0.8118 clr_ws=0.8182 stack_pool=0.8096 stack_ws=0.7949 folds=5 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier2A_SelectedNonCooked_LeaveLabOut n=168 recipe_pool=0.6387 recipe_ws=0.4522 clr_pool=0.6163 clr_ws=0.7635 stack_pool=0.6918 stack_ws=0.7635 folds=3 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier2A_CompleteMetadata_5Fold n=445 recipe_pool=0.8010 recipe_ws=0.7330 clr_pool=0.9019 clr_ws=0.7951 stack_pool=0.8725 stack_ws=0.8393 folds=5 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier2A_CompleteMetadata_LeaveLabOut n=445 recipe_pool=0.8121 recipe_ws=0.6884 clr_pool=0.7940 clr_ws=0.7924 stack_pool=0.8227 stack_ws=0.7992 folds=7 no_learned_stacker=0 stack_left_nan=0
+[Phase1 v4] Running Tier 2B LGO (11 groups) & LOSO-22...
+UNIT_DONE Tier2B_LGO n=896 recipe_pool=0.8713 recipe_ws=0.7641 clr_pool=0.7229 clr_ws=0.7296 stack_pool=0.8787 stack_ws=0.8175 folds=11 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier2B_LOSO n=896 recipe_pool=0.8614 recipe_ws=0.7536 clr_pool=0.8276 clr_ws=0.7503 stack_pool=0.8784 stack_ws=0.8369 folds=22 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE Tier2B_NoThermFac_LGO n=819 recipe_pool=0.8656 recipe_ws=0.7554 clr_pool=0.6883 clr_ws=0.7188 stack_pool=0.8642 stack_ws=0.8114 folds=11 no_learned_stacker=0 stack_left_nan=0
+[Phase1 v4] Running Tier 3...
+UNIT_DONE Tier3 core_to_rind n=212 recipe_pool=0.7421 recipe_ws=0.6709 clr_pool=0.8253 clr_ws=0.8520 stack_pool=0.8573 stack_ws=0.8856 | rind_to_core n=623 recipe_pool=0.5030 recipe_ws=0.7107 clr_pool=0.5967 clr_ws=0.6864 stack_pool=0.5699 stack_ws=0.7555 folds=2 no_learned_stacker=0 stack_left_nan=0
+[Phase1 v4] Running Random-Effects Meta-Analysis...
+UNIT_DONE RE_meta_Holm RE_LGO_6Mixed k=10 re_est=+0.0433 p_hksj=0.2787 p_wald=0.1763 holm_min=0.1212 folds=0 no_learned_stacker=0 stack_left_nan=0
+[Phase1 v4] Starting 200-permutation within-study null across CPU cores...
+UNIT_DONE perm n=200 clr_ws_obs_matched=0.7250 null=0.5016+-0.0488 p=0.0050 | clr_pool_obs_matched=0.7674 null=0.6146 p=0.0050 | tuned_ws=0.7296 p_unmatched=0.0050 tuned_pool=0.7229 p_unmatched=0.0100 folds=0 no_learned_stacker=0 stack_left_nan=0
+[Phase1 v4] Permutation null done in 325.46s: Bio_CLR within-study obs=0.7296 vs null=0.5016 (p_perm=0.0050) | pooled null=0.6146
+[Phase1 v4] Running fixed-model conformal + Facoltative probe...
+UNIT_DONE conformal rows=36 folds=50 no_learned_stacker=0 stack_left_nan=0
+[Phase1 v4] Computing within-mixed-study biomarkers, guilds, and co-occurrence...
+UNIT_DONE biomarkers kept_sgbs=585 E_faecalis_raw=0.3550 past=0.1206 dir=8/0 folds=0 no_learned_stacker=0 stack_left_nan=0
+UNIT_DONE cohort_sgb_db sgbs_union=2822 sgbs_nonzero_strict=1406 *=3studies/165profiles Jan25=6studies/329profiles Mar22=12studies/303profiles NOT_LISTED=1studies/99profiles folds=0 no_learned_stacker=0 stack_left_nan=0
+
+=== PRIMARY CONFIRMATORY HOLM FAMILY (m=6, Combined_Stack_CLR_Meta vs Gauge_Metadata) ===
+                                     tier delta_metric  auroc_b  auroc_a  delta_auroc    ci_low  ci_high   p_boot  p_holm_primary
+               Tier1A_Mixed_UNINA_SM_2025       pooled 0.897838 0.930811     0.032973 -0.003345 0.078144 0.073993        0.369963
+            Tier1A_Mixed_DeFilippisF_xxxx       pooled 0.943772 0.903114    -0.040657 -0.143026 0.037367 0.306369        0.919108
+                Tier1A_Mixed_WolfeBE_2014       pooled 0.895833 0.906250     0.010417 -0.134615 0.142368 0.895875        0.936706
+     Tier1B_UNINA_to_NonUNINA_WithinStudy within_study 0.618347 0.758578     0.140231  0.022369 0.252578 0.020198        0.121188
+     Tier1B_NonUNINA_to_UNINA_WithinStudy within_study 0.854614 0.823009    -0.031606 -0.112115 0.039961 0.468353        0.936706
+Tier2B_LeaveLabGroupOut_WithinStudy6Mixed within_study 0.764058 0.817501     0.053443 -0.017170 0.124697 0.130187        0.520748
+
+=== RANDOM-EFFECTS META-ANALYSIS (LGO 10 Mixed Studies & 5 Mixed Labs) ===
+{
+  "RE_LGO_AllMixed": {
+    "k_studies": 10,
+    "studies": [
+      "Tier2B_LeaveLabOut_in_GardonH_2025",
+      "Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD",
+      "Tier2B_LeaveLabOut_in_UNINA_SM_2025",
+      "Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1",
+      "Tier2B_LeaveLabOut_in_FalardeauJ_2023",
+      "Tier2B_LeaveLabOut_in_WalshAM_2020",
+      "Tier2B_LeaveLabOut_in_DeFilippisF_xxxx",
+      "Tier2B_LeaveLabOut_in_SantAnnaMF_2025",
+      "Tier2B_LeaveLabOut_in_WolfeBE_2014",
+      "Tier2B_LeaveLabOut_in_SaakC_2023"
+    ],
+    "study_deltas": [
+      0.18588362068965525,
+      -0.07758620689655171,
+      -0.004594594594594548,
+      0.0,
+      0.12968749999999996,
+      -0.1615497076023391,
+      0.03633217993079585,
+      0.24479166666666663,
+      0.17708333333333337,
+      -0.041666666666666685
+    ],
+    "study_ses": [
+      0.04137410045452609,
+      0.0414022915154803,
+      0.04656864464540832,
+      0.01,
+      0.23109335810964887,
+      0.15554113701670552,
+      0.06821022577015662,
+      0.07241494608045958,
+      0.0863533239035702,
+      0.034077621684922135
+    ],
+    "re_weights_pct": [
+      13.045510408157712,
+      13.041644670065866,
+      12.33003622760686,
+      16.40403323156965,
+      1.7242029270434112,
+      3.3834949120117237,
+      9.497649759725382,
+      9.00523350323878,
+      7.541816887129958,
+      14.026377473450665
+    ],
+    "fe_est": 0.00758743108239664,
+    "re_est": 0.043340225193646595,
+    "re_se": 0.03204715365839303,
+    "ci_wald_low": -0.019472195976803747,
+    "ci_wald_high": 0.10615264636409694,
+    "p_wald": 0.17625083558786114,
+    "hksj_se": 0.03759429421632246,
+    "ci_hksj_low": -0.04170397674815038,
+    "ci_hksj_high": 0.12838442713544357,
+    "p_hksj": 0.2786747086794421,
+    "Q": 41.75755312345696,
+    "p_Q": 3.6394392288752186e-06,
+    "tau2": 0.0061607777191535346,
+    "I2_pct": 78.44701299094001,
+    "bio_only_auroc_by_study": {
+      "Tier2B_LeaveLabOut_in_GardonH_2025": 0.8119612068965517,
+      "Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD": 0.6695402298850575,
+      "Tier2B_LeaveLabOut_in_UNINA_SM_2025": 0.6632432432432432,
+      "Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1": 0.9878787878787879,
+      "Tier2B_LeaveLabOut_in_FalardeauJ_2023": 0.6296875,
+      "Tier2B_LeaveLabOut_in_WalshAM_2020": 0.4868421052631579,
+      "Tier2B_LeaveLabOut_in_DeFilippisF_xxxx": 0.8581314878892734,
+      "Tier2B_LeaveLabOut_in_SantAnnaMF_2025": 0.8333333333333334,
+      "Tier2B_LeaveLabOut_in_WolfeBE_2014": 0.9166666666666666,
+      "Tier2B_LeaveLabOut_in_SaakC_2023": 0.4583333333333333
+    },
+    "meta_only_auroc_by_study": {
+      "Tier2B_LeaveLabOut_in_GardonH_2025": 0.7015086206896551,
+      "Tier2B_LeaveLabOut_in_CM_UNINA_FFOOD": 0.9626436781609196,
+      "Tier2B_LeaveLabOut_in_UNINA_SM_2025": 0.762972972972973,
+      "Tier2B_LeaveLabOut_in_MASTER_WP4_UNINA_1": 1.0,
+      "Tier2B_LeaveLabOut_in_FalardeauJ_2023": 0.5,
+      "Tier2B_LeaveLabOut_in_WalshAM_2020": 0.9320175438596491,
+      "Tier2B_LeaveLabOut_in_DeFilippisF_xxxx": 0.8667820069204152,
+      "Tier2B_LeaveLabOut_in_SantAnnaMF_2025": 0.5,
+      "Tier2B_LeaveLabOut_in_WolfeBE_2014": 0.7291666666666666,
+      "Tier2B_LeaveLabOut_in_SaakC_2023": 0.5
+    }
+  },
+  "RE_LGO_MixedLabs": {
+    "k_studies": 5,
+    "studies": [
+      "Tier2B_LeaveLabOut_Lab_DUTTON",
+      "Tier2B_LeaveLabOut_Lab_FalardeauJ_2023",
+      "Tier2B_LeaveLabOut_Lab_GardonH_2025",
+      "Tier2B_LeaveLabOut_Lab_SantAnnaMF_2025",
+      "Tier2B_LeaveLabOut_Lab_UNINA"
+    ],
+    "study_deltas": [
+      0.08333333333333337,
+      0.12968749999999996,
+      0.18588362068965525,
+      0.24479166666666663,
+      -0.031605562579013924
+    ],
+    "study_ses": [
+      0.07827326154241683,
+      0.23109335810964887,
+      0.04137410045452609,
+      0.07241494608045958,
+      0.03844757145667769
+    ],
+    "re_weights_pct": [
+      20.354076227946596,
+      6.172820829797421,
+      25.913385927549275,
+      21.266343140939515,
+      26.29337387376719
+    ],
+    "fe_est": 0.09178840287427019,
+    "re_est": 0.11688391428896183,
+    "re_se": 0.0647197983793687,
+    "ci_wald_low": -0.009966890534600814,
+    "ci_wald_high": 0.24373471911252448,
+    "p_wald": 0.07091843993071278,
+    "hksj_se": 0.05184031995121305,
+    "ci_hksj_low": -0.027047888291471145,
+    "ci_hksj_high": 0.2608157168693948,
+    "p_hksj": 0.08719111651978717,
+    "Q": 19.975312727495727,
+    "p_Q": 0.000505034471925514,
+    "tau2": 0.014452232438713446,
+    "I2_pct": 79.9752822167632,
+    "bio_only_auroc_by_study": {
+      "Tier2B_LeaveLabOut_Lab_DUTTON": 0.7045454545454546,
+      "Tier2B_LeaveLabOut_Lab_FalardeauJ_2023": 0.6296875,
+      "Tier2B_LeaveLabOut_Lab_GardonH_2025": 0.8119612068965517,
+      "Tier2B_LeaveLabOut_Lab_SantAnnaMF_2025": 0.8333333333333334,
+      "Tier2B_LeaveLabOut_Lab_UNINA": 0.8205499716300559
+    },
+    "meta_only_auroc_by_study": {
+      "Tier2B_LeaveLabOut_Lab_DUTTON": 0.5404040404040404,
+      "Tier2B_LeaveLabOut_Lab_FalardeauJ_2023": 0.5,
+      "Tier2B_LeaveLabOut_Lab_GardonH_2025": 0.7015086206896551,
+      "Tier2B_LeaveLabOut_Lab_SantAnnaMF_2025": 0.5,
+      "Tier2B_LeaveLabOut_Lab_UNINA": 0.8892964253870471
+    }
+  }
+}
+
+[Phase1 v4] Completed in 1161.62s -> /tmp/claude-0/s/062788710400/scratchpad/rerun/runG
+[Phase1 v4] Folds with no learned stacker: 4 of 154 fitted folds (4 left the stack score NaN, as in v3)
+VERDICT PASS units=24/24 N=896 elapsed=1161.62s
