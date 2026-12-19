@@ -65,7 +65,7 @@ These, plus the rebuilt published analysis, are in Supplementary Table S7.
 
 ## 3. Decisions for you
 
-1. **Accept the framing.** The paper now claims a Holm-significant stacking gain only under the two provenance-based groupings, and reports the groupings where it fails. If you prefer the most conservative reading, make the 11-group block the primary analysis. The stacking result would then not be significant.
+1. **Framing (decided 19 Dec 2026: keep the 12-group provenance grouping as primary).** The paper claims a Holm-significant stacking gain only under the two provenance-based groupings. It reports the groupings where the gain fails (18 groups; the 11-group UNINA + Teagasc block) in Results 3.4 and Supplementary Table S7.
 2. **Laboratory-group names.** The text uses "UNINA", "Teagasc", "Parma" and "Dutton" (Rachel J. Dutton is the corresponding PI of both WolfeBE_2014 and SaakC_2023). Rename them if you prefer neutral labels.
 3. **Figures 6, 7 and S1 are re-drawn**, because the original scripts were not in the repository. Their layout follows the originals, with Liberation Sans instead of Arial.
    - If you still have the original scripts, you can regenerate these three figures from `reruns_v7.3/runF` and the cohort dump. Commands are in `scripts/README_v8_figures.md`.
